@@ -92,11 +92,11 @@ Now, and not before. A compatible machine-readable visual brand exists → `/bra
 its strict token validation. **Compatible** means its explicit colour/system strategy supports the
 accepted direction; the deriver is not a neutral fallback and must not override a reference-led or
 human-approved direction. No compatible machine-readable brand and no system → `/ui-design-system`
-Create (a prose `BRAND.md` is an input, not a substitute). A system exists → `/ui-design-system`
-Reconcile when the direction adds to it; otherwise consume it. Intent, then principles, then
-tokens. Unsettled things stay provisional until a person accepts them; never invent brand facts.
-This includes a single page or post: create a short page-scoped `DESIGN.md` + `tokens.json` so the
-build and its review have something to hold to. Skip only when the person explicitly says so.
+Create (a prose `BRAND.md` is an input, not a substitute). With no system, that includes a single
+page or post: a short page-scoped `DESIGN.md` + `tokens.json` so the build and its review have
+something to hold to, unless the person says to skip it. A system exists → `/ui-design-system`
+Reconcile when the direction adds to it; otherwise consume it. Intent, then principles, then tokens.
+Unsettled things stay provisional until a person accepts them; never invent brand facts.
 
 ### 4 · Build
 
