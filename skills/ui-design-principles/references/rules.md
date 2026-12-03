@@ -22,43 +22,43 @@ so a stale range fails a test instead of silently sending a reader to the wrong 
 
 - [Decision tiers and the override process](#decision-tiers-and-the-override-process)  · lines 65–124
 - [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable  · lines 125–140
-- [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning  · lines 141–290
-- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 291–326
-- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 329–367
-- [Border radius scale](#border-radius-scale)  · lines 368–390
-- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 391–422
-- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 423–505
-- [Gradients — when and how](#gradients--when-and-how)  · lines 506–523
-- [Text on imagery](#text-on-imagery)  · lines 524–541
-- [Icon system](#icon-system)  · lines 542–553
-- [Optical alignment](#optical-alignment)  · lines 554–611
-- [List and card patterns](#list-and-card-patterns)  · lines 612–650
-- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 651–690
-- [Color — semantic roles](#color--semantic-roles)  · lines 691–774
-- [Color strategy](#color-strategy)  · lines 775–828
-- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 829–868
-- [Data visualization](#data-visualization)  · lines 869–922
-- [Data tables](#data-tables)  · lines 1318–1381
-- [Imagery and avatars](#imagery-and-avatars)  · lines 923–938
-- [Presence and availability](#presence-and-availability)  · lines 939–970
-- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1226–1278
-- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1279–1317
-- [Typography](#typography)  · lines 971–1109
-- [Color contrast](#color-contrast)  · lines 1110–1182
-- [Tap targets](#tap-targets)  · lines 1183–1225
-- [Button rules](#button-rules)  · lines 1382–1441
-- [Form and input rules](#form-and-input-rules)  · lines 1442–1493
-- [Spacing system](#spacing-system)  · lines 1494–1574
-- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1575–1740
-- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1741–1852
-- [Copy hygiene](#copy-hygiene)  · lines 1853–1888
-- [Information hierarchy](#information-hierarchy)  · lines 1889–1900
-- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1901–1928
-- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 1929–1973
-- [Motion](#motion)  · lines 1974–2075
-- [Platform notes](#platform-notes)  · lines 2076–2217
-- [Design commitment check](#design-commitment-check)  · lines 2218–2232
-- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2233–2254
+- [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning  · lines 141–293
+- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 294–350
+- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 353–391
+- [Border radius scale](#border-radius-scale)  · lines 392–414
+- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 415–446
+- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 447–529
+- [Gradients — when and how](#gradients--when-and-how)  · lines 530–547
+- [Text on imagery](#text-on-imagery)  · lines 548–565
+- [Icon system](#icon-system)  · lines 566–577
+- [Optical alignment](#optical-alignment)  · lines 578–635
+- [List and card patterns](#list-and-card-patterns)  · lines 636–674
+- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 675–714
+- [Color — semantic roles](#color--semantic-roles)  · lines 715–798
+- [Color strategy](#color-strategy)  · lines 799–852
+- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 853–892
+- [Data visualization](#data-visualization)  · lines 893–946
+- [Data tables](#data-tables)  · lines 1342–1405
+- [Imagery and avatars](#imagery-and-avatars)  · lines 947–962
+- [Presence and availability](#presence-and-availability)  · lines 963–994
+- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1250–1302
+- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1303–1341
+- [Typography](#typography)  · lines 995–1133
+- [Color contrast](#color-contrast)  · lines 1134–1206
+- [Tap targets](#tap-targets)  · lines 1207–1249
+- [Button rules](#button-rules)  · lines 1406–1465
+- [Form and input rules](#form-and-input-rules)  · lines 1466–1517
+- [Spacing system](#spacing-system)  · lines 1518–1598
+- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1599–1764
+- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1765–1876
+- [Copy hygiene](#copy-hygiene)  · lines 1877–1939
+- [Information hierarchy](#information-hierarchy)  · lines 1940–1951
+- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1952–1979
+- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 1980–2024
+- [Motion](#motion)  · lines 2025–2128
+- [Platform notes](#platform-notes)  · lines 2129–2270
+- [Design commitment check](#design-commitment-check)  · lines 2271–2285
+- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2286–2307
 
 ---
 
@@ -244,16 +244,16 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 | **Ghost-card pattern** | `border: 1px solid` AND `box-shadow` with blur ≥ 16px on the same element. Looks unresolved. | Pick one: solid border, OR shadow ≤ 8px blur |
 | **Border radius ≥ 24px on cards / containers** | Ad-hoc oversized radius reads as AI default. The deeper tell is incoherence: mixed radii, or nesting that ignores geometry. | Cards top out at 16px by default. A soft/playful **mobile** aesthetic commitment may set 20–24px as the system value — one named token, committed in DESIGN.md (Habee-class apps do this). Every nested radius then follows the concentric-radius rule (see Border radius scale). |
 | **Warm/cream/sand backgrounds as unmotivated default** | Token names like `--paper`, `--cream`, `--sand`, `--bone`, `--linen` are tells in themselves. The ban is on warm tints unrelated to the brand — not on warmth. | Derive the canvas from the brand hue at 2–5% saturation (see Choosing the canvas). A warm canvas is legitimate exactly when the brand is warm (Habee: yellow brand → warm neutral canvas) and it's committed in DESIGN.md. Saturation above ~8% reads as "cream paper" regardless of motivation. |
-| **Purple gradient on white** | The single most clichéd AI color scheme. | Define a real color strategy before picking any gradient |
+| **Purple gradient on white / violet as the default accent** | The single most clichéd AI color scheme. Violet, indigo or lavender is what the model reaches for when no brand colour is given. | Take the accent from the brand hue. With no brand colour, take it from the subject (its materials, place or product) and log the reason in DESIGN.md. Violet only when the brand is violet |
 | **Glassmorphism as decoration** | Blurs and glass cards as default surface treatment. | Purposeful only — one element maximum, justified by context |
 | **Generic feature-card template** | The icon-tile + heading + blurb card, ×3–6, is the universal AI template. The tell is the template — and screens mixing 4+ card treatments — not repetition itself. | Design one strong card primitive and repeat it consistently (repetition of a considered primitive is a signature, not a tell), or use a non-card pattern. Never the icon/heading/blurb template; never 4+ different card treatments on one screen. |
 | **Nested cards** | Cards inside cards. No cost function for visual weight. | Flatten with spacing, typography, and dividers |
 | **Card wrapping individual setting rows** | Each toggle or setting row gets its own card container. The card boundary implies "I am a distinct object" when the row is just a list item. Inflates visual weight with no semantic meaning. | One card container per settings section; rows inside it separated by dividers |
 | **Unmotivated cards on homogeneous lists** | Repeating a heavy container around every same-type item can obscure grouping and inflate visual weight. | Start with rows/dividers for dense scanning; use cards when grouping, variable content, drag behaviour, selection, or the established product language gives the boundary a real job. |
-| **Eyebrow text on every section** | Small all-caps tracked labels above every heading. AI editorial grammar. | One deliberate kicker as a system; otherwise remove |
-| **Numbered section markers (01 / 02 / 03)** | Display numbers as section labels when content is not a true sequence. | Remove, or use real structural hierarchy |
+| **Eyebrow text on every section** | Small all-caps tracked labels above every heading. AI editorial grammar. | Let each heading name its section, and group sections with spacing or a surface change. One deliberate kicker, applied as a system, is the only other route |
+| **Numbered section markers (01 / 02 / 03)** | Display numbers as section labels when content is not a true sequence. | A real sequence gets an ordered list or a step indicator; otherwise the headings carry the order |
 | **Rounded-square icon tile above heading** | Small icon in a rounded-square container above a heading. The universal AI feature-card template. | Side-by-side icon + heading, or icon in flow without its own container |
-| **Hand-drawn / sketchy SVG illustrations** | Crude hand-coded SVG scenes. Reads as amateurish. | Real assets or no illustration |
+| **Hand-drawn / sketchy SVG illustrations** | Crude hand-coded SVG scenes. Reads as amateurish. | A real product screenshot or photograph; with none, let type lead (the headline or one key figure set large) |
 | **Decorative stripe / grid backgrounds** | Diagonal stripes or CSS grid overlays as texture. | Plain surface, product structure, or real assets |
 | **Radial glow orbs / dark aurora background** | Radial gradients behind hero content. Learned as "premium dark mode" without purpose. | Plain dark surface, or a purposeful background image |
 | **Neon / high-chroma palette on dark surface** | 5+ high-chroma accent colors on a dark background. Dribbble "modern SaaS" by reflex. | One saturated accent maximum; all others from the semantic role system |
@@ -262,13 +262,15 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 | **Rainbow side tabs / multicolored card accents** | Multiple competing accent colors on adjacent card borders. No color budget. | One brand accent; semantic colors only (success/warning/error); never decorative |
 | **Oversized italic serif hero headline** | A frequently repeated generic landing-page treatment when unrelated to the brand or content. | Set it roman, choose a product-specific display treatment, or document why it fits |
 | **Image scale or rotate on hover** | Recurring AI-generated signature with no interaction meaning. | Let imagery sit still; use a color overlay or caption reveal if feedback is needed |
+| **Stock or library imagery passed off as the client's own** | A stock photo framed as the client's product, team or place misleads the visitor, and a product page that never shows the product reads as a template. | The client's real photographs and screens. A stand-in is named as a stand-in in the handoff, never captioned or framed as theirs |
+| **Drawn look-alike of a real logo or brand icon** | A hand-drawn approximation of a real mark is both wrong and recognisably fake. | The real asset from the client or the brand's own press kit; with none, the name set in type |
 | **Generic fonts as the design choice** | A default system/grotesk—or a fashionable display face—used without a product-specific typographic reason. | Choose type for the product's register; a utilitarian system font may be correct when intentionally handled |
 | **Translucent fills on resting content cards** | `rgba(255,255,255,0.7–0.9)` on cards/panels/rows over a tinted or gradient canvas never resolves to a clean surface; the colour varies across the card and separation reads as mush. Glassmorphism's quieter cousin — a top cheapness tell on light UI. | Opaque solid fill for all resting content surfaces. Reserve translucency + blur for native chrome that overlays scrolling content (nav/tab bars, sheets) — never content cards. |
 | **Gradient or glow layer as the page/app background** | A `linear/radial-gradient` body background, or fixed "ambient" glow blobs behind content, is the light-mode twin of the banned dark-aurora orbs. Behind a card it destroys the value step. | One flat solid canvas colour. Separation comes from the surface system, not the background. |
 | **Brand-tinted or coloured shadows for elevation** | Teal/purple-tinted `box-shadow`, or `glow` tokens used to lift elements, reads as decoration not depth — and at low opacity it's invisible, so nothing separates. | Neutral near-black shadow (`rgba(17,24,22,…)`). Glows are never an elevation tool. |
 | **Pill badge directly above the hero H1** | The "✨ Now with AI" chip stacked over a centered headline — a near-universal slop marker. | Cut it, or fold the message into the headline or subhead |
 | **Eyebrow / kicker / mono-cap label directly above the hero H1** | The *text* twin of the badge above — same slot, same job, and it survives every other rule in this file because they are all scoped to **repetition**. "Eyebrow on *every* section" and the Tier-3 co-occurrence count both permit a single instance, and the hero is where that allowance invariably gets spent. Scoped here to the hero specifically: an eyebrow above the hero H1 is **presumed decorative regardless of whether it repeats**. | Fold the message into the headline or the subhead, or cut it. It clears the gate only through Tier 2 with a stated purpose logged in `DESIGN.md` — and *"it labels the section"* is not a purpose when the H1 directly below already names it. A named brand system that uses kickers deliberately and systematically can still clear this; what changes is that the hero instance is no longer the free one. Where a kicker does clear the gate, it stacks vertically above the heading — never tag-left / heading-right. |
-| **Stat banner row** | 3–4 big numbers with labels in a horizontal band, used as decorative scaffold. | Only with real, sourced numbers the user cares about; otherwise remove |
+| **Stat banner row** | 3–4 big numbers with labels in a horizontal band, used as decorative scaffold. | Put each number in the sentence it proves. A row only of plain facts the brief gives (a price, the hours, a count) |
 | **Permanent dark theme as unmotivated default** | Dark-by-default used as atmosphere without product/platform rationale, often with weak secondary-text contrast. | Treat dark mode as a system feature or committed aesthetic direction, and verify every contrast relationship |
 | **The default SaaS nav bar** | Wordmark hard-left · 3–5 inline text links centred or right-grouped · a CTA button hard-right · full viewport width · sticky · white background · 1px hairline border-bottom. The most-recognised navigation fingerprint, emitted by default because nearly every SaaS site in the training data shipped it. Its failure is that it is **genre-blind**: the identical shape lands on a wedding photographer's portfolio, a bakery, a B2B dashboard and a manifesto. When the nav cannot tell you what kind of product you are on, the page was templated rather than designed. A minimal two-link version of it is the weakest case of all. | Decide the navigation archetype deliberately and record it in `DESIGN.md` (see Platform notes → Page navigation (web)). Alternatives that are equally standard and not fingerprints: a detached floating pill, a masthead, a side rail, an edge-aligned minimal bar, a command-palette-first nav, a banner-plus-retract. Reach for the bare wordmark-plus-two-links shape only when the page genuinely has two destinations. A dense, deliberately-composed marketing bar (wordmark · 4–6 centred links · CTA) is a legitimate archetype — what is presumed a defect is the *unexamined reflex*, not the shape's existence. |
 | **Centered-hero assembly** | Badge + centered H1 in a generic sans + two-button pair: the complete AI landing-page template, even when each part passes individually. | Break the assembly: asymmetric layout, product-first hero, or a real screenshot as the anchor |
@@ -278,6 +280,7 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 | Default-off pattern | Why | Fix (or the gate it must clear) |
 |-----|-----|-----|
 | **Bounce / elastic easing** | Spring physics on flat UI surfaces. Bounce is not a property of digital panels. | ease-out-quart/quint/expo. Reserve spring for physically simulated elements (drag, scroll-linked) |
+| **Parallax on text / scroll-jacking** | Text moving at a different speed from the page, or scroll taken over to drive a sequence, makes reading fight the input. | Text scrolls with the page and scroll stays the user's. Put motion on media, or use one orchestrated entrance (see Motion) |
 
 ### Copy
 
@@ -321,6 +324,27 @@ anchor on a real screenshot, cut the scaffold.
 The individual patterns keep their detailed rows under [Design decision
 gates](#design-decision-gates) (each still has its own gate); this tier is about what their
 **combination** signals.
+
+**Substitutes.** A ban without a positive move leaves a gap, and the model fills it with the
+nearest stand-in that does the same job. Every row above names its positive move in the Fix column;
+use it. When a pattern is removed, check what took its slot: a stand-in doing the same job is the
+same finding.
+
+| Removed | Stand-in that takes its slot | Positive move |
+|---|---|---|
+| Badge above the hero H1 | Eyebrow or mono-cap kicker in the same slot | The message in the headline or subhead |
+| Eyebrow on every section | Numbered markers, mono tags, coloured pills | Headings that name the section |
+| Gradient or glow background | Cream or tinted canvas, blurred image wash | One flat canvas from the brand hue |
+| Icon-tile feature cards | The same grid with numbers or emoji in the tile | One considered card primitive, or rows |
+| Purple accent | Indigo, blue-violet, lavender tint | The accent from the brand hue or the subject |
+| "Not X but Y" | "rather than", "instead of", "without the" | State the positive fact alone |
+| Hype words | Virtue words: quietly, honest, steady, thoughtful | A fact in place of the adjective |
+| Em dashes | Comma splices, every sentence a full stop | Colons, brackets or semicolons where natural |
+| "Be specific" | Invented numbers and anecdotes | The brief's facts, or a plainer line |
+| Short, punchy lines | A drumbeat of fragments | Let one sentence per section run long |
+
+Don't over-correct: a list of three when there are three things, plain "is" and "has", and selling
+on a sales page are not tells.
 
 ---
 
@@ -1856,7 +1880,34 @@ else.
 colons, periods, or parentheses.
 
 **Marketing buzzwords** are banned in microcopy (see Design decision gates). Specific verb + noun
-instead.
+instead. Stock lines count too: "Unlock the power of", "Say goodbye to", "Whether you're A or B",
+"In today's fast-paced world". Say what the product does.
+
+**Invented proof.** Figures ("3x faster", "10,000+ teams"), testimonials, customer logos, review
+counts and precise anecdotes ("6:12 a.m., from the window of Room 9") that the brief does not give.
+Detail persuades, so the model makes it up. Use only facts from the brief, each in the sentence it
+proves; with none, write the plainer line.
+
+**The default cast.** The placeholder people and companies the model always reaches for: Priya,
+Marcus, Sarah J., Acme, Northwind, Lumen, Nimbus. Use names from the brief; otherwise names that fit
+the product's market, locale and generation (a Japanese product gets Japanese names).
+
+**Virtue words about ourselves.** honest, calm, thoughtful, genuinely, truly, simply, carefully,
+intentional. A page never calls itself honest; show it with a fact or an admission.
+
+**Two-fragment and number-pair headings.** "Twelve rooms. Three ways to stay." "Four projects, four
+different problems." Once may be a choice; across sections it is a tell. Say what the section
+holds: a name with a claim under it, a verb and the thing, or a plain sentence.
+
+**The quip closer.** A short joke or moral on the end of most paragraphs. End on information; spend
+humour once, in the microcopy.
+
+**Self-narration.** "Below, you'll find", "This section shows", "Here are 3 reasons". The page
+never describes itself; start with the content.
+
+**Template stories.** The origin template ("In 2019, two friends found an old hardware store…")
+and the footer sign-off ("Made in Rotterdam, fired at 1,260 degrees"). Use the brief's real story;
+with none, no story section. The footer carries the legal and contact row.
 
 **Aphoristic contrast cadence.** Sections that land on a short rebuttal ("Not a feature. A
 platform.") read as AI copy. Once may be intentional; repeated is a tell. Dismissing something as
@@ -2024,6 +2075,8 @@ timing decision rather than the absence of one.
 - **Tab content sliding sideways.** Crossfade; the tabs are peer views, not places.
 - **Scroll-linked animation on narrow viewports** (below ~40rem). There is not enough scroll
   distance for it to read as anything but jitter.
+- **Parallax on text, and scroll-jacking.** Text scrolls with the page and scroll stays the user's;
+  motion goes on media, or into the page's one orchestrated entrance.
 
 **Reaching for a JS animation library — the gate.** **CSS remains the default, and the default has
 moved.** A hover, focus, press or component-state transition that a CSS `transition` can express
