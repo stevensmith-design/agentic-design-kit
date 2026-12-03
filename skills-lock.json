@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-11-30T14:07:05Z",
+  "generated": "2026-12-03T16:54:41Z",
   "provenance": "SHA-256 snapshot of the canonical agentic-design-kit workflow sources",
   "skills": {
     "brand-to-system": {
@@ -25,7 +25,7 @@
     },
     "design-build": {
       "fileCount": 271,
-      "rollup": "43607f5e74e81910fa59289ddb1a0bb3f534c17e85a97e8c1d2c5f9382c0baf3",
+      "rollup": "4b68e7e3caa7040309afd8f85a486f5db93feca1f9e16b9fc285127a8865fd9c",
       "files": {
         "SKILL.md": "3655a04b5c2765a3bd2e6124bc9452ab0adbe12613e5e710de6f860146a032a5",
         "evals/evals.json": "0b3a99cfef598afd1df308edf18114dd79ff0837229863a2de25a0aed41b1c0c",
@@ -36,7 +36,7 @@
         "references/build/redesign.md": "ec300b220024f5924f353a6db4f4cc31f14792fe1e529329a57a34544c05c90e",
         "references/build/variation.md": "d38c43ece20ed34eb39c8be67190d4059e40dd04f1322664577a48c1cf11d508",
         "references/direction/custom-direction.md": "cb3636f1e08de330439ac85129c84984c612ce466cd0ef0beaa1537bf547f5b0",
-        "references/direction/discovery.md": "a40876b2ab2b1814f0563235aff02cd56cd015a9ffdc58efc488afee6d167c74",
+        "references/direction/discovery.md": "bff016d8807eae38ce62fe010b68f9c6763983c27c659488511c01e55d8e9f99",
         "references/direction/routes.md": "e0486e26eb61a38ac067a9e5184bcf7746c61c4db70f5ec11d66ff6b8602ba15",
         "references/skill-invocation.md": "c68eeeb811539c2bd46239ef605dc73aafd19177c89fd7ddc3309774a94d3ca5",
         "references/structures/index.md": "bb2e2265f9801edbf5098c14905e702bdbf5c5c53816f5063f0a0ad3c1b42600",
@@ -614,7 +614,7 @@
     },
     "ui-design-principles": {
       "fileCount": 12,
-      "rollup": "87657d857654f1018049b9dff922a7dc4e9ba18ee4e9faaab7b641bafefd7bbd",
+      "rollup": "e04eeeed4bd013ff7e9f22dfe91b1d647db8802fa140d2420b08b724acb7b3b9",
       "files": {
         "SKILL.md": "62e6b3bf000701e66ffb4037363e787dac1769889cb9824992cf1f0761ebab8f",
         "evals/evals.json": "4796a2f4a4c4a1dd5249c20161262e2bef95afc8734fa03551a5a7ad83a53a03",
@@ -623,16 +623,16 @@
         "references/design-system-template.md": "3b76ae07f48732b1051e4cde0885861f74b5300c1254f208cf6d25a5db47d78a",
         "references/material-3.md": "4240d168fd6506c2ecd542df1aa04af6b6662aded4ff8180b70ac1eaa7af623b",
         "references/motion-recipes.md": "7301d82933282485e9fa6dff204241c52e35a77d1e3513523b27ee28c1cbf874",
-        "references/quick-rules.md": "47841cb7e88f5af4899167bad3264e08c44d3ece9b5831e2f00dbdc3edd14ffa",
-        "references/reference-intake.md": "4f367ad3e4a4fd60dd82726d73647a9f3304eb923ebe8dd175e1facf22dc985a",
-        "references/rules.md": "4e0a597ba166466b628eebd17e888ae8924ae84e5338b2c5017196eb80d59de4",
+        "references/quick-rules.md": "77bd5835304bbfbb7e713a1960073d8cf24877fd96fabdb98580f4ee852ae77b",
+        "references/reference-intake.md": "c87d67d90c124a47c02e29486b31b44cae54daf50fa347c72c02f88082519110",
+        "references/rules.md": "8bccbfc6c428ebdea3f0d110b605390a93bdfb1fc52f41ba7965518b74b3249b",
         "references/tokens-template.json": "2080863a5b029f9a3f4d613bf9a5c7177dcb33bafc7a6e138ce40b12d2a4a795",
         "tests/run.sh": "c8a76a6dee2355d6aca14b2ba28af7fc8dca37bed8f2d01edf87df7890664baa"
       }
     },
     "ui-design-review": {
       "fileCount": 350,
-      "rollup": "8324eca3fbb4664ab684e6506b258ff237323b0fb8266026e11921e8d109230b",
+      "rollup": "e73e61f7985bec61235124ea448f0a03ed27f8a0f8ae7a507a8aef91401d4a7f",
       "files": {
         "SKILL.md": "aac5dcb0347c0716c53e0453955dee666a537b2f7f004471cc7ead750a2f940d",
         "evals/evals.json": "3c10774e5c67bd862bce8d74475ed967f07e2ca34c7860c4853a2b3b7c67e43a",
@@ -648,7 +648,7 @@
         "references/promote-findings.md": "2c5dee1fcdeae3638bb97f04970111991e1ec876c0f522f3470b691f8551404a",
         "references/repair-prescriptions.md": "bd9cfc81a2cbe4b0878f893c78c8ad4719a6d710412c7bca6d4e3a88b80ebcf4",
         "references/report-and-verdict.md": "7984972c2f870277ce522e4c24385aab5e23f8d0e47db015643b59e3c147e013",
-        "references/rules.md": "4e0a597ba166466b628eebd17e888ae8924ae84e5338b2c5017196eb80d59de4",
+        "references/rules.md": "8bccbfc6c428ebdea3f0d110b605390a93bdfb1fc52f41ba7965518b74b3249b",
         "references/visual-checklist.md": "b0900d2172d86a93b204f5cf36d976b7ae133422a4e3ba9e0401b94cfd76a413",
         "scripts/cdp.mjs": "ff56f9c3cbee557a53f22f376ff9eaff7e5af4cc1395341a8ade0f9528255971",
         "scripts/detect/browser.mjs": "5dbc5699ace5c0a8aeec0d4de8f2f8cc1ed909472fd5fb645372f6657fab10fa",
