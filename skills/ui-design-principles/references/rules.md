@@ -21,44 +21,44 @@ open just that section. They are recomputed and checked by `ui-design-principles
 so a stale range fails a test instead of silently sending a reader to the wrong place.
 
 - [Decision tiers and the override process](#decision-tiers-and-the-override-process)  · lines 65–124
-- [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable  · lines 125–140
-- [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning  · lines 141–293
-- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 294–350
-- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 353–391
-- [Border radius scale](#border-radius-scale)  · lines 392–414
-- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 415–446
-- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 447–529
-- [Gradients — when and how](#gradients--when-and-how)  · lines 530–547
-- [Text on imagery](#text-on-imagery)  · lines 548–565
-- [Icon system](#icon-system)  · lines 566–577
-- [Optical alignment](#optical-alignment)  · lines 578–635
-- [List and card patterns](#list-and-card-patterns)  · lines 636–674
-- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 675–714
-- [Color — semantic roles](#color--semantic-roles)  · lines 715–798
-- [Color strategy](#color-strategy)  · lines 799–852
-- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 853–892
-- [Data visualization](#data-visualization)  · lines 893–946
-- [Data tables](#data-tables)  · lines 1342–1405
-- [Imagery and avatars](#imagery-and-avatars)  · lines 947–962
-- [Presence and availability](#presence-and-availability)  · lines 963–994
-- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1250–1302
-- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1303–1341
-- [Typography](#typography)  · lines 995–1133
-- [Color contrast](#color-contrast)  · lines 1134–1206
-- [Tap targets](#tap-targets)  · lines 1207–1249
-- [Button rules](#button-rules)  · lines 1406–1465
-- [Form and input rules](#form-and-input-rules)  · lines 1466–1517
-- [Spacing system](#spacing-system)  · lines 1518–1598
-- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1599–1764
-- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1765–1876
-- [Copy hygiene](#copy-hygiene)  · lines 1877–1939
-- [Information hierarchy](#information-hierarchy)  · lines 1940–1951
-- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1952–1979
-- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 1980–2024
-- [Motion](#motion)  · lines 2025–2128
-- [Platform notes](#platform-notes)  · lines 2129–2270
-- [Design commitment check](#design-commitment-check)  · lines 2271–2285
-- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2286–2307
+- [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable  · lines 125–141
+- [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning  · lines 142–294
+- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 295–351
+- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 354–392
+- [Border radius scale](#border-radius-scale)  · lines 393–415
+- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 416–447
+- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 448–530
+- [Gradients — when and how](#gradients--when-and-how)  · lines 531–548
+- [Text on imagery](#text-on-imagery)  · lines 549–566
+- [Icon system](#icon-system)  · lines 567–578
+- [Optical alignment](#optical-alignment)  · lines 579–636
+- [List and card patterns](#list-and-card-patterns)  · lines 637–675
+- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 676–715
+- [Color — semantic roles](#color--semantic-roles)  · lines 716–799
+- [Color strategy](#color-strategy)  · lines 800–853
+- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 854–893
+- [Data visualization](#data-visualization)  · lines 894–947
+- [Data tables](#data-tables)  · lines 1343–1406
+- [Imagery and avatars](#imagery-and-avatars)  · lines 948–963
+- [Presence and availability](#presence-and-availability)  · lines 964–995
+- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1251–1303
+- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1304–1342
+- [Typography](#typography)  · lines 996–1134
+- [Color contrast](#color-contrast)  · lines 1135–1207
+- [Tap targets](#tap-targets)  · lines 1208–1250
+- [Button rules](#button-rules)  · lines 1407–1466
+- [Form and input rules](#form-and-input-rules)  · lines 1467–1526
+- [Spacing system](#spacing-system)  · lines 1527–1607
+- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1608–1773
+- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1774–1885
+- [Copy hygiene](#copy-hygiene)  · lines 1886–1948
+- [Information hierarchy](#information-hierarchy)  · lines 1949–1960
+- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1961–1988
+- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 1989–2033
+- [Motion](#motion)  · lines 2034–2137
+- [Platform notes](#platform-notes)  · lines 2138–2279
+- [Design commitment check](#design-commitment-check)  · lines 2280–2294
+- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2295–2316
 
 ---
 
@@ -135,6 +135,7 @@ completeness, accessibility, or performance failures. (Formerly "hard bans.")
 | **Colour, desaturation, or opacity as the only state signal** (`C1`, `C27`) | A change within the colour channel is still colour-only: hue, greying, fading, desaturation, or opacity may reinforce state but must not carry meaningful state alone. Pair it with a persistent non-colour channel — an icon/mark, label, shape, border, weight, size, or position — and expose the state programmatically where it matters. The second channel does not have to be a check or icon: for a single-select segmented/tab control the selected item's fill + border + weight + position can already provide it (see *Single-select vs multi-select* under Color — semantic roles). There is no blanket prohibition on a grey avatar; the failure is state becoming ambiguous or unavailable when the appearance treatment is removed. |
 | **Controls without a persistent accessible name/context** | Placeholder-only data-entry fields lose context after entry. Visible labels are the strong default for forms; compact search/filter controls may use another persistent accessible labelling pattern when purpose remains clear before, during, and after input. |
 | **Semantic-palette leak** (semantic/index ramp used for decoration) | The palette that is supposed to *mean* something — safety, order, status, category — must not be spent on non-semantic decoration. Drawing a decorative bar, border, or fill from the semantic/index ramp (e.g. phase bars from `index-a/b/c`, a "goal" label tinted from the status ramp) corrupts the meaning-carrying layer: once the ramp appears where it encodes nothing, it can no longer be trusted where it encodes something. This is a correctness failure in the signalling system, not a taste call — it is **not waivable by an override** and essentially never clears sign-off. Fix: carry decoration/hierarchy with the neutral ramp, surface, weight, or structure; reserve the semantic ramp for real encoded meaning. |
+| **Deceptive patterns** (dark patterns) | The interface works against the person it serves. Check every sign-up, purchase, subscription, consent and exit path for: **sneaking** (costs, fees or auto-renewal revealed late or not at all; items added to a basket unasked) · **interface interference** (pre-ticked opt-ins, confirmshaming such as "No thanks, I like paying more", the costly choice styled as the default, key terms hidden in low contrast or small print) · **obstruction** (leaving, cancelling or deleting harder than joining — the test is that exit takes no more steps or channels than entry) · **nagging** (a dismissed prompt that keeps returning) · **forced action** (an account, contact detail or consent demanded before the person gets what they came for, when the task does not need it) · **false urgency or social proof** (fake timers, invented stock or viewer counts). A brief or client request does not waive it — surface the conflict to the person instead. |
 
 ---
 
@@ -1507,6 +1508,14 @@ users. Reserve disabled-with-explanation for genuinely unavailable actions.
 **Required vs optional:**
 - Mark only the minority ("Optional" if most are required; * if most are optional)
 - Don't mark both
+
+**Defaults and asks:**
+- Preset a default when most people would pick the same value (country from locale, today's date,
+  the common plan) — never to opt someone into something they did not choose (→ Quality
+  requirements → Deceptive patterns)
+- Every required field earns its place. When the reason is not obvious (a phone number at
+  checkout, a date of birth), say why in a short hint at the field; when you cannot say why, make
+  it optional or remove it
 
 **Behaviour under failure lives in its own section.** What the form does when a submit fails, a
 session expires, or the user navigates away — data survival, persistence visibility, step position,
