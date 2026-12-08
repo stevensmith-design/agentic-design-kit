@@ -72,9 +72,14 @@ uneven · ≥ 30 weak · below 30 failing**. With fewer than five scored heurist
 banded` — too little applies for the number to mean anything. Most real interfaces land between
 uneven and solid; a strong score on a first review deserves a second look.
 
-Alongside the table: walk the primary task as two or three of — a first-time visitor, a frequent
-expert, someone on a screen reader or keyboard, someone on a phone with half their attention, and
-someone testing the edges (long names, bad input, double clicks). Name where each one stalls.
+Alongside the table: walk the core task (from the brief, or written in one line and marked
+inferred) in the live render as two or three of — a first-time visitor, a frequent expert, someone
+on a screen reader or keyboard, someone on a phone with half their attention, and someone testing
+the edges (long names, bad input, double clicks). Click, type, go back, reload and trigger an
+error rather than reading the screens; many problems exist only between them. Name where each
+one stalls, and name what is absent that this kind of page is expected to have — where-you-are
+marker, undo or cancel, a reason for a required field, an entry point users look for. Missing
+things are the problems a static look misses most.
 Cognitive load is scored through heuristics 6 and 8; its rules are `rules.md` → *Cognitive load
 and interaction density*, and structure belongs to `/ia-review`.
 

@@ -32,6 +32,13 @@ Name anything that could not be rendered as **unassessed**. Source inspection is
 
 ## 2 · Invoke the independent lenses
 
+First write two lines every lens receives: the **core task** (the one thing a person comes to do
+here) and a **one-line concept** (what the product is and what it chooses to emphasise). Take them
+from the brief; when the brief does not state them, write them yourself and mark them inferred.
+Each lens tests elements against them: does this help the core task, would a first-time user
+understand it, is it consistent with the concept — and what is missing that this kind of page
+is expected to have? An element that serves neither is a finding even when it breaks no rule.
+
 Run each lens separately and keep its report separate. Give each the artifact, renders, applicable
 brief/system/direction and enough implementation context to do its job. Do not give a lens another
 lens's conclusions before it writes its own.
@@ -69,6 +76,11 @@ node <ui-design-review-path>/scripts/detect/findings.mjs --json <target>
 Use the static result even when a browser pass is unavailable, and preserve every `WARN`, `SKIP` and
 `UNVERIFIED` label. When build records exist, run their integrity check. A variation/distance check is
 optional evidence for suspected repetition, never an aesthetic gate.
+
+Before anything is reported, drop judgement findings that fail a quick filter: the suggested
+element is not already present, the advice names something specific to this design rather than
+general good practice, and the cited rule applies to this surface. Generic advice and suggestions
+for what already exists are the main source of false positives in model-led review.
 
 Measure claims that affect the result—a contrast ratio, viewport overflow, control size, broken action
 or stale token—before repeating them. When a tool and the render disagree, investigate the mismatch.
