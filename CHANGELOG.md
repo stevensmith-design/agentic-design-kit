@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Reviews now start from the product's core task and a one-line concept (from the brief, or
+  written and marked inferred). Every lens tests elements against them and names what is missing
+  that the page type is expected to have; design-refine walks the core task in the live render
+  (click, go back, reload, trigger an error). Judgement findings pass a false-positive filter
+  before reporting: not already present, specific to this design, applicable to this surface.
+- New Tier-1 quality requirement: no deceptive patterns (sneaking, interface interference,
+  obstruction, nagging, forced action, false urgency); leaving is as easy as joining.
+- Form rules: preset the value most people would pick, never as an opt-in; a required field whose
+  reason isn't obvious says why at the field, or becomes optional.
+- Every anti-slop ban now carries its positive move: remove-only fixes in `rules.md` (eyebrows,
+  01/02/03 markers, sketchy SVG, stat rows, purple) name what to do instead, and `quick-rules.md`'s
+  ban lines carry a short "→" move. A new *Substitutes* table in the AI-tell tier names the stand-in
+  each removed pattern invites, with its positive move.
+- New bans: violet as the default accent, stock imagery passed off as the client's own, drawn
+  look-alike logos, parallax on text and scroll-jacking; in copy, stock lines, invented proof, the
+  default cast of names, virtue words, two-fragment headings, quip closers, self-narration and
+  template stories. Informed by the copy-tell research in Leonxlnx/taste-skill and the ban list in
+  Leonxlnx/cook (both MIT), rewritten for this kit.
+- Discovery's search-term sites add Awwwards for marketing pages (layout and type, not effects);
+  reference intake routes capture archives such as Inspo like any live site, with their per-site
+  `DESIGN.md` as a hypothesis.
 - With no existing design system, a single page or post gets a short page-scoped `DESIGN.md` +
   `tokens.json` (under about 100 lines of DESIGN.md) unless the person skips it, so the build and its
   review have something to hold to. A page in an existing system still consumes that system.

@@ -38,6 +38,7 @@ candidates; project evidence and this skill adjudicate them.
 - Color is never the only signal
 - Data-entry fields use visible labels by default; every control retains a persistent accessible name and context
 - Semantic/index ramp (the meaning-carrying palette) never used for decoration — that leak corrupts the signal and is never waivable (→ Quality requirements → Semantic-palette leak)
+- No deceptive patterns: no hidden costs or auto-renewal, pre-ticked opt-ins, confirmshaming, nagging, forced sign-up or fake urgency; leaving is as easy as joining (→ Quality requirements → Deceptive patterns)
 
 ## Design decision gates (Tier 2 — the tells; each earns its place via DESIGN.md log)
 
@@ -52,21 +53,23 @@ logged in DESIGN.md. Write "lacks a defined role," never "failure: found." Recur
 explicit gates: gradient, shadow, glass, oversized radius, dark theme (→ Design decision gates →
 Decision gates for the recurring five).
 
-- No gradient buttons or gradient text (exception: committed same-hue ≤5% vertical light cue)
-- No colored side-stripe borders; no decorative accent border/stripe/top-bar that encodes no data (consistency ≠ purpose; position ≠ meaning); no ghost-cards (border + wide shadow); no nested cards
+- No gradient buttons or gradient text (exception: committed same-hue ≤5% vertical light cue) → flat fill from the semantic palette; emphasis from weight or size
+- No colored side-stripe borders; no decorative accent border/stripe/top-bar that encodes no data (consistency ≠ purpose; position ≠ meaning); no ghost-cards (border + wide shadow); no nested cards → full border, tint or leading icon; order from structure and weight; flatten nesting with spacing and dividers
 - Card radius ≤ system cap (16px default; playful mobile may commit 20–24); nested radii concentric
 - Canvas: one flat colour from the brand hue at 2–5% sat; no unmotivated cream; no gradient/glow layer — including via CSS variables
 - Content surfaces opaque — no rgba-white fills, no backdrop-blur on cards
 - Shadows neutral, positive y-offset (no `0 0` glows), ≤16px blur; never brand tints; blur may run 3–4× offset
 - No icon-tile feature-card template; one card primitive with varied prominence; no 4+ card treatments per screen
 - Homogeneous lists = plain rows + dividers, never per-item cards; settings = one section card
-- No eyebrow-on-every-section — **and none above the hero H1 even as the page's one permitted kicker**: it occupies the same slot as the banned badge-above-H1 and does the same job, so it is presumed decorative whether or not it repeats (Tier-2 gate + `DESIGN.md` purpose; "it labels the section" is not one when the H1 names it). No 01/02/03 markers, no long all-caps
+- No eyebrow-on-every-section — **and none above the hero H1 even as the page's one permitted kicker**: it occupies the same slot as the banned badge-above-H1 and does the same job, so it is presumed decorative whether or not it repeats (Tier-2 gate + `DESIGN.md` purpose; "it labels the section" is not one when the H1 names it). No 01/02/03 markers, no long all-caps → headings name their sections; a real sequence gets an ordered list or step indicator
 - No emoji as chrome (documented JP content-emoji system (JP consumer apps) is fine; chrome stays distinct from content)
-- No sketchy SVG scenes, glow orbs/aurora, neon multi-accent dark, decorative status dots, rainbow accents
-- No oversized italic serif hero; display font is a considered choice (not Inter/Roboto/Arial/Geist) — **and naming it in `DESIGN.md` does not make it chosen**: ask whether someone could guess the type stack from the product category alone; no purple-gradient-on-white
-- No badge-above-hero-H1, stat banner rows, unmotivated permanent dark theme, centered-hero assembly
-- No image scale/rotate on hover; no bounce/elastic easing
-- No buzzwords; ≤2 em-dashes per block; CTAs specific ("Save changes", not "Submit"); no "X theater" framing (→ Copy hygiene)
+- No sketchy SVG scenes, glow orbs/aurora, neon multi-accent dark, decorative status dots, rainbow accents → a real screenshot or photo, or let type lead; one flat surface; one saturated accent; dots only for real status
+- No oversized italic serif hero; display font is a considered choice (not Inter/Roboto/Arial/Geist) — **and naming it in `DESIGN.md` does not make it chosen**: ask whether someone could guess the type stack from the product category alone; no purple-gradient-on-white, no violet default accent → accent from the brand hue, or from the subject when there is no brand
+- No badge-above-hero-H1, stat banner rows, unmotivated permanent dark theme, centered-hero assembly → the message in the headline or subhead; each number in the sentence it proves; break the assembly (asymmetry, product-first, real screenshot)
+- No image scale/rotate on hover; no bounce/elastic easing → imagery sits still (overlay or caption reveal for feedback); ease-out curves
+- No stock imagery passed off as the client's own; no drawn look-alike of a real logo → real assets, stand-ins named as stand-ins in the handoff; no logo → the name set in type (→ Design decision gates)
+- No buzzwords or stock lines; ≤2 em-dashes per block; CTAs specific ("Save changes", not "Submit"); no "X theater" framing (→ Copy hygiene)
+- No invented proof (figures, quotes, logos, names not in the brief), default-cast names, virtue words about ourselves, two-fragment headings, quip closers, self-narration or template stories → the brief's facts in the sentence they prove; with none, the plainer line (→ Copy hygiene)
 - Decoration test: if removing it loses no meaning, remove it; ≤1 signature decorative moment per screen
 
 ## AI-tell risk indicators (Tier 3 — co-occurrence, not per-item failure) (→ AI-tell risk indicators)
@@ -74,6 +77,7 @@ Decision gates for the recurring five).
 - Assemblies, not single patterns: centered-hero assembly · icon-tile feature-card grid · badge-above-H1 · stat banner row · eyebrow-on-every-section · 01/02/03 markers · symmetry-everywhere
 - One in isolation may be fine; **weight rises as they stack** — 2+ with no unifying rationale = strong "assembled, not designed" tell → downgrade Contextual fitness / Craft
 - Fix is "break the assembly" (asymmetry, product-first, real screenshot), never "remove the gradient"
+- A removed pattern invites its stand-in in the same slot (badge → kicker; "not X but Y" → "rather than"; hype → virtue words): the stand-in is the same finding, so use the positive move (→ AI-tell risk indicators)
 
 ## Craft — the numbers (→ named section)
 
@@ -108,6 +112,7 @@ Decision gates for the recurring five).
 - Buttons: one dominant action per decision context (not two co-equal primaries); five states; heights 36/44/52; pressed states on tappable rows too; primary CTA stays reachable (→ Button rules)
 - Tap targets: iOS 44pt, Android 48dp; web WCAG AA 24×24 CSS px including its spacing exception, with ~44px preferred for touch-heavy controls; preserve visible geometry via expanded hit areas; native controls clear safe areas (→ Tap targets)
 - Forms — structure: visible label **above** the field (placeholder = format hint only, never the label); input height ≥40px web / 44pt iOS / 48dp Android; field width matches the expected input length; related fields grouped by proximity + a light divider; mark only the minority required-or-optional, never both (→ Form and input rules)
+- Forms — asks: preset the value most people would pick (never an opt-in); a required field whose reason isn't obvious says why at the field, or becomes optional (→ Form and input rules)
 - Forms — validation: on blur for the first pass, then **every keystroke** once a field is in error; live-from-the-start only where feedback is the feature (password strength, username availability); errors inline **below the field**, never a toast; name what's wrong *and* the fix ("Enter a valid email address, e.g. name@example.com", not "Invalid email"); colour + icon + text, never colour alone; keep submit **enabled** and jump focus to the first error rather than a disabled dead end; several errors → a linked summary at the top that takes focus (→ Form and input rules)
 - Forms — behaviour under failure: entered data survives a failed submit, a back navigation, a session expiry and a refresh — never hand back an empty form; save/autosave/draft state is visible ("Saved", "Draft saved 2 min ago") and leaving dirty warns rather than discards; flows of 3+ steps show position ("Step 2 of 4"); character counts, upload size/type limits and item maximums are shown **at the input before they're reached**, not in the rejection (→ Form and input rules)
 - Control type is a promise about behaviour (→ Behaviour, states and recovery — Control-type semantics): radio = exactly one from a visible set · checkbox = independent selections · switch = **takes effect immediately** (a switch needing a Save button is the wrong control) · segmented = peer views · dropdown = a set too long to show inline, never 2–3 options. A button is never dressed as a tag/tab/checkbox; a tag is not tappable unless it filters (→ Color — semantic roles)
@@ -122,7 +127,7 @@ Decision gates for the recurring five).
 - Feedback channel matches the event: **inline** for foreground errors needing action · **toast** for non-blocking success/info only · **persistent snackbar + retry** for background/async failures · **undo (~5s)** for reversible actions, confirm only the irreversible · task-relevant status changes and async results also announced to assistive tech via a live region (→ Modal and sheet weight; Button rules; Accessible semantics and keyboard)
 - Motion: ease-out expo curves; ~150/250/350ms; **exits 0.6–0.8× the entrance**; reduced-motion is a *branch*, not a duration multiplier. **Response ≠ transition**: input acknowledged within ~80ms (perceptual instant), the animation carrying it still ≥150ms — never delay the acknowledgement to fit the curve. Under 100ms *as a transition* reads as a glitch, over 400ms as lag. **0ms is a real answer** for focus, keyboard nav and error appearance (→ Motion)
 - Motion is designed **with** the layout, not added at the end — the added-at-the-end version is what generated UI produces. Budget: **≤3 distinct animation primitives per screen**, nothing over 2s except a deliberate continuous loop. `transform-origin` is considered, not defaulted (a menu scales from its trigger corner). Stagger *within* one list is fine; the same entrance on every section is AI grammar (→ Motion)
-- Never by default, any register: body text revealing on scroll · background gradient shifts · cursor followers · section-by-section fade-up-stagger · tab content sliding sideways · scroll-linked motion below ~40rem (→ Motion)
+- Never by default, any register: body text revealing on scroll · background gradient shifts · cursor followers · section-by-section fade-up-stagger · tab content sliding sideways · scroll-linked motion below ~40rem · parallax on text · scroll-jacking (→ Motion)
 - **CSS is the default and the default has moved** — scroll-driven animations (`animation-timeline: scroll()/view()`), `@starting-style` + `allow-discrete`, the View Transitions API and `linear()` easing cover most of what a library used to be needed for. A JS library (GSAP, WAAPI, Framer Motion, Motion One) is justified for five things only — coordinated timelines · scroll-linked *progress* · SVG/path · interruptible or reversible sequences · multi-element cross-component transitions — and then carries all seven of the implementation points, of which **cleanup-on-unmount, an explicit reduced-motion branch, and complete teardown are correctness, not taste** (→ Motion)
 - Building an actual interaction? Open `motion-recipes.md` — trigger · change · duration · easing · a11y line, for the ~16 interactions that recur in every product (→ `motion-recipes.md`)
 - States — every reachable one designed, by kind: **loading** (skeleton for content, spinner for action feedback; delay ~300ms, hold ≥500ms, skeleton = exact content size) · **empty** (first-use / user-cleared / no-results are three different screens, not one template) · **error** (network / data / permission each get their own copy and recovery action) · **partial data** (1 item, 100 items, a very long name) · **partially loaded** (some arrived, some pending — render what resolved, mark what didn't; never a page spinner over data you have) · **offline** (what stays usable, how queued actions show, what happens on reconnect) · **expired session** (re-auth in place, never bounce a half-filled form to login and back empty) · **role/permission variants** for every screen more than one role sees (→ Behaviour, states and recovery)

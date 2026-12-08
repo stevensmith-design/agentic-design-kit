@@ -40,7 +40,8 @@ asked for starters, supplied references, or already declined.
 
 Only when the person asks for that help: give a few direction ideas that come from what the
 content is about, with one line each on why it fits and a recommendation. Then search terms for
-sites like Dribbble or Behance and for non-UI sources (posters, packaging, manuals, archives),
+sites like Dribbble or Behance (Awwwards for marketing pages: take its layout and type, not its
+WebGL and scroll effects) and for non-UI sources (posters, packaging, manuals, archives),
 saying what to look for in each image. Images that come back make it reference-led; take their
 style, never their logos, marks or names. The agent never supplies reference images itself. If the
 person would rather not search, ready-made starters (`/starter-directions`) remain an option. No
