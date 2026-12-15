@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Redesigns name their depth first (polish, restyle or full) and never blend them. Before the
+  first edit the build records what works on the page (links, form fields, handlers, ids and test
+  hooks, scripts, headings) and diffs it after the last; anything missing is restored or recorded
+  as dropped on purpose. The review gets the before captures and answers what the old page did
+  better.
+- New pages, screens and full redesigns get a first-screen check: the first viewport is built and
+  rendered, then judged in a fresh context before the rest of the page is built.
+- A real brand's colours, type and logo come from its own sources or the person, never from
+  memory (discovery and brand-to-system).
+- New AI-tell indicators: tracked capitals as the label voice, pills everywhere, near-black with one
+  acid accent, the hairline broadsheet, middle-dot meta and arrows glued to link text, imitation
+  material, and geometric crops on organic subjects. Six are judgement gates in
+  distinctiveness-review; `glyph-punctuation` is a new static detector rule.
 - Reviews now start from the product's core task and a one-line concept (from the brief, or
   written and marked inferred). Every lens tests elements against them and names what is missing
   that the page type is expected to have; design-refine walks the core task in the live render

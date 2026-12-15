@@ -30,6 +30,9 @@ long, many, empty, loading and error where applicable—and reduced motion when 
 
 Name anything that could not be rendered as **unassessed**. Source inspection is not visual review.
 
+On a redesign, compare with the before captures and inventory diff the build hands over, and
+answer: **what did the old page do better?** Anything harder to do, read or find now is a finding.
+
 ## 2 · Invoke the independent lenses
 
 First write two lines every lens receives: the **core task** (the one thing a person comes to do
