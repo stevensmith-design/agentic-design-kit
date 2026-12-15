@@ -23,42 +23,42 @@ so a stale range fails a test instead of silently sending a reader to the wrong 
 - [Decision tiers and the override process](#decision-tiers-and-the-override-process)  · lines 65–124
 - [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable  · lines 125–141
 - [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning  · lines 142–294
-- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 295–351
-- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 354–392
-- [Border radius scale](#border-radius-scale)  · lines 393–415
-- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 416–447
-- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 448–530
-- [Gradients — when and how](#gradients--when-and-how)  · lines 531–548
-- [Text on imagery](#text-on-imagery)  · lines 549–566
-- [Icon system](#icon-system)  · lines 567–578
-- [Optical alignment](#optical-alignment)  · lines 579–636
-- [List and card patterns](#list-and-card-patterns)  · lines 637–675
-- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 676–715
-- [Color — semantic roles](#color--semantic-roles)  · lines 716–799
-- [Color strategy](#color-strategy)  · lines 800–853
-- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 854–893
-- [Data visualization](#data-visualization)  · lines 894–947
-- [Data tables](#data-tables)  · lines 1343–1406
-- [Imagery and avatars](#imagery-and-avatars)  · lines 948–963
-- [Presence and availability](#presence-and-availability)  · lines 964–995
-- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1251–1303
-- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1304–1342
-- [Typography](#typography)  · lines 996–1134
-- [Color contrast](#color-contrast)  · lines 1135–1207
-- [Tap targets](#tap-targets)  · lines 1208–1250
-- [Button rules](#button-rules)  · lines 1407–1466
-- [Form and input rules](#form-and-input-rules)  · lines 1467–1526
-- [Spacing system](#spacing-system)  · lines 1527–1607
-- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1608–1773
-- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1774–1885
-- [Copy hygiene](#copy-hygiene)  · lines 1886–1948
-- [Information hierarchy](#information-hierarchy)  · lines 1949–1960
-- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1961–1988
-- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 1989–2033
-- [Motion](#motion)  · lines 2034–2137
-- [Platform notes](#platform-notes)  · lines 2138–2279
-- [Design commitment check](#design-commitment-check)  · lines 2280–2294
-- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2295–2316
+- [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur  · lines 295–368
+- [Design intent — the four registers](#design-intent--the-four-registers) — read before the aesthetic; it scopes which other rules apply  · lines 371–409
+- [Border radius scale](#border-radius-scale)  · lines 410–432
+- [Shadows](#shadows) — incl. light-from-the-sky anatomy  · lines 433–464
+- [Surface and elevation](#surface-and-elevation) — incl. choosing the canvas, separation toolkit  · lines 465–547
+- [Gradients — when and how](#gradients--when-and-how)  · lines 548–565
+- [Text on imagery](#text-on-imagery)  · lines 566–583
+- [Icon system](#icon-system)  · lines 584–595
+- [Optical alignment](#optical-alignment)  · lines 596–653
+- [List and card patterns](#list-and-card-patterns)  · lines 654–692
+- [Horizontal rails and carousels](#horizontal-rails-and-carousels)  · lines 693–732
+- [Color — semantic roles](#color--semantic-roles)  · lines 733–816
+- [Color strategy](#color-strategy)  · lines 817–870
+- [Page-level visual hierarchy](#page-level-visual-hierarchy)  · lines 871–910
+- [Data visualization](#data-visualization)  · lines 911–964
+- [Data tables](#data-tables)  · lines 1360–1423
+- [Imagery and avatars](#imagery-and-avatars)  · lines 965–980
+- [Presence and availability](#presence-and-availability)  · lines 981–1012
+- [Accessible semantics and keyboard](#accessible-semantics-and-keyboard)  · lines 1268–1320
+- [Responsive and adaptive layout](#responsive-and-adaptive-layout-web)  · lines 1321–1359
+- [Typography](#typography)  · lines 1013–1151
+- [Color contrast](#color-contrast)  · lines 1152–1224
+- [Tap targets](#tap-targets)  · lines 1225–1267
+- [Button rules](#button-rules)  · lines 1424–1483
+- [Form and input rules](#form-and-input-rules)  · lines 1484–1543
+- [Spacing system](#spacing-system)  · lines 1544–1624
+- [Behaviour, states and recovery](#behaviour-states-and-recovery) — states, runtime hazards, control-type semantics, form behaviour under failure  · lines 1625–1790
+- [AI and agentic interfaces](#ai-and-agentic-interfaces) — **conditional**: load only when the product's core interaction is a model or an agent  · lines 1791–1902
+- [Copy hygiene](#copy-hygiene)  · lines 1903–1965
+- [Information hierarchy](#information-hierarchy)  · lines 1966–1977
+- [Cognitive load and interaction density](#cognitive-load-and-interaction-density)  · lines 1978–2005
+- [Modal and sheet weight](#modal-and-sheet-weight)  · lines 2006–2050
+- [Motion](#motion)  · lines 2051–2154
+- [Platform notes](#platform-notes)  · lines 2155–2296
+- [Design commitment check](#design-commitment-check)  · lines 2297–2311
+- [Documentation integrity — absolute claims must be verifiable](#documentation-integrity--absolute-claims-must-be-verifiable)  · lines 2312–2333
 
 ---
 
@@ -315,6 +315,20 @@ The reviewer treats these as a co-occurrence count, not a checklist of bans:
   grammar).
 - **Numbered section markers** (01 / 02 / 03) where the content is not a true sequence.
 - **Symmetry-everywhere** — every section centered, equal weight, no focal asymmetry.
+- **Tracked capitals as the label voice** — nav links, tags, table heads and captions all in small
+  spaced-out capitals: the eyebrow's grammar spread across the page.
+- **Pill everything** — every button, tag, input and badge fully rounded whatever its role.
+- **Near-black with one acid accent** — a dark ground and a single neon lime, cyan or orange as
+  the whole palette.
+- **Hairline broadsheet** — thin rules between every block, a serif display and newspaper columns
+  standing in for an editorial idea.
+- **Glyph punctuation** — meta lines joined by middle dots (`Mar 3 · 5 min · Design`), arrows
+  glued onto link text (`Read more →`).
+- **Imitation material** — CSS bevels, embossing, stamped-metal, chalk or paper effects faking a
+  material the page never really shows. Show the real material as a photograph or produced asset,
+  or drop the effect.
+- **Geometric crop on an organic subject** — a circle, polygon or blob mask standing in for a
+  person's or object's real outline. Use the uncropped photograph or a cut-out with a real edge.
 
 **How to weigh it:** name the indicators you see and count them. One, with a plausible reason, is
 noted and passed. Two or more with no unifying rationale downgrade **Contextual fitness / Craft**
@@ -343,6 +357,9 @@ same finding.
 | Em dashes | Comma splices, every sentence a full stop | Colons, brackets or semicolons where natural |
 | "Be specific" | Invented numbers and anecdotes | The brief's facts, or a plainer line |
 | Short, punchy lines | A drumbeat of fragments | Let one sentence per section run long |
+| Tracked-caps labels | Mono labels, bold small caps | The body face a step smaller, sentence case |
+| Pills everywhere | Every corner at the scale's largest radius | Radius by role from the radius scale |
+| Middle-dot meta, glued arrows | Slashes or pipes between items; a chevron icon after every link | Meta items in their own slots; link text that names the destination |
 
 Don't over-correct: a list of three when there are three things, plain "is" and "has", and selling
 on a sales page are not tells.

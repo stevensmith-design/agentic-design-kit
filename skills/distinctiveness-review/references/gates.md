@@ -39,6 +39,10 @@ never quietly becomes keep or remove.
 | `hero-metric-layout` | a huge number with small supporting stats as the hero; a bare number as the whole headline | the number is the product's real, sourced claim and the visitor came for it |
 | `default-nav-footer` | a wordmark-links-button nav and a four-column link footer that the content did not shape | the site's real link count and grouping have that shape |
 | `single-font` | one family everywhere with no size or weight contrast | an Operate or Read surface, or the one family carries a clear size and weight hierarchy |
+| `tracked-caps-labels` | small spaced-out capitals as the page's label voice: nav, tags, table heads and captions, not only an eyebrow | a named brand system sets labels this way on purpose, or the labels are codes the visitor reads as codes |
+| `pill-everything` | every button, tag, input and badge fully rounded whatever its role | the radius scale gives pills one role (tags, say) and the rest follow the scale |
+| `acid-on-black` | a near-black ground with one neon accent as the whole palette | the brand owns that colour, or the use scene is dark (a stage, a cockpit, night use) and the accent marks state |
+| `broadsheet-default` | thin rules between every block, a serif display and newspaper columns standing in for an editorial idea | the content is published like a paper (issues, dated stories, an index) and the grid carries it |
 
 ## Decoration without a job
 
@@ -52,6 +56,8 @@ never quietly becomes keep or remove.
 | `mixed-icon-sets` | icons from more than one library or drawing style on one page | a second set has its own role (brand marks beside interface icons) |
 | `highlight-misplaced` | a highlighter band or decorative underline on words that carry no emphasis, or set off the text it marks | the marked words are the ones the sentence turns on |
 | `uniform-hover` | one hover treatment (scale, lift, glow) on unrelated kinds of element | the elements share one affordance and the treatment says so |
+| `imitation-material` | CSS bevels, embossing, stamped metal, chalk or paper effects faking a material the page never really shows | never: show the real material (a photograph or a produced asset) or drop the effect |
+| `geometric-crop` | a circle, polygon or blob mask standing in for a person's or object's real outline | the shape is the system's frame for every image of its kind (round avatars), not a cut-out stand-in |
 
 ## Honesty
 

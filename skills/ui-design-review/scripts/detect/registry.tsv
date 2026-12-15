@@ -125,3 +125,10 @@ ai-undesigned-run	general	quality	judgement	warning	kit	n/a	AI product: agent st
 ai-persona-voice	copy	slop	judgement	advisory	kit	n/a	AI product: anthropomorphic filler ("Let me take a look…") standing in for character
 dead-relative-link	general	quality	detect	warning	kit	live	a relative href (not #, a scheme, // or root-relative /) that resolves to no file beside the page; a folder resolves to its index.html, and an existing folder without one is not reported
 font-not-loaded	typography	quality	browser	warning	kit	live	the first family of rendered text is neither generic nor a common system face, and after document.fonts.ready it does not render (canvas width equals each generic fallback): declared but never loaded
+glyph-punctuation	copy	slop	detect	advisory	kit	live	meta line with ≥2 middle-dot/bullet separators in one element; an arrow glyph glued to the start or end of link/button text
+tracked-caps-labels	typography	slop	judgement	advisory	kit	n/a	small spaced-out capitals as the page's label voice (nav, tags, table heads, captions), not only eyebrows
+pill-everything	visual-details	slop	judgement	advisory	kit	n/a	every button, tag, input and badge fully rounded whatever its role
+acid-on-black	colour	slop	judgement	advisory	kit	n/a	a near-black ground with one neon accent as the whole palette
+broadsheet-default	layout	slop	judgement	advisory	kit	n/a	thin rules between every block, serif display and newspaper columns standing in for an editorial idea
+imitation-material	visual-details	slop	judgement	warning	kit	n/a	CSS bevels, embossing, stamped-metal, chalk or paper effects faking a material the page never shows
+geometric-crop	imagery	slop	judgement	advisory	kit	n/a	a circle, polygon or blob mask standing in for a subject's real outline

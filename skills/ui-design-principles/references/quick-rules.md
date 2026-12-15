@@ -74,7 +74,7 @@ Decision gates for the recurring five).
 
 ## AI-tell risk indicators (Tier 3 — co-occurrence, not per-item failure) (→ AI-tell risk indicators)
 
-- Assemblies, not single patterns: centered-hero assembly · icon-tile feature-card grid · badge-above-H1 · stat banner row · eyebrow-on-every-section · 01/02/03 markers · symmetry-everywhere
+- Assemblies, not single patterns: centered-hero assembly · icon-tile feature-card grid · badge-above-H1 · stat banner row · eyebrow-on-every-section · 01/02/03 markers · symmetry-everywhere · tracked-caps labels · pill everything · near-black + one acid accent · hairline broadsheet · middle-dot meta / glued arrows · imitation material · geometric crop on an organic subject
 - One in isolation may be fine; **weight rises as they stack** — 2+ with no unifying rationale = strong "assembled, not designed" tell → downgrade Contextual fitness / Craft
 - Fix is "break the assembly" (asymmetry, product-first, real screenshot), never "remove the gradient"
 - A removed pattern invites its stand-in in the same slot (badge → kicker; "not X but Y" → "rather than"; hype → virtue words): the stand-in is the same finding, so use the positive move (→ AI-tell risk indicators)

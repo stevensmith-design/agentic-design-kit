@@ -106,11 +106,11 @@ skill running. Invoke by name (`/direction-study`, `/starter-directions`, `/bran
 to refine what exists) and follow it; if you did not, say so.
 
 Build in passes to the production bar in `references/build/passes.md`: evidence on hand, a first
-visual implementation, responsive and state work, tokens by name, then post-build verification, the
-stamp and the log entry (`references/build/records.md`). Run `/ui-design-principles` throughout: its
-`ui-design-principles/references/quick-rules.md` before any visual decision, the named `rules.md`
-section at each decision point. **Where the system licenses range, spend it** — a page that never
-uses a size its system declares has under-delivered.
+visual implementation with a first-screen check, responsive and state work, tokens by name, then
+post-build verification, the stamp and the log entry (`references/build/records.md`). Run
+`/ui-design-principles` throughout: its `ui-design-principles/references/quick-rules.md` before any
+visual decision, the named `rules.md` section at each decision point. **Where the system licenses
+range, spend it** — a page that never uses a size its system declares has under-delivered.
 
 ### 5 · Render it, and look at it
 

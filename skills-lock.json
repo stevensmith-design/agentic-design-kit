@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generated": "2026-12-08T06:40:46Z",
+  "generated": "2026-12-15T13:01:34Z",
   "provenance": "SHA-256 snapshot of the canonical agentic-design-kit workflow sources",
   "skills": {
     "brand-to-system": {
       "fileCount": 14,
-      "rollup": "6f78fbe175a071aaf52927a3322217d5c9adc589e4101bcf986c07695822576f",
+      "rollup": "c8aea71cacdb7723ca64399c27476ae4cb63be8003d1cbc838c4fe0378f668fa",
       "files": {
-        "SKILL.md": "639b3b0d9698835cfddf99eaddaad1005dd19f49e390f9c638e6e52a140bb65e",
+        "SKILL.md": "99db3d0a81bfcb128b2c9d508af900bfdc300feef270bcc1cb21fad9cae8a6df",
         "evals/evals.json": "c48c54c85486eea4a389a83d9a0b85bd14a10bd523fd7d5c6187e6527625aaa1",
         "examples/example-studio/brand.json": "956602a3660f0b6f88419debbe26604c7da0670b59bf99a39fbd22a375ede662",
         "examples/example-studio/derived/DESIGN.md": "2392362bab4cc10360642d032b2c8dd26632331328a5d27a605afcbe91ae1ada",
@@ -25,18 +25,18 @@
     },
     "design-build": {
       "fileCount": 271,
-      "rollup": "4b68e7e3caa7040309afd8f85a486f5db93feca1f9e16b9fc285127a8865fd9c",
+      "rollup": "ada715b18229cc2a4d06fa9b07517b4f7f3e3202a622d906d43c24724ecc4942",
       "files": {
-        "SKILL.md": "3655a04b5c2765a3bd2e6124bc9452ab0adbe12613e5e710de6f860146a032a5",
+        "SKILL.md": "0c1051789e9922697630c547edd0d666e3082911ff0621324cc5bf9df6a5892b",
         "evals/evals.json": "0b3a99cfef598afd1df308edf18114dd79ff0837229863a2de25a0aed41b1c0c",
         "references/build/component-scope.md": "baa439ab107dc828c5e3eeeeda38f9c7660f0ecf200596c74fb9487e2a5fc8ad",
         "references/build/enrichment.md": "abe461ab5387b070e0e91b3415154e0918d46109b1aacc52e21370e93c032c3b",
-        "references/build/passes.md": "2da64e7fe769e6e57dec3bdb968bf64802bcf7c1d15cd0fc0bd247de2b276e4f",
+        "references/build/passes.md": "15ede3289e50c715b4dcf559b35d4e7af62454933d5c6efaa13591f43d42a1d1",
         "references/build/records.md": "c7e42eeca759ac66d4942ea9da6e1d3803e561db12ecde6a322338728b9ba280",
-        "references/build/redesign.md": "ec300b220024f5924f353a6db4f4cc31f14792fe1e529329a57a34544c05c90e",
+        "references/build/redesign.md": "e842e23d90234f794a0bb3eec8fa17a6539517e37f2862140eaf207e564f67ee",
         "references/build/variation.md": "d38c43ece20ed34eb39c8be67190d4059e40dd04f1322664577a48c1cf11d508",
         "references/direction/custom-direction.md": "cb3636f1e08de330439ac85129c84984c612ce466cd0ef0beaa1537bf547f5b0",
-        "references/direction/discovery.md": "bff016d8807eae38ce62fe010b68f9c6763983c27c659488511c01e55d8e9f99",
+        "references/direction/discovery.md": "c590024972905c7a486ffd0970d70e400406ca3c148cfc83834bf47c0ee6cc90",
         "references/direction/routes.md": "e0486e26eb61a38ac067a9e5184bcf7746c61c4db70f5ec11d66ff6b8602ba15",
         "references/skill-invocation.md": "c68eeeb811539c2bd46239ef605dc73aafd19177c89fd7ddc3309774a94d3ca5",
         "references/structures/index.md": "bb2e2265f9801edbf5098c14905e702bdbf5c5c53816f5063f0a0ad3c1b42600",
@@ -297,7 +297,7 @@
         "tests/fixtures/records/unknown-structure/expect": "afd1acdc9e1a09f4ff80a3aa27069ab53a21f7fa45fbf18dbdee1ae37d6c3096",
         "tests/fixtures/records/unknown-structure/log.jsonl": "ea9ea2310704ae86594aef3bc56359aac901024bfe843dfbbeac435fdfef092b",
         "tests/fixtures/records/unknown-structure/stamp.css": "4adb97794d6b22a2280146aa1b22a1363d195c743520f762879e524defc74fe2",
-        "tests/run.sh": "19fd6c7995b378fcbf9691fdd76b236d66724876dffcea0eed711b55291d851a"
+        "tests/run.sh": "aa51325d8eb045797008cf0ce337119c4f037f11d467c2bc55f54487fa2f4060"
       }
     },
     "design-refine": {
@@ -406,9 +406,9 @@
     },
     "design-review": {
       "fileCount": 3,
-      "rollup": "8320a701f5dded5a4135165dd8e935ffae205c1b5ee476aa824cb38dd8a21efc",
+      "rollup": "61bb22846a0844f50d91a257f512e9df1dbe0cdd9ac62cac195d87be7af53b2c",
       "files": {
-        "SKILL.md": "d82353992f72d0f9345025a16ba5bf4291e4b57944111aab4b593c6e28127671",
+        "SKILL.md": "7b1dea29eeac4efe5e1475e62bf48d0572193d3c875f3d7469e379cb46eb79d4",
         "evals/evals.json": "a363c26b913d88e467cc2a24ca96fbd216f90362adeecf2a1d50891fb20a240c",
         "tests/run.sh": "69883d30159f2dcbd3d84e598e9b2a49de4d2974a5c7891dfeadb851ac01f347"
       }
@@ -494,11 +494,11 @@
     },
     "distinctiveness-review": {
       "fileCount": 45,
-      "rollup": "d1cf2fa6b225660d1d260c7975920ea11af93a1a9942c435bf79b41ec60c1eee",
+      "rollup": "f947c7bf87d1c49637fec714bfeed2ac34620c31959f0ab773694989b9a9af2b",
       "files": {
         "SKILL.md": "e40147b255476a9941a6b1ac3a1c1b5d9cac97a542348d79c95d6c9f02991dde",
         "evals/evals.json": "1f32a21014d3447f3afc16fe7b2f5551468916c66567f672f8637631256f90e5",
-        "references/gates.md": "0541c57dfcbfb8b3cadc440316f64087e35676b8be5522c1f2e2d72ece7ac32c",
+        "references/gates.md": "3543190eb007d0015208079af6d278f467d87376ee26b13b07c6541adcfb7905",
         "scripts/check-report.mjs": "8054dce3bd3bfd59af4fe7f4971655e9b2eb1e16c8b2ccac26ca974d8c530e32",
         "tests/check-gates.mjs": "f084e05892d08e34e643c430630708d7e877b64a081258b016859bc4214d6efe",
         "tests/fixtures/gates/duplicate-gate/expect": "4e5b7dc493d9c4748030e116f45e0f4faf630e7dba1827a70d7a9d6160a6a11d",
@@ -614,7 +614,7 @@
     },
     "ui-design-principles": {
       "fileCount": 12,
-      "rollup": "93fe1c62b8cdb64e6b8b81b7f291bed4e269d6e037dcf04a3f7146882cbc4be9",
+      "rollup": "ebc862464da7c84db1005ecf6216469e180cb78a58d90b7f22040c555f82cffa",
       "files": {
         "SKILL.md": "62e6b3bf000701e66ffb4037363e787dac1769889cb9824992cf1f0761ebab8f",
         "evals/evals.json": "4796a2f4a4c4a1dd5249c20161262e2bef95afc8734fa03551a5a7ad83a53a03",
@@ -623,16 +623,16 @@
         "references/design-system-template.md": "3b76ae07f48732b1051e4cde0885861f74b5300c1254f208cf6d25a5db47d78a",
         "references/material-3.md": "4240d168fd6506c2ecd542df1aa04af6b6662aded4ff8180b70ac1eaa7af623b",
         "references/motion-recipes.md": "7301d82933282485e9fa6dff204241c52e35a77d1e3513523b27ee28c1cbf874",
-        "references/quick-rules.md": "47d79808da9b3310ec1292f18f0fe8f9a23a8ad88457683d030e24af6cc3c67d",
+        "references/quick-rules.md": "0aaeaedc4621df8c51d6ad5dc282671b98e75c204d3a8c322c2e9eacdb762409",
         "references/reference-intake.md": "c87d67d90c124a47c02e29486b31b44cae54daf50fa347c72c02f88082519110",
-        "references/rules.md": "fa4b175bc86067e2a333fbdd81303bf9ac6480b5b44c2185c2411e6d45baa847",
+        "references/rules.md": "65920aa1bf9000eaa78f2be2ffe9722ba7bec14ad601fa1084d70a9752644ddb",
         "references/tokens-template.json": "2080863a5b029f9a3f4d613bf9a5c7177dcb33bafc7a6e138ce40b12d2a4a795",
         "tests/run.sh": "c8a76a6dee2355d6aca14b2ba28af7fc8dca37bed8f2d01edf87df7890664baa"
       }
     },
     "ui-design-review": {
-      "fileCount": 350,
-      "rollup": "ef8f6338086a4327430a17f15745f222abe1f17ef4bfd69a2cf4fd99cc0d68f7",
+      "fileCount": 353,
+      "rollup": "d20ea6c5283f9fd583a4b817fa13818dcbeb5cef4a3bc2ccf8f0215fabf75f3d",
       "files": {
         "SKILL.md": "aac5dcb0347c0716c53e0453955dee666a537b2f7f004471cc7ead750a2f940d",
         "evals/evals.json": "3c10774e5c67bd862bce8d74475ed967f07e2ca34c7860c4853a2b3b7c67e43a",
@@ -648,7 +648,7 @@
         "references/promote-findings.md": "2c5dee1fcdeae3638bb97f04970111991e1ec876c0f522f3470b691f8551404a",
         "references/repair-prescriptions.md": "bd9cfc81a2cbe4b0878f893c78c8ad4719a6d710412c7bca6d4e3a88b80ebcf4",
         "references/report-and-verdict.md": "7984972c2f870277ce522e4c24385aab5e23f8d0e47db015643b59e3c147e013",
-        "references/rules.md": "fa4b175bc86067e2a333fbdd81303bf9ac6480b5b44c2185c2411e6d45baa847",
+        "references/rules.md": "65920aa1bf9000eaa78f2be2ffe9722ba7bec14ad601fa1084d70a9752644ddb",
         "references/visual-checklist.md": "b0900d2172d86a93b204f5cf36d976b7ae133422a4e3ba9e0401b94cfd76a413",
         "scripts/cdp.mjs": "ff56f9c3cbee557a53f22f376ff9eaff7e5af4cc1395341a8ade0f9528255971",
         "scripts/detect/browser.mjs": "5dbc5699ace5c0a8aeec0d4de8f2f8cc1ed909472fd5fb645372f6657fab10fa",
@@ -666,9 +666,9 @@
         "scripts/detect/lib/select.mjs": "647c9389df0bc790914650fed797c22687b063a0f70e6f676bf4eb61e7fdcf16",
         "scripts/detect/lib/tokens.mjs": "518e9f8380cf537b7987c199844c1dd3daef337afcb837f809923188d15a99b9",
         "scripts/detect/lib/util.mjs": "8ca1bf79caf1900ac4a1e93dceba2fc81793901685974e30751fb99c2bcad7a4",
-        "scripts/detect/registry.tsv": "58f068c5e4a358c0b42e574457d8e0b2a173fabb5607c08e0798bc49e07d34aa",
+        "scripts/detect/registry.tsv": "c2b8579841adf21059d8b5faf4d059b43e80b2d2f809453f7bf61ea0430ac58d",
         "scripts/detect/rules/colour.mjs": "b990e6e044e5e15b5229d1df27d1263d86d1e0e17132a400533696bfc0b794f1",
-        "scripts/detect/rules/copy.mjs": "744564e2a0d31c00835868c88c0c58ce0a55f20c7ef9e7b2a9be2b823a0b9ca5",
+        "scripts/detect/rules/copy.mjs": "c643a5da47e1733f9c0d9017d6c7c39e49ea8475fb16d89782033d7dc8ea06d1",
         "scripts/detect/rules/general.mjs": "2553e33e363fce7c383c6f21e8a88549bd303b65ae874189fb1511ae4eb22120",
         "scripts/detect/rules/imagery.mjs": "29d4bf692600fd7d7df4d5f3a986a5e1381369bfea4f3a13ccea64c7201c1cc9",
         "scripts/detect/rules/layout.mjs": "6902b95ca55ffc6f9b1a308ac24e65fc7a12957939e5187b505ecc12eead2697",
@@ -738,6 +738,7 @@
         "scripts/detect/tests/clean/font-size-outside-ramp/index.html": "4465d7ceb554ea9d09f686056e8fa1784a215549f353ef148922b2a777bd4c0e",
         "scripts/detect/tests/clean/font-size-outside-ramp/tokens.json": "9b0044cb22b85cca79b8b0e21259bddc3b9f274152e71b41069e9cd3b9cb9e47",
         "scripts/detect/tests/clean/forced-contrast-cadence.html": "9c2215a5a6126d3068367f62c03811d1b5b16fb360b8513b0ad1271b8bfb17a2",
+        "scripts/detect/tests/clean/glyph-punctuation.html": "89372f3d1b779d41e17d9cea457eb4cafa933bd0d7898411e95b0f0b1fd3e409",
         "scripts/detect/tests/clean/gray-on-colour.html": "8ce734f060fa83475ebd05fa968e26dc1bcc95a7843a5347d0c3e9f8306b22f1",
         "scripts/detect/tests/clean/grid-line-background.css": "04f4ce2cb197306e9425c1d3ab7fbe61117d401c51793e3d9d33e264078d11c5",
         "scripts/detect/tests/clean/heavy-video.html": "ca00fa92bf31e816da195b345de37a0965fce05de05dc4ccbbd6ff62ba2ebe04",
@@ -757,7 +758,7 @@
         "scripts/detect/tests/clean/line-length.html": "0618b5a92a13351f1890b62dea4b67f5d05f0a898f36ab366e4bfa9813ee3696",
         "scripts/detect/tests/clean/low-contrast--clipped-gradient-text.html": "5bd7d96377563392b967c15f8828c10fc022b358db40c0d6dedc1e838d26d07d",
         "scripts/detect/tests/clean/low-contrast.html": "c95186755a84e4e9969f4c2edb0bfb56889e002e03a0935223ebb136d4d03bcc",
-        "scripts/detect/tests/clean/marquee--tag.html": "0b08121d9126f191eba7be8ffe26f354125d09fb541c8c0ef26161f323215229",
+        "scripts/detect/tests/clean/marquee--tag.html": "2c2f9f6740df5334f2008441579cbcb8646fe4ffa4751220093a052a03125e11",
         "scripts/detect/tests/clean/marquee.css": "e94f8dff561e3ec5e744b4f95a73680461b067a576c96192e21d7343c4c9aecb",
         "scripts/detect/tests/clean/monotonous-spacing.css": "1c4eb43e06ef108c155416ed8dc25a4a558eddfffe5f44c579d14463afdfe8f2",
         "scripts/detect/tests/clean/nested-cards--inline-tag.html": "1965bead40afb7072bf4d7a2d4d87c7d75dbe3fad3a4c396bad7913aea2fe498",
@@ -811,6 +812,8 @@
         "scripts/detect/tests/flag/font-size-outside-ramp/index.html": "44f7196f401cd66e931277be599434135d2439bc3b5e8f7c6d55e83ba2b73021",
         "scripts/detect/tests/flag/font-size-outside-ramp/tokens.json": "9b0044cb22b85cca79b8b0e21259bddc3b9f274152e71b41069e9cd3b9cb9e47",
         "scripts/detect/tests/flag/forced-contrast-cadence.html": "48420ed261f8d1dbfd395db732ef5ec477f2446a76ddb735f13f69147df8824e",
+        "scripts/detect/tests/flag/glyph-punctuation--arrow.html": "2c83ada71fd8f960be41a1065f9bff910ad6912f3b1abc375a0df2c765fbaff5",
+        "scripts/detect/tests/flag/glyph-punctuation.html": "d75677bf0f9aae8c2063e07a30f5736ca4c4ad24c245b81d59207b1176b69aed",
         "scripts/detect/tests/flag/gray-on-colour.html": "0310dac3422ad0e06ebdba00f607791776b701cfaa7fb7909938464c44330db0",
         "scripts/detect/tests/flag/grid-line-background.css": "8acb2fdb9376c9d29d356ae357788ffd59afaa5380ce27deddcfc2b050f8890e",
         "scripts/detect/tests/flag/heavy-video.html": "35a6f39ce456d03386e9de42ca90fd06f8af80632c2068db99d1ccd75dea4ce2",
@@ -828,7 +831,7 @@
         "scripts/detect/tests/flag/kicker-above-heading.html": "d0973c3a7ec272d8807dc9db7ab1f1572b03b975168174b980714c8915c19f31",
         "scripts/detect/tests/flag/line-length.html": "bf6ee7ecd463ca1255512b246f98af95dcdf94f44c8ac9dbaf84dd7703700ede",
         "scripts/detect/tests/flag/low-contrast.html": "974c4b87776bf85dda2aedc6dde28530d52ab1427421949033b37806888787e7",
-        "scripts/detect/tests/flag/marquee--tag.html": "37b1ba87b5c3fdac7038bc8e3dbda93f2e0c48f71cf52997395900311c9a935a",
+        "scripts/detect/tests/flag/marquee--tag.html": "e750ddcf79b5ccfa78b6bf85eee0db90840f006abc7db22d71cb34d63a5c76da",
         "scripts/detect/tests/flag/marquee.css": "3fa9b6ae353837b2ff07373e45815190064b77ea48bf714eac67828b5646d02d",
         "scripts/detect/tests/flag/monotonous-spacing.css": "e2ca1d2d88548dff8f2bf853c335406d3fb5fecb03f337496267b5f8b6ca24a9",
         "scripts/detect/tests/flag/nested-cards.html": "9d53a5ecb7a1d2ce58966c5c0f9153f4aed21e4d4a7e3238cedb01a8aba9a5b1",

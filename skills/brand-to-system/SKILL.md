@@ -20,6 +20,10 @@ and agree with the human-approved or reference-led direction. Never run this mer
 has references or lacks tokens; when the direction needs another colour, ground or separation strategy,
 use `/ui-design-system` Create/Reconcile to encode that direction instead.
 
+For a real, existing brand, every value in the brand file comes from the brand's own sources (its
+guide, its files, its live stylesheets) or from the person — never from memory. Name each value's
+source in the hand-off; a value with no source goes back to the person as a question.
+
 `brand-voice:*` covers voice and tone. This covers the visual half.
 
 ## Use

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { visibleText, textElements, norm, isHidden } from '../lib/util.mjs';
+import { visibleText, textElements, norm, isHidden, ownText } from '../lib/util.mjs';
 import { classList, textOf } from '../lib/html.mjs';
 
 function lineOfText(ctx, needle) {
@@ -143,4 +143,32 @@ const bannedOpener = {
   },
 };
 
-export default [placeholderPeople, cadence, theater, repeatedText, bannedOpener];
+
+// Two separator glyphs doing a layout job: a meta line strung together with middle dots or
+// bullets (two or more in one element), and an arrow glyph glued onto link or button text.
+const SEP = /\s[\u00B7\u2022\u2219]\s/g;
+const GLUED = /^[\u2190\u2039\u00AB]\s*\S|\S\s*[\u2192\u2197\u203A\u00BB\u27F6]$/;
+
+const glyphPunctuation = {
+  id: 'glyph-punctuation',
+  why: 'Meta joined by middle dots, or an arrow glued onto link text — separator glyphs standing in for layout and for a label that names where the link goes.',
+  fix: 'Give each meta item its own slot (a small list, spacing or a line break); make the link text name the destination and drop the glyph.',
+  kinds: ['html'],
+  run(ctx, report) {
+    for (const el of ctx.elements) {
+      if (isHidden(ctx, el)) continue;
+      const own = ownText(el);
+      if (/[\u00B7\u2022\u2219]/.test(own)) {
+        const n = (` ${norm(textOf(el))} `.match(SEP) || []).length;
+        if (n >= 2) report({ el, message: `Meta string joined by ${n} dot separators: "${norm(textOf(el)).slice(0, 60)}".` });
+      }
+      const interactive = el.tag === 'a' || el.tag === 'button' || (el.attrs && el.attrs.role === 'button');
+      if (interactive) {
+        const t = norm(textOf(el));
+        if (/[A-Za-z\u3040-\u9FFF]/.test(t) && GLUED.test(t)) report({ el, message: `Arrow glyph glued to link text: "${t.slice(0, 60)}".` });
+      }
+    }
+  },
+};
+
+export default [placeholderPeople, cadence, theater, repeatedText, bannedOpener, glyphPunctuation];

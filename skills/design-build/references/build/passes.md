@@ -49,6 +49,15 @@ Every named font must actually load from a shipped local file or approved provid
 be guaranteed, use the honest system stack in both the tokens and CSS. A preferred family followed
 by fallbacks is not "loaded" merely because the fallback renders.
 
+## First-screen check — before the rest of the page
+
+On a new page or screen, or a full-depth redesign, take passes 1 and 2 through the first viewport
+only, render it at 1280×800 and 375px, and have `/distinctiveness-review` look at that render in a
+fresh context. Gates that need the rest of the page are NOT ASSESSABLE there. Act on what it
+confirms (above all `direction-drift` and `category-reflex`), then build the rest. A weak direction
+costs minutes here and a rebuild at the end. This is a steer, not the review: step 6 still runs.
+Skip it for a component, a polish or a restyle.
+
 ## Pass 3 — states
 
 Every interactive element has its states (`rules.md` → *Behaviour, states and recovery*): default,
