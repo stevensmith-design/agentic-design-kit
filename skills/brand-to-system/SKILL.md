@@ -66,7 +66,7 @@ Fields earn their place by being read. Nothing is in the schema that the deriver
 - **Light grounds only.** Dark-ground derivation is not written; the deriver refuses rather than
   guessing.
 - **No support accent, no selection tokens, no dark mode.** The validator SKIPs those relationships.
-  Seven of its checks are SKIPped on a system this size — a `--strict` PASS covers the four required
+  On the worked example below, seven of its checks SKIP — a `--strict` PASS covers the four required
   relationships, not everything the validator can compute.
 - **It cannot judge the brand.** A PASS means the relationships cohere. Whether the anchor hue is
   any good is `ui-design-review` and human judgement.

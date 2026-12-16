@@ -213,10 +213,10 @@ Per the scope gate, a missing or incoherent system is established by the **`ui-d
 
 Once the tokens are defined (whether newly created or read from an existing file), run the
 token-graph validator **as a gate**, before building any component. Do not hard-code an install path
-— **discover** `ui-design-system/scripts/validate-tokens.py` from the active skill catalog/config,
-falling back to common vendor roots (`.claude/skills`, `.agents/skills`, `$SKILLS_ROOT`,
-`~/.claude/skills`) only if that fails, then run it `--strict` and **print the resolved path in your
-report** as evidence of which copy ran:
+— resolve `ui-design-system/scripts/validate-tokens.py` from the same kit root this skill came from
+(the active skill catalog/config, or the folder-execution root), never from a personal or global
+skills folder, then run it `--strict` and **print the resolved path in your report** as evidence of
+which copy ran:
 
 ```bash
 python3 <resolved>/validate-tokens.py . --strict
@@ -329,5 +329,5 @@ To make this skill always active for UI work in a project, add to the project's 
 
 ```
 ## UI Design
-Always apply @skills/ui-design-principles when creating or modifying any UI component, screen, or frontend file. Check for DESIGN.md and tokens.json at the project root and use them as the binding design contract. Read references/quick-rules.md before making any visual decisions, and open the named rules.md section at each decision point.
+Always apply @.claude/skills/ui-design-principles/SKILL.md when creating or modifying any UI component, screen, or frontend file. Check for DESIGN.md and tokens.json at the project root and use them as the binding design contract. Read references/quick-rules.md before making any visual decisions, and open the named rules.md section at each decision point.
 ```

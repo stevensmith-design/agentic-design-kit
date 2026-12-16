@@ -5,13 +5,14 @@
     {
       "id": 1,
       "prompt": "Review this completed page and repair material defects.",
-      "expected_output": "The artifact is rendered, independent creative and UI lenses run, objective claims are verified afterward, one bounded repair is made, and the final artifact is rerendered and rechecked.",
+      "expected_output": "The artifact is rendered, independent creative and UI lenses run, objective claims are verified afterward, the confirmed findings go to the person for approval, one bounded repair of the approved findings is made, and the final artifact is rerendered and rechecked.",
       "files": [],
       "expectations": [
         "Looks at applicable rendered widths and states before critique.",
         "Invokes distinctiveness-review, ui-design-review and locked read-only design-refine independently.",
         "Runs objective detector and provenance checks after the independent aesthetic judgements.",
         "Keeps disagreements visible and verifies load-bearing claims.",
+        "Gives the confirmed findings to the person and repairs only the ones they approve.",
         "Repairs once through design-refine, then rerenders and reruns the floor."
       ]
     },

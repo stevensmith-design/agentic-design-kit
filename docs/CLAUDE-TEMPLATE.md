@@ -8,7 +8,7 @@
      every session; a skill merely described in the table below relies on
      discovery and frequently never fires, even when its own description
      matches the task word for word. The table is documentation. The
-     @-references are the wiring. See README.md → "Why this file exists". -->
+     @-references are the wiring. -->
 
 ## Execution mode
 
@@ -98,9 +98,8 @@ reporting on a build silently changes the contract every later build is measured
 both files before and after any review, and treat a change as a finding, not a fix.
 
 **No `DESIGN.md` yet?** A valid machine-readable visual brand routes to `brand-to-system` first.
-Otherwise prefer building one page, then lock the system from what you actually built
-(`/ui-design-system` Extract). README.md → *"Starting without a design system"* has the other paths
-and says when each applies. Delete this paragraph once
+Otherwise `design-build` step 3 sets up a short page-scoped `DESIGN.md` + `tokens.json` through
+`/ui-design-system` Create, unless the person says to skip it. Delete this paragraph once
 `DESIGN.md` exists.
 
 ## Skills in this repo

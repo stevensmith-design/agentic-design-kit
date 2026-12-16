@@ -2,7 +2,7 @@
 
 The full list of relationships `scripts/validate-tokens.py` computes. SKILL.md keeps the invocation
 and the one-line caveat; this file is the detail it points at. The validator is **frozen** — its
-behaviour is locked by `tests/run.sh` (30/30 fixtures); a change lands as a new `pass/` + `fail/`
+behaviour is locked by `tests/run.sh`; a change lands as a new `pass/` + `fail/`
 fixture pair first, then the code.
 
 ## What it computes

@@ -1,8 +1,9 @@
 Use the installed agentic-design-kit plugin for this folder's design work. Before generating
 concepts or changing UI, verify its registered skill identities and packaged origins. A folder
 selection or arbitrary SKILL.md read is not proof of native activation. If the kit is unavailable,
-report the setup gap and stop that phase; do not substitute another design skill or canvas. For
-concepts, directions, alternatives or help choosing, activate the plugin's direction-study. Let
+report the setup gap and stop that phase; do not substitute another design skill or canvas. If
+this folder is the kit itself rather than a project, follow its CLAUDE.md folder-execution instead
+of this plugin check. For concepts, directions, alternatives or help choosing, activate the plugin's direction-study. Let
 that orchestrator activate supporting kit skills as their phases arrive; do not preload them all.
 Use original references directly. For standalone web studies here with no existing application,
 save one local HTML/CSS proof per direction, a linking index and desktop/mobile screenshots in this

@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generated": "2026-12-15T13:01:34Z",
+  "generated": "2026-12-15T14:26:24Z",
   "provenance": "SHA-256 snapshot of the canonical agentic-design-kit workflow sources",
   "skills": {
     "brand-to-system": {
       "fileCount": 14,
-      "rollup": "c8aea71cacdb7723ca64399c27476ae4cb63be8003d1cbc838c4fe0378f668fa",
+      "rollup": "4dc360c8b45264fe443ce7d9b88ba046fba8e9d02fd3190e8f52ca0b7e81eb19",
       "files": {
-        "SKILL.md": "99db3d0a81bfcb128b2c9d508af900bfdc300feef270bcc1cb21fad9cae8a6df",
+        "SKILL.md": "0bf61e460e3df8c157d40e0df422a3226944a961e4f98d6b1804e51752ed6d95",
         "evals/evals.json": "c48c54c85486eea4a389a83d9a0b85bd14a10bd523fd7d5c6187e6527625aaa1",
         "examples/example-studio/brand.json": "956602a3660f0b6f88419debbe26604c7da0670b59bf99a39fbd22a375ede662",
         "examples/example-studio/derived/DESIGN.md": "2392362bab4cc10360642d032b2c8dd26632331328a5d27a605afcbe91ae1ada",
@@ -25,9 +25,9 @@
     },
     "design-build": {
       "fileCount": 271,
-      "rollup": "ada715b18229cc2a4d06fa9b07517b4f7f3e3202a622d906d43c24724ecc4942",
+      "rollup": "95d62981d597fe70c5557641b48095ae2e87dae8b0a49c99071b61f72aeccf79",
       "files": {
-        "SKILL.md": "0c1051789e9922697630c547edd0d666e3082911ff0621324cc5bf9df6a5892b",
+        "SKILL.md": "84eba37cf4ed2cd50890c3bff09ba516059ded47bac8cf5fe97fdead4c608e38",
         "evals/evals.json": "0b3a99cfef598afd1df308edf18114dd79ff0837229863a2de25a0aed41b1c0c",
         "references/build/component-scope.md": "baa439ab107dc828c5e3eeeeda38f9c7660f0ecf200596c74fb9487e2a5fc8ad",
         "references/build/enrichment.md": "abe461ab5387b070e0e91b3415154e0918d46109b1aacc52e21370e93c032c3b",
@@ -302,9 +302,9 @@
     },
     "design-refine": {
       "fileCount": 98,
-      "rollup": "4133e19f2ede2f6351224a05947255bde2ecb5e4fc780f37f7c33d19e9be4e0d",
+      "rollup": "1939291c5c37cb5b26b2dcec49f4dc68fae6584432466ea44aded107ac8ae46c",
       "files": {
-        "SKILL.md": "d494a7c3ae02fd00d50394b64368838fb01ccd21876a0e9c52a30c7a91e1a0a3",
+        "SKILL.md": "58b2966116b82df79e4ab42bd3b7ae5b3eede0cb1ec354963b4fc8fa5d365fa3",
         "evals/evals.json": "8bac5c80b7797591c9ae61db2f4d78618606aadf262b225373cd3e78f3d84aa0",
         "references/edit/apply.md": "aceac6d9300c37c51ad3e014605637f11bd1a0fcc5f146153ed60c9abbc057e0",
         "references/edit/extract.md": "13ae822330af883591a150891e1fff8c5e99690d043af3fa2cace3f07b47b121",
@@ -406,18 +406,18 @@
     },
     "design-review": {
       "fileCount": 3,
-      "rollup": "61bb22846a0844f50d91a257f512e9df1dbe0cdd9ac62cac195d87be7af53b2c",
+      "rollup": "1215e36a244ef99498f3c2178873d082a63bba8cbf655223d6dff4bc04ae7257",
       "files": {
-        "SKILL.md": "7b1dea29eeac4efe5e1475e62bf48d0572193d3c875f3d7469e379cb46eb79d4",
-        "evals/evals.json": "a363c26b913d88e467cc2a24ca96fbd216f90362adeecf2a1d50891fb20a240c",
+        "SKILL.md": "cbdaad31993f2b1b790d4fb307074042ceb5449a6b20519724ad008c0a5a8b32",
+        "evals/evals.json": "33a3bf0b2fb3e08dfd71d4e460d54088670a8baaf80297e89e386a1681277148",
         "tests/run.sh": "69883d30159f2dcbd3d84e598e9b2a49de4d2974a5c7891dfeadb851ac01f347"
       }
     },
     "direction-study": {
       "fileCount": 73,
-      "rollup": "5b26cd1a3f871c495d1785ec15a8bafb81f9a1504d98bc566f27b59f003330d3",
+      "rollup": "54c0426fc65a43ffc8e254e0ab721e80f02e636f951a1b667e1c2b8d2e69eaf6",
       "files": {
-        "SKILL.md": "383a9eee274ba4b22a328b00efd099edd216c83ceb07c3a96fba31bd51ffea97",
+        "SKILL.md": "3803963e3ad7fd1a31fe9b31e70fe947ffaf72eefddd7ed63d8aee54be3f3ee8",
         "evals/evals.json": "b56867043b8a7c0d73bbf575386552dc5ff202b2415be1ed67c76df6a72295d9",
         "references/comparison-report.md": "b9ac187acf90601328081aca36c9813819256f1f42e29f06c913b86109e57f72",
         "references/diagnostics.md": "3e1b571436fe2d278886d8c7e6e34fa5cbdf977db56e306e4e66e05eaf173efa",
@@ -614,9 +614,9 @@
     },
     "ui-design-principles": {
       "fileCount": 12,
-      "rollup": "ebc862464da7c84db1005ecf6216469e180cb78a58d90b7f22040c555f82cffa",
+      "rollup": "cbca159cb16d6fd475a9f6075e4dcf005bb717bc223ced82ee092c1e9bd54742",
       "files": {
-        "SKILL.md": "62e6b3bf000701e66ffb4037363e787dac1769889cb9824992cf1f0761ebab8f",
+        "SKILL.md": "adbd7ac2d3f81b7ee9fd5d8bd057ef263405bf60f53850a5112b51d06fa3c830",
         "evals/evals.json": "4796a2f4a4c4a1dd5249c20161262e2bef95afc8734fa03551a5a7ad83a53a03",
         "references/ai-agentic-build.md": "1089cc425517882f60f5621c594aa8844c4cf5a9ee93d5fc56a8d44a400b225e",
         "references/design-directions.md": "74782bf8ec5df1399176c14150ec062448a66e3e366ce17645ef9c78cc7e1a69",
@@ -991,9 +991,9 @@
     },
     "ui-design-system": {
       "fileCount": 59,
-      "rollup": "274afc9c523e4115646adf327c540e808502cec8fe2c210b318e1661181b8b33",
+      "rollup": "70f1972ba7a01dc659d761c17ffe57187ecfbc0088c2f9ca9658d023334ec0a7",
       "files": {
-        "SKILL.md": "887a3bca00535728eff90ee1fd4c259ab5e5631c6e4e742e873fa484406ef87f",
+        "SKILL.md": "12c07d228089583cfd634b22e1e560b52f534d91b926ae526935bb86bdc2f4a2",
         "evals/evals.json": "16dc7559135db2200834e18eb85a04eca5b90e3d339a8334e4d022ee4b6ab73b",
         "references/brand-guidelines.md": "bb24e4bf43ef6c504792a53caf6405bc4eb27e8d6c976c6ab1fc88b9dcb5723a",
         "references/component-integration.md": "717ca8a276dde7e6b0bec28d00e4b5cc0d0cececb0bb6cdc8c1a92b5712da1d9",
@@ -1003,8 +1003,8 @@
         "references/mode-create.md": "0f538bd3bc96ed3052e3650219f02b45a77984436ba649e9754cb23e6ae23ab0",
         "references/mode-drift.md": "7b36a5bac578680c2d20b7e597d43e7d6dfcc58a7a2e2fa444b5c0fe7af461f7",
         "references/mode-extract.md": "593cbed9ea7e86a15e1bb780b5787e70676d6384cf4f94052522279a4009283b",
-        "references/validator-checks.md": "587548f7b262b10f2bddd65fcf0c413a82dd1cd14c2c7ca25cd6d1a11990019c",
-        "references/validator-rationale.md": "7165083604b47b3e9e523ee47594f55992c6ae02c6e7319f54a6d169b1d4e827",
+        "references/validator-checks.md": "9e82cd49674929146a665ff3f1b5d1c075a232b7e64e2817315cc6e3ae91d2c2",
+        "references/validator-rationale.md": "b35585a524fc70c4ac1f98862a36f7834629ab6167af738011746a00a845957c",
         "scripts/validate-tokens.py": "0fde518854c68c20108e5e5b071f0071b84d572a0976f248511d898f0fb63a7c",
         "tests/_assert.py": "e13728f4ae77a5c0fb42872dd6ad1fa0e6bf6e53462a3b83dd4a6e7134d959d2",
         "tests/_manifest.py": "730d1ae722f17efccd4c5f81f10690e805066127a07acc63db9fdc43c010b50e",

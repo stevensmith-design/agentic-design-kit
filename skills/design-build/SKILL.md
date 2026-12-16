@@ -12,9 +12,9 @@ metadata:
 
 **It never reports a finished page.** Do not report done, finished, complete or ready — only
 `/design-review` declares readiness. This skill does not review its own work: it **delegates** the
-review to `/design-review` in a fresh context and reports the state that comes back. A review run
-at the tail of the build's own context does not happen — observed four times; both times the
-lenses really ran, the reviewer had a context that had not built the artifact.
+review to `/design-review` in a fresh context and reports the state that comes back. A review left
+for the end of the build's own context gets skipped; the reviews that actually ran came from a
+context that had not built the artifact.
 
 Judged on three things, scored apart: **Creative ceiling** (made for this brief, or anyone's
 page?), **Quality floor** (AI tells, alignment, spacing, responsiveness, accessibility) and
@@ -139,11 +139,11 @@ the direction was fulfilled, not whether it matches a theme. Opening its `SKILL.
 hand over is fine; judging the work is not. Do not summarise your own findings as its input. **Do
 not review it yourself, and never in this context.**
 
-Report: what you built, the direction source and direction; what you fixed from the render; **the
-state the reviewer returned** (`REVIEWED`, `READY WITH PROPOSALS`, `READY`) as *its* verdict —
-never upgrade it; decisions only a person can make, apart from anything mechanical. **If the
-reviewer cannot be launched or cannot finish**, the state is `DRAFT — REVIEW REQUIRED`: say which
-and name `/design-review` as the recovery command — *"This has not been independently reviewed."*
+Report what you built, the direction source and direction, and what you fixed from the render;
+**the state the reviewer returned** (`REVIEWED`, `READY WITH PROPOSALS`, `READY`); never upgrade it;
+findings to approve before `/design-review` repairs them, and decisions only a person can make.
+**If the reviewer cannot be launched or cannot finish**, report `DRAFT — REVIEW REQUIRED`, why,
+`/design-review` as the recovery command, and *"This has not been independently reviewed."*
 
 ## On demand
 

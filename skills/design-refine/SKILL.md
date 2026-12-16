@@ -27,7 +27,7 @@ verb need — never a whole `references/` folder.
   costs one message; an unrequested edit across a codebase costs an afternoon.
 - **Edit lane:** the person approved a dry-run plan in this conversation, or asked in so many words
   for the change to be made ("polish the pricing page and apply it"), or `/design-review` started
-  this run, unlocked, to repair the material findings of a review the person asked for. The approval
+  this run, unlocked, to repair the material findings the person approved from that review. The approval
   covers that plan's scope and nothing wider.
 
 ## Lock

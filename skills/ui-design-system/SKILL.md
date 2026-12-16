@@ -51,7 +51,7 @@ python3 <resolved>/validate-tokens.py <project-dir>
 # or: --tokens PATH [--design PATH]   ·   --json for machine-readable output
 #     --theme PATH   diff shipped theme CSS against tokens.json (Drift mode; see references/mode-drift.md)
 #     --strict       required-role coverage becomes FAIL, not silent SKIP (Create gating)
-# Behaviour is locked by tests/run.sh (30/30 fixtures) — run it after any validator change.
+# Behaviour is locked by tests/run.sh — run it after any validator change.
 ```
 
 **Caveat.** Preserve the validator's exact verdict: exit 0 may be **PASS WITH WARNINGS**, not clean.
