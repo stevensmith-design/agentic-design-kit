@@ -12,19 +12,19 @@ reading the script. When a check's rationale changes, update both.
 
 - **Primary ↔ disabled distinctness (`distinct/primary-vs-disabled`).** An early calibration case exposed a CTA that read as disabled because an enabled
   primary and a ghost/disabled state were only ~1.92:1 apart at `#27A390` — confusable. The check
-  computes enabled-vs-disabled distance and warns on low separation. (`validate-tokens.py` ~L404.)
+  computes enabled-vs-disabled distance and warns on low separation.
 - **Badge/count-label-on-accent.** Small inline badge labels are caught by the render/inline sweep;
   the validator assesses the pair only when a badge fill role is declared (inline badges are
-  assessed during rendering). (~L381.)
+  assessed during rendering).
 - **Background ↔ card value step.** An early calibration case measured 1.033 on the canvas but 1.126 on the
   card it actually sits on; a canvas-only check misses it. The check evaluates the step against the
-  ground the element really sits on. (~L522.)
+  ground the element really sits on.
 - **Selection ≠ action second signal.** An early calibration case showed a mockup that dropped
   the scale-lift and the selected tile read as blending; the check reminds the reviewer to verify the
-  non-colour channel. (~L527.)
+  non-colour channel.
 - **Tinted-tile separation config.** A calibration configuration (12% tint + 1.04 lift + ink check,
   decorative border retired) is what the tile/well/chip/callout separation check guards; a
-  retired-border NOTE flagged the fragile config. (~L547–555.)
+  retired-border NOTE flagged the fragile config.
 - **Theme-vs-tokens drift ("green as false comfort").** Early calibration checks found the
   same failure class: `tokens.json` validated while the shipped theme CSS carried different values.
-  The `--theme` diff (Drift mode) exists to catch it. (~L773.)
+  The `--theme` diff (Drift mode) exists to catch it.

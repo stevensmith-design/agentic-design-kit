@@ -7,8 +7,8 @@ metadata:
 
 # direction-study
 
-This is an exploration workflow, not a production build. Its baseline is the original Design Skills
-Kit sequence: understand the brief and the actual references, form directions, make the smallest
+This is an exploration workflow, not a production build. Its sequence: understand the brief and the
+actual references, form directions, make the smallest
 useful visual proofs, compare them, and stop for a person to decide.
 
 The supplied references are creative inputs. Keep the originals directly available to the designer

@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: "Review a built UI artifact and repair what the independent lenses find. Use after a build or when asked to critique a page or screen. Renders first, invokes distinctiveness-review, ui-design-review and design-refine as separate lenses, adds ia-review when material, verifies claims with detectors afterward, repairs once, and is the only route that may report readiness."
+description: "Review a built UI artifact and repair what the independent lenses find. Use after a build or when asked to critique a page or screen. Renders first, invokes distinctiveness-review, ui-design-review and design-refine as separate lenses, adds ia-review when material, verifies claims with detectors afterward, repairs once what the person approves, and is the only route that may report readiness."
 metadata:
   version: 0.2.0
 ---
@@ -10,12 +10,12 @@ metadata:
 Run this in a context that did not build the artifact whenever possible. A fresh reviewer sees the
 work more clearly and preserves the separation between making and judging.
 
-The first-party replacements occupy the same integration points as the retired dependencies:
+The lenses:
 
 - `/distinctiveness-review` is the theme-free anti-slop and distinctiveness audit;
 - `/design-refine`, locked read-only, is the critique, audit and whole-product review;
-- `/ui-design-review` remains the rules and implementation lens;
-- `/ia-review` remains conditional on navigation, grouping, labels or hierarchy being material.
+- `/ui-design-review` is the rules and implementation lens;
+- `/ia-review` is conditional on navigation, grouping, labels or hierarchy being material.
 
 For every lens and repair handoff, follow `../design-build/references/skill-invocation.md`:
 activate natively or execute verified local workflows in folder mode, and report completed evidence.
@@ -100,11 +100,18 @@ product. Surface conflicts with accessibility or strong practice; do not silentl
 
 ## 6 · Repair once through `/design-refine`
 
-Invoke `/design-refine` again as a new, unlocked edit run whose approved scope is the confirmed material
-findings. Preserve the accepted direction. One bounded pass; after it, rerender affected widths/states
+First give the confirmed material findings to the person and let them choose which to repair: all,
+some or none. A request to "review and repair" does not approve findings nobody has seen yet. If no
+person can answer in this run (for example, the review runs as a delegated subagent), stop before
+repair and report `REVIEWED` with the findings awaiting approval; the repair runs later, once they
+are approved.
+
+Then invoke `/design-refine` again as a new, unlocked edit run whose scope is the findings the person
+approved. Preserve the accepted direction. One bounded pass; after it, rerender affected widths/states
 and rerun the objective floor. The final reported checks must describe the final artifact.
 
-If no edit was requested or this is a critique-only task, skip repair and say so.
+If no edit was requested, the person approved none, or this is a critique-only task, skip repair and
+say so.
 
 ## 7 · Report
 

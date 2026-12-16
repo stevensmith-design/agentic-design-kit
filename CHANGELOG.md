@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- design-review gives its confirmed findings to the person before repairing; the one bounded
+  repair covers only the findings they approve. A review with no one to ask (such as a delegated
+  subagent) stops at `REVIEWED` with the findings awaiting approval.
+- Instruction cleanup from a prompt audit: the project template now matches design-build on
+  starting without a system (page-scoped `DESIGN.md` + `tokens.json` first); ui-design-principles
+  resolves the validator from the kit's own root, never a personal skills folder; dead README
+  pointers, drifted line numbers and fixture counts, and wording about earlier kit versions are
+  gone. Cowork folder instructions defer to `CLAUDE.md` when the folder is the kit itself.
 - Redesigns name their depth first (polish, restyle or full) and never blend them. Before the
   first edit the build records what works on the page (links, form fields, handlers, ids and test
   hooks, scripts, headings) and diffs it after the last; anything missing is restored or recorded
