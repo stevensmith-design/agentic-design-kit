@@ -47,13 +47,12 @@ out; the build says when.
 
 ## Submitting
 
-Submit this repository with the subfolder `plugin-edition/<name>`. The icon is a square PNG
-(512–2048 px, under 2 MB) in `.claude-plugin/` whose file name no text uses, even as a plain word:
-`ads-mark.png`. The directory suggests `.claude-plugin/icon.png`, but it reads every "icon" in
-the skills as pointing to the icon, and then refuses a new plugin for carrying an image it can't
-check (the 2.1.1 submission was refused for this). Keep `ads-mark.png` and treat the placement
-suggestion as advice. The listing icon is set only the first time the plugin is saved or
-submitted. The build checks the name, size and bytes.
+Submit this repository with the subfolder `plugin-edition/<name>`. The edition ships **no icon**.
+With one, the directory refused it twice as "images or fonts that the automated review can't
+check" (as `.claude-plugin/icon.png` in 2.1.1 and as `ads-mark.png` in 2.1.2): its rule counts an
+icon as unreviewable when any text "names an image file or points to the icon", and these design
+skills talk about icons, SVG and images throughout. Adding an image to a live plugin counts as a
+change that needs an appeal. If an icon is added, the build checks its name, size and bytes.
 
 ## Installing the full kit as a plugin
 
