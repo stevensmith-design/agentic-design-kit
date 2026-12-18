@@ -47,11 +47,13 @@ out; the build says when.
 
 ## Submitting
 
-Submit this repository with the subfolder `plugin-edition/<name>`. The icon must be a square PNG
-(512–2048 px, under 2 MB) at `.claude-plugin/icon.png` (`overlay/.claude-plugin/icon.png` here), and
-no text may name that file. The listing icon is set only the first time the plugin is saved or
-submitted. The build checks all of this, and screens the image's bytes for patterns the safety scan
-reads as commands.
+Submit this repository with the subfolder `plugin-edition/<name>`. The icon is a square PNG
+(512–2048 px, under 2 MB) in `.claude-plugin/` whose file name no text uses, even as a plain word:
+`ads-mark.png`. The directory suggests `.claude-plugin/icon.png`, but it reads every "icon" in
+the skills as pointing to the icon, and then refuses a new plugin for carrying an image it can't
+check (the 2.1.1 submission was refused for this). Keep `ads-mark.png` and treat the placement
+suggestion as advice. The listing icon is set only the first time the plugin is saved or
+submitted. The build checks the name, size and bytes.
 
 ## Installing the full kit as a plugin
 

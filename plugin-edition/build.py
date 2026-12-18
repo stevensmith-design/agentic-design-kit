@@ -297,12 +297,14 @@ def build(out):
                 errors.append(f'{icon} is {w}x{h}: it must be square, 512-2048 px')
         if len(b) > 2 * 1024 * 1024:
             errors.append(f'{icon} is over 2 MB')
-        if icon != '.claude-plugin/icon.png':
-            errors.append(f'the icon is at {icon}: the directory wants .claude-plugin/icon.png')
-        # Text that names the icon's file reads as pointing to an image.
+        # The directory reads any text that names the icon's file as pointing to an image, matching
+        # its name loosely, as a plain word. Then a new plugin's icon counts as an image it can't
+        # check, and the plugin is refused. "icon" is a common word in these skills, so the icon
+        # can't be called icon.png, even though the directory suggests that path (as advice).
+        stem = re.compile(r'\b' + re.escape(Path(icon).stem) + r'\b', re.I)
         for p in text:
-            if p.name != 'plugin.json' and Path(icon).name.lower() in p.read_text().lower():
-                errors.append(f'{p.relative_to(out)} names {Path(icon).name}, the icon\'s file')
+            if p.name != 'plugin.json' and stem.search(p.read_text()):
+                errors.append(f'{p.relative_to(out)} uses the word "{Path(icon).stem}", the icon\'s file name: rename the icon')
     return errors, notes, len(allf), size, version
 
 
