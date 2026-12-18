@@ -27,8 +27,7 @@ registers, density/motion/type-sizing/decoration differ by register.
 
 **Direction gate (→ design-directions.md):** classify visual language separately from layout,
 content primitive, theme/mode, effect, and responsive/accessibility requirements. Commit one
-dominant language plus an exclusion sentence. When available, `ui-ux-pro-max` may retrieve
-candidates; project evidence and this skill adjudicate them.
+dominant language plus an exclusion sentence.
 
 ## Quality requirements (Tier 1 — non-negotiable)
 

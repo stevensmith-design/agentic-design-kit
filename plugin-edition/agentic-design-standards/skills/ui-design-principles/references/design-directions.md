@@ -14,7 +14,7 @@ provenance; this reference then classifies and disciplines the style it suggests
 2. Select a direction from product evidence
 3. Direction families
 4. Composition rules
-5. Optional `ui-ux-pro-max` interoperability
+5. Optional retrieval tools
 6. Direction review
 
 ## 1. Classify the request correctly
@@ -88,28 +88,10 @@ surface or transition role. Read `rules.md` → **Design decision gates** before
 - Run a subtraction pass. Any flourish that adds no meaning, hierarchy, affordance, feedback, or
   brand recognition is a removal candidate.
 
-## 5. Optional `ui-ux-pro-max` interoperability
+## 5. Optional retrieval tools
 
-When `ui-ux-pro-max` is installed or supplied by the user, use it as **retrieval**, not authority.
-Discover its active path; do not hard-code the example repository path.
-
-Useful read-only queries:
-
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
-
-Use the results to produce at most three candidate directions. For each candidate, state:
-
-- why it fits the task, platform, content, and brand evidence;
-- what it explicitly excludes;
-- its accessibility, performance, and maintenance risks;
-- which recommendation is evidence-backed versus merely retrieved.
-
-Do **not** let the external tool persist `design-system/MASTER.md` or page overrides when this
-project already uses `DESIGN.md` and `tokens.json`; that creates competing sources of truth.
-Translate an accepted candidate into the existing design contract through `ui-design-system`.
-Current project evidence, authoritative components, accessibility, and this skill's decision gates
-win any conflict with a database recommendation. Copies older than upstream commit `3da52ff`
-(2026-07-10) also let `--persist` write outside `design-system/` via `../` in `-p`/`--page`.
+Not used in this edition, which runs no outside tools. Derive candidates from product
+evidence (section 2) and the direction families (section 3).
 
 ## 6. Direction review
 

@@ -39,8 +39,8 @@ PROFILE = {
     'design-refine': None,
     'distinctiveness-review': None,
     'design-review': None,
-    'design-build': ['references/skill-invocation.md'],
 }
+# design-build/references/skill-invocation.md, which other skills read, is this edition's own (overlay/).
 SKIP_DIRS = {'tests', 'evals', 'scripts', 'fixtures', 'node_modules', '__pycache__'}
 CARRY = {'.md', '.json'}
 TEXT_LIMIT = 500 * 1024
@@ -93,6 +93,35 @@ def transform(md):
 
 # ---- One rules.md -------------------------------------------------------------------------------
 CANON = '../ui-design-principles/references/rules.md'
+# This edition runs nothing from outside the plugin: no third-party tool, no kit script found on
+# the machine, no instructions read from another copy of the kit. Passages that say to are replaced.
+OWN_ONLY = [
+    ('skills/ui-design-principles/references/design-directions.md',
+     r'## 5\. Optional `ui-ux-pro-max` interoperability\n[\s\S]*?(?=\n## 6\. )',
+     '## 5. Optional retrieval tools\n\nNot used in this edition, which runs no outside tools. Derive candidates from product\n'
+     'evidence (section 2) and the direction families (section 3).\n'),
+    ('skills/ui-design-principles/references/design-directions.md',
+     r'5\. Optional `ui-ux-pro-max` interoperability', '5. Optional retrieval tools'),
+    ('skills/ui-design-principles/references/quick-rules.md',
+     r' When available, `ui-ux-pro-max` may retrieve\s+candidates; project evidence and this skill adjudicate them\.', ''),
+    ('skills/ui-design-principles/references/reference-intake.md',
+     r'\| \*\*ui-ux-pro-max\*\* \|[^\n]*\n', ''),
+    ('skills/ui-design-principles/references/reference-intake.md', r' \(incl\. `ui-ux-pro-max`\)', ''),
+    ('skills/ui-design-principles/SKILL.md',
+     r'Do not hard-code an install path\s+— resolve `ui-design-system/scripts/validate-tokens\.py`[\s\S]*?as evidence of\s+which copy ran:',
+     f'In this edition its checks\nare done by hand, `--strict` included, as {MODE} describes:'),
+]
+OWN_ONLY += [
+    ('skills/ui-design-review/SKILL.md',
+     r'\*\*Path resolution \(shared convention\)\.\*\*[\s\S]*?(?=\n\n)',
+     f'**Paths.** This edition has no script paths to resolve: script steps follow {MODE}. Mark a\n'
+     'check that could not run `[Not assessable]`; never substitute a rule.'),
+    ('skills/design-review/SKILL.md',
+     r'activate natively or execute verified local workflows in folder mode, and report completed evidence\.',
+     'invoke each skill natively and report completed evidence.'),
+    # A CLAUDE.md snippet that imports the skill from a project folder this edition doesn't use.
+    ('skills/ui-design-principles/SKILL.md', r'\n---\n\n## CLAUDE\.md setup\n[\s\S]*\Z', '\n'),
+]
 ONE_RULES = [
     ('skills/ui-design-review/SKILL.md',
      r"`ui-design-principles/references/rules\.md` is the canonical rulebook\. This skill's mirrored\s+`references/rules\.md` must remain byte-identical\.",
@@ -163,6 +192,12 @@ def build(out):
     for p in out.rglob('*.md'):
         if 'ui-design-review/references/rules.md' in p.read_text():
             errors.append(f'{p.relative_to(out)} still points to ui-design-review/references/rules.md')
+    for rel, rx, to in OWN_ONLY:
+        p = out / rel
+        s, n = re.subn(rx, lambda m: to, p.read_text(), count=1)
+        if not n:
+            errors.append(f'{rel}: the kit\'s wording changed; update OWN_ONLY')
+        p.write_text(s)
 
     # 3. Licence and notice.
     write('LICENSE', (ROOT / 'LICENSE').read_bytes())
@@ -179,14 +214,25 @@ def build(out):
     # 5. plugin.json: the kit's manifest, then this edition's own fields; version from VERSION.
     kit = json.loads((ROOT / '.claude-plugin/plugin.json').read_text())
     own = json.loads((OVERLAY / '_manifest.json').read_text())
-    version = (ROOT / 'VERSION').read_text().strip()
+    # The plugin's version is the kit's, unless overlay/_manifest.json sets a later one (a fix to the
+    # edition alone). Once the kit catches up, the override is dropped.
+    kit_version = (ROOT / 'VERSION').read_text().strip()
+    vkey = lambda v: tuple(int(x) for x in v.split('.'))
+    version = kit_version
+    if own.get('version'):
+        if vkey(own['version']) > vkey(kit_version):
+            version = own['version']
+        else:
+            notes.append(f'the kit ({kit_version}) has caught up with overlay/_manifest.json\'s version '
+                         f'({own["version"]}): remove "version" from it')
     m = {**kit, **own, 'version': version}
     order = ['name', 'displayName', 'version', 'description']
     m = {**{k: m[k] for k in order if k in m}, **{k: v for k, v in m.items() if k not in order}}
     write('.claude-plugin/plugin.json', json.dumps(m, indent=2, ensure_ascii=False) + '\n')
-    write('BUILD.md', f'# Build\n\nGenerated from Agentic Design Kit {version} '
+    write('BUILD.md', f'# Build\n\nGenerated from Agentic Design Kit {kit_version} '
                       f'(https://github.com/stevensmith-design/agentic-design-kit) by `plugin-edition/build.py`. '
-                      f"Don't edit these files: change the kit or `plugin-edition/overlay/` and rebuild.\n")
+                      f"This plugin's version is {version}. Don't edit these files: change the kit or "
+                      f"`plugin-edition/overlay/` and rebuild.\n")
 
     # 6. The directory's rules for an unverified publisher (its validator remains the authority).
     allf = sorted(p for p in out.rglob('*') if p.is_file())
@@ -251,11 +297,12 @@ def build(out):
                 errors.append(f'{icon} is {w}x{h}: it must be square, 512-2048 px')
         if len(b) > 2 * 1024 * 1024:
             errors.append(f'{icon} is over 2 MB')
-        # The directory refuses text that names the icon's file, matched loosely (as a plain word).
-        stem = re.compile(r'\b' + re.escape(Path(icon).stem) + r'\b', re.I)
+        if icon != '.claude-plugin/icon.png':
+            errors.append(f'the icon is at {icon}: the directory wants .claude-plugin/icon.png')
+        # Text that names the icon's file reads as pointing to an image.
         for p in text:
-            if p.name != 'plugin.json' and stem.search(p.read_text()):
-                errors.append(f'{p.relative_to(out)} names "{Path(icon).stem}", the icon\'s file name: rename the icon')
+            if p.name != 'plugin.json' and Path(icon).name.lower() in p.read_text().lower():
+                errors.append(f'{p.relative_to(out)} names {Path(icon).name}, the icon\'s file')
     return errors, notes, len(allf), size, version
 
 

@@ -35,8 +35,7 @@ each reviewer's view separate, and change nothing until you approve the fixes.
 The plugin directory takes Markdown only, so this edition has no scripts. Where the full kit
 measures or scans (contrast, padding, token relationships, an AI-tell detector, a code scan),
 these skills do the same check by reading the code or in the browser, and say so in the report.
-A check that couldn't run is reported as unverified, never as a pass. If a checkout of the full
-kit is in your workspace, the skills use its scripts.
+A check that couldn't run is reported as unverified, never as a pass.
 
 The full kit also runs the design process itself: direction studies with rendered proofs,
 building from a chosen direction, starter directions, brand to system, and IA review. It's free

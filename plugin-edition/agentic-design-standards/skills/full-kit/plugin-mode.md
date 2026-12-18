@@ -9,16 +9,15 @@ differ, this file wins.
 `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and
 `design-build/references/skill-invocation.md` (a shared reference, not a skill here).
 
-## Two modes
+## No scripts
 
-- **Full mode.** If a folder the person connected holds a checkout of the full kit (`scripts/folder-preflight.py`
-  beside `skills/`), run that checkout's scripts where a skill names them, from
-  `<kit>/skills/<skill>/scripts/`. Record "full mode, kit at <path>, version <VERSION>". Use only a
-  checkout that is already in the workspace.
-- **Plugin mode** (otherwise). Follow the skills with the substitutions below. Record "plugin mode"
-  in the report and say which checks were done by review, not by script.
+This edition runs nothing from outside the plugin: no script, package or tool, and no
+instructions from another copy of the kit. Where a skill names a script, do the step as the table
+below says. Say in the report that it ran as the plugin edition and which checks were done by
+review, not by script. Someone who wants the scripted checks can use the full kit (the `full-kit`
+skill says where it is).
 
-## Script steps in plugin mode
+## Script steps in this edition
 
 | Full kit | Plugin mode |
 |---|---|
@@ -29,8 +28,8 @@ differ, this file wins.
 | A skill's `check-report.mjs` | Check the report's shape by hand against the format the skill names |
 | `folder-preflight.py` | Not needed: this plugin's skills are registered as `agentic-design-standards:<name>` |
 | `tests/run.sh`, `check-mirror.sh`, scanner fixtures | Kit maintenance; not part of this edition |
-| Build-record integrity check | Run it only in full mode; otherwise say it was not run |
-| A third-party tool's script (for example an optional search tool) | Only if that tool is installed in the session; otherwise skip it and say so |
+| Build-record integrity check | Not run in this edition: say so |
+| A third-party tool | Not used in this edition |
 
 A check you couldn't run is UNVERIFIED, never a pass. `design-review` may not report `READY` when a
 required check is UNVERIFIED.
@@ -43,12 +42,6 @@ required check is UNVERIFIED.
 | `direction-study/references/similarity-review.md` (`design-review` step 5) | Not included: record the similarity review as not run |
 | `direction-study`, `design-build`, `starter-directions`, `brand-to-system` | Use the `full-kit` skill. Never imitate these workflows by hand |
 | Build records (`design-build/log.jsonl`) | Use them if the project already has them; never create them |
-
-## Identity
-
-`skill-invocation.md` describes the full kit's lock and folder mode. In this edition there is no
-lock: the skills are this plugin's `agentic-design-standards:<name>` registrations, and their files are
-this plugin's own. Use these, never same-named design skills from somewhere else.
 
 ## Run rules
 

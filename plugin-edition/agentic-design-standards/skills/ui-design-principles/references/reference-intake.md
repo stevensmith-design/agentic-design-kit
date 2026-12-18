@@ -40,7 +40,6 @@ and an explicit boundary, not a dossier.
 | **Relume** | Marketing IA, sitemap, and wireframe candidate → `ia-review` |
 | **React Bits** and copy-in effect libraries | Gated single-signature-motion candidate → `rules.md` → *Motion* (the complex-motion gate) |
 | **GSAP** | Complex-motion implementation, after the motion concept is approved → the same gate |
-| **ui-ux-pro-max** | Searchable style/direction candidate retrieval → `design-directions.md` §5 |
 | **Screenshot / live site** | Visual evidence requiring provenance and an explicit scope of what was seen |
 | **Inspo** (inspomcp.dev) and other capture archives | Screenshots are visual evidence like any live site; each per-site `DESIGN.md` is an unverified hypothesis, as for getdesign.md. The archive leans to one SaaS look, so used alone it pulls work toward sameness |
 
@@ -75,7 +74,7 @@ Once the packet is recorded, route the accepted idea to the skill that owns its 
 - structure / sitemap / wireframe candidate → `ia-review`;
 - component adoption → `ui-design-system` → `references/component-integration.md` (tiered A/B/C);
 - motion (GSAP, React Bits) → `rules.md` → *Motion*, the complex-motion gate;
-- style / direction candidate (incl. `ui-ux-pro-max`) → `design-directions.md`.
+- style / direction candidate → `design-directions.md`.
 
 The reference proposes; project evidence and these skills adjudicate.
 

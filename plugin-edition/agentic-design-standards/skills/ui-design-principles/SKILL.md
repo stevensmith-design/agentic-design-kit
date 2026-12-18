@@ -212,11 +212,8 @@ Per the scope gate, a missing or incoherent system is established by the **`ui-d
 ### Validator gate — the system must cohere before the first component
 
 Once the tokens are defined (whether newly created or read from an existing file), run the
-token-graph validator **as a gate**, before building any component. Do not hard-code an install path
-— resolve `ui-design-system/scripts/validate-tokens.py` from the same kit root this skill came from
-(the active skill catalog/config, or the folder-execution root), never from a personal or global
-skills folder, then run it `--strict` and **print the resolved path in your report** as evidence of
-which copy ran:
+token-graph validator **as a gate**, before building any component. In this edition its checks
+are done by hand, `--strict` included, as `plugin-mode.md` (in the `full-kit` skill's folder) describes:
 
 > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
@@ -317,13 +314,3 @@ It is cheap and it fails early, while one component depends on the new value ins
 shipping — and reporting the bootstrap PASS as if it covered the finished token set is the
 cleared-gate claim this skill tells reviewers not to accept.
 
----
-
-## CLAUDE.md setup
-
-To make this skill always active for UI work in a project, add to the project's CLAUDE.md:
-
-```
-## UI Design
-Always apply @.claude/skills/ui-design-principles/SKILL.md when creating or modifying any UI component, screen, or frontend file. Check for DESIGN.md and tokens.json at the project root and use them as the binding design contract. Read references/quick-rules.md before making any visual decisions, and open the named rules.md section at each decision point.
-```

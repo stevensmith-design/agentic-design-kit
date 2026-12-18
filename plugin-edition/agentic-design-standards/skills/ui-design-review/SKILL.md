@@ -30,16 +30,8 @@ override, if made, is legible rather than self-granted.
 - If a dependency is unavailable, continue with the evidence available and mark the affected
   checks **[Not assessable]**; do not invent a substitute rule.
 
-**Path resolution (shared convention).** The `<ui-design-review-path>` / `<ui-design-system-path>`
-placeholders below are **resolved once from the active skill catalog/project configuration** — do
-not
-hand-substitute a guessed root like `.claude/skills`. Resolve each sibling/self location, **print
-the
-resolved absolute path in your report as evidence** of which copy ran, and if a resource cannot be
-resolved, **report the missing coverage cleanly** (mark the affected checks `[Not assessable]`)
-rather
-than fabricating a path or a result. `ui-design-principles` and `ui-design-system` use the same
-convention.
+**Paths.** This edition has no script paths to resolve: script steps follow `plugin-mode.md` (in the `full-kit` skill's folder). Mark a
+check that could not run `[Not assessable]`; never substitute a rule.
 
 ## Review model
 

@@ -11,7 +11,7 @@ This plugin is the directory edition of Agentic Design Kit: its design standards
 The full kit, on GitHub, also runs the design process itself, with scripts this edition can't
 carry. This skill points to it. It never runs those workflows by hand or imitates them.
 
-Other skills here read `plugin-mode.md` in this folder: how script steps work in this edition.
+Other skills here read `plugin-mode.md` in this folder: how script steps are done without scripts.
 
 ## When asked for one of these
 
@@ -27,10 +27,9 @@ now, if anything fits. Never print or run commands that download or install anyt
 | A machine-readable brand file to a design system | `brand-to-system` | Maps the brand file onto tokens and a system | `ui-design-system` can create a system from a written brief or brand guide |
 | Navigation, grouping, labels, page structure | `ia-review` | An information-architecture review of structure, journeys and labels | `design-refine` covers whole-product critique, without the IA method |
 
-## If the full kit is already here
+## If the person already has the full kit
 
-If a folder the person connected holds the full kit (`START-HERE.md` and `scripts/folder-preflight.py`
-beside `skills/`), read its `START-HERE.md` and use it for the workflow asked for: it is the same
-kit with its scripts. The full kit can also be installed as its own plugin, `agentic-design-kit`,
-beside this one; each plugin's skills carry their own prefix, so both can stay enabled. When both
-offer a skill, the full kit's copy (`agentic-design-kit:<name>`) runs the scripted checks.
+Tell them that workflow is in the copy they have, and stop there: don't read or follow another
+copy's files from this plugin. The full kit can also be installed as its own plugin,
+`agentic-design-kit`, beside this one; each plugin's skills carry their own prefix, so both can
+stay enabled.

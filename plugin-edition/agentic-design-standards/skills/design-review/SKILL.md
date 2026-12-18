@@ -18,7 +18,7 @@ The lenses:
 - `/ia-review` is conditional on navigation, grouping, labels or hierarchy being material.
 
 For every lens and repair handoff, follow `../design-build/references/skill-invocation.md`:
-activate natively or execute verified local workflows in folder mode, and report completed evidence.
+invoke each skill natively and report completed evidence.
 Listing or reading a lens never counts as running it. If a required workflow cannot execute,
 report `REVIEWED` with the missing lens; readiness remains forbidden.
 
