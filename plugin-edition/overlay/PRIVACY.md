@@ -8,4 +8,4 @@ tracking, and runs no code of its own.
 Its skills run in your own Claude session, on the screens, files or sites you give them, through
 the tools in your session. Anything they write is saved only where you choose.
 
-Questions: https://github.com/stevensmith-design/agentic-design-kit/issues
+Questions: open an issue in the plugin's GitHub repository, `stevensmith-design/agentic-design-kit`.

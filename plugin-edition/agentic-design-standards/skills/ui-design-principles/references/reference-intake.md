@@ -41,7 +41,7 @@ and an explicit boundary, not a dossier.
 | **React Bits** and copy-in effect libraries | Gated single-signature-motion candidate → `rules.md` → *Motion* (the complex-motion gate) |
 | **GSAP** | Complex-motion implementation, after the motion concept is approved → the same gate |
 | **Screenshot / live site** | Visual evidence requiring provenance and an explicit scope of what was seen |
-| **Inspo** (inspomcp.dev) and other capture archives | Screenshots are visual evidence like any live site; each per-site `DESIGN.md` is an unverified hypothesis, as for getdesign.md. The archive leans to one SaaS look, so used alone it pulls work toward sameness |
+| **Inspo** and other capture archives | Screenshots are visual evidence like any live site; each per-site `DESIGN.md` is an unverified hypothesis, as for getdesign's. The archive leans to one SaaS look, so used alone it pulls work toward sameness |
 
 ## 3. Rules
 
@@ -84,7 +84,7 @@ The packet is short on purpose. Its job is to fix *what the source is allowed to
 anyone starts copying from it.
 
 ```markdown
-**Source:** linear.app, marketing homepage — screenshot + live DOM, captured 2026-09-10
+**Source:** Linear, marketing home page — screenshot + live DOM, captured 2026-09-10
 **Supplied by:** the user, "make it feel like this"
 **Role:** aesthetic reference for the marketing surface only
 **Provenance:** third-party product; not ours, not licensed, not a contract

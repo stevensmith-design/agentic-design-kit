@@ -120,11 +120,8 @@ Use `ui-design-system` for token mapping/coherence and `ui-design-review` for re
 
 ## 7. Official sources
 
-- [Material Design 3](https://m3.material.io/)
-- [Foundations](https://m3.material.io/foundations)
-- [Components](https://m3.material.io/components)
-- [Interaction states](https://m3.material.io/foundations/interaction/states/overview)
-- [Canonical layouts](https://m3.material.io/foundations/layout/canonical-examples/overview)
+- The official Material Design 3 documentation: Foundations, Components, Interaction states and
+  Canonical layouts.
 
 These links are the authority for current details; this reference deliberately avoids freezing
 component measurements or release-specific inventories.

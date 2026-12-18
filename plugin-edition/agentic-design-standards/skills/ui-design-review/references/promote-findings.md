@@ -10,7 +10,7 @@ not mean every finding should become a shared rule.
 
 Classify each finding into one of four buckets. **A review is read-only unless the user explicitly
 authorizes persistence.** Project-level learning may be proposed during a review, but changing
-DESIGN.md, tokens, exceptions, candidates, changelogs, snapshots, or shared skills is a write and
+DESIGN.md, tokens, exceptions, candidates, change logs, snapshots, or shared skills is a write and
 needs authorization. Shared rules.md and scan.sh are the substrate every project inherits — an
 unreviewed edit there propagates a mistake everywhere. Candidates are *reported first* and logged
 only when the user authorizes the logging step.
@@ -29,10 +29,10 @@ one-liner, or scan.sh regex + fixtures). It sits there until the owner approves.
 candidates then follow the **growth rule** — promote a rule as a one-liner into an *existing*
 rules.md section, plus one pointer line in quick-rules.md and (if reviewable) the checklist;
 a new section requires a genuinely new domain. Scanner candidates land as a new check only
-after their fixtures pass. The changelog records the promotion at that point, not at logging
+after their fixtures pass. The change log records the promotion at that point, not at logging
 time.
 
-**Changelog** (the project's configured review changelog) — one line when a *project decision* is applied
+**Change log** (the project's configured review change log) — one line when a *project decision* is applied
 or an *approved* candidate is promoted: date, finding, where it landed. This is the audit
 trail, continuing the lineage from `ui-design-feedback-v0.1.md`.
 
