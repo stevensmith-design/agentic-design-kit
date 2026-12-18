@@ -22,12 +22,19 @@ standards and reviews at full strength and points to the full kit for the rest.
 
 Script steps are replaced in the skills by a pointer to
 `overlay/skills/full-kit/plugin-mode.md`, which says how each check is done by review or in the
-browser, and that a checkout of the full kit in the workspace is used when present ("full mode").
+browser.
+
+**The edition runs nothing from outside the plugin**: no script, package or third-party tool, and
+no instructions read from another copy of the kit. The directory's automated check refuses a plugin
+that does (its first submission was refused with `AUTO_REFUSED` while the edition still had a
+"full mode" that ran the kit's scripts from the workspace and an optional third-party search tool).
+The build rewrites such passages (`OWN_ONLY` in `build.py`) and stops if the kit's wording changes.
 
 ## What the build does
 
 - Copies the skills in `PROFILE` (in `build.py`): `.md` and `.json` only; tests, evals, scripts
-  and fixtures left out. `design-build` contributes only `references/skill-invocation.md`.
+  and fixtures left out. `design-build/references/skill-invocation.md`, which other skills read,
+  is this edition's own version from `overlay/`.
 - Keeps one `rules.md`: the review skill's byte-identical mirror is left out and that skill reads
   the canonical copy. If the kit's wording about the mirror changes, the build stops and says so.
 - Adds `overlay/` and writes `plugin.json` from the kit's manifest, `overlay/_manifest.json` and
@@ -40,13 +47,11 @@ out; the build says when.
 
 ## Submitting
 
-Submit this repository with the subfolder `plugin-edition/<name>`. Before the **first**
-submission, add a square PNG (512–2048 px, under 2 MB) in `overlay/.claude-plugin/` and name it in
-`"icon"` in `overlay/_manifest.json`: the listing icon is set only the first time the plugin is
-saved or submitted. Don't call the file `icon.png`. The directory refuses a plugin whose text
-names its icon's file, matched as a plain word, and "icon" appears throughout these skills; use
-a name no text uses, such as `adk-mark.png`. The build checks this, and screens the image's bytes
-for patterns the safety scan reads as commands.
+Submit this repository with the subfolder `plugin-edition/<name>`. The icon must be a square PNG
+(512–2048 px, under 2 MB) at `.claude-plugin/icon.png` (`overlay/.claude-plugin/icon.png` here), and
+no text may name that file. The listing icon is set only the first time the plugin is saved or
+submitted. The build checks all of this, and screens the image's bytes for patterns the safety scan
+reads as commands.
 
 ## Installing the full kit as a plugin
 
