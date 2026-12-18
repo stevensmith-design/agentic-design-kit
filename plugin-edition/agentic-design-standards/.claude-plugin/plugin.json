@@ -1,0 +1,26 @@
+{
+  "name": "agentic-design-standards",
+  "displayName": "Agentic Design Kit: design standards and reviews",
+  "version": "2.0.2",
+  "description": "UI design standards and independent reviews: the full UI rulebook applied while you build, screen review, AI-slop and distinctiveness review, whole-product critique with approved fixes, and design-system extraction. The plugin edition of Agentic Design Kit.",
+  "author": {
+    "name": "Steven Smith",
+    "url": "https://stevensmith.dev"
+  },
+  "homepage": "https://github.com/stevensmith-design/agentic-design-kit",
+  "repository": "https://github.com/stevensmith-design/agentic-design-kit",
+  "license": "MIT",
+  "keywords": [
+    "ui-design",
+    "design-review",
+    "ui-review",
+    "ai-slop",
+    "design-system",
+    "accessibility",
+    "design-principles"
+  ],
+  "icon": "./.claude-plugin/ads-mark.png",
+  "supportUrl": "https://github.com/stevensmith-design/agentic-design-kit/issues",
+  "documentationUrl": "https://github.com/stevensmith-design/agentic-design-kit/blob/main/plugin-edition/agentic-design-standards/README.md",
+  "privacyPolicyUrl": "https://github.com/stevensmith-design/agentic-design-kit/blob/main/plugin-edition/agentic-design-standards/PRIVACY.md"
+}

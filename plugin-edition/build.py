@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Build the plugin-directory edition of Agentic Design Kit into plugin-edition/<name>/.
+
+The directory accepts, from an unverified publisher, at most 500 KiB of text per plugin and only
+Markdown, text, JSON, YAML and images. The full kit is larger than that and runs scripts, so this
+edition is generated from the kit's tracked files and committed:
+
+  - the skills in PROFILE: every .md and .json (tests, evals, scripts and fixtures left out),
+    with script steps replaced by a pointer to the full-kit skill's plugin-mode.md
+  - one rules.md: ui-design-review's byte-identical mirror is left out, and that skill reads the
+    canonical copy in ui-design-principles
+  - overlay/: this edition's own files (README, privacy note, the full-kit skill and its
+    plugin-mode.md) and its plugin.json fields (_manifest.json)
+
+Edit the kit or overlay/, never plugin-edition/<name>/, which is rebuilt from scratch.
+
+Usage:  python3 plugin-edition/build.py            rebuild plugin-edition/<name>/
+        python3 plugin-edition/build.py --check    exit 1 if it is out of date (tracked files only)
+
+A future single-purpose plugin is another PROFILE entry; nothing else here needs to change.
+"""
+import json, re, shutil, subprocess, sys, tempfile, filecmp
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OVERLAY = HERE / 'overlay'
+# The plugin's name (overlay/_manifest.json) is also its folder here: plugin-edition/<name>/.
+NAME = json.loads((OVERLAY / '_manifest.json').read_text())['name']
+TARGET = HERE / NAME
+CHECK = '--check' in sys.argv
+
+# Which kit files go into the plugin. A skill maps to None (the whole skill, less SKIP_DIRS) or to
+# the list of files to carry from it (design-build: only the shared reference other skills read).
+PROFILE = {
+    'ui-design-principles': None,
+    'ui-design-review': None,
+    'ui-design-system': None,
+    'design-refine': None,
+    'distinctiveness-review': None,
+    'design-review': None,
+    'design-build': ['references/skill-invocation.md'],
+}
+SKIP_DIRS = {'tests', 'evals', 'scripts', 'fixtures', 'node_modules', '__pycache__'}
+CARRY = {'.md', '.json'}
+TEXT_LIMIT = 500 * 1024
+TEXT_EXT = {'.md', '.txt', '.json', '.yaml', '.yml'}
+IMG = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}  # no SVG: the directory refuses it
+FILE_LIMIT, TEXT_FILE_LIMIT = 512, 256 * 1024
+PLUGIN_FIELDS = {'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license',
+                 'keywords', 'icon', 'skills', 'commands', 'agents', 'supportUrl', 'documentationUrl',
+                 'privacyPolicyUrl', 'termsOfServiceUrl', 'dependencies'}
+BAN_NAMES = re.compile(r'^(package(-lock)?\.json|pnpm-(lock|workspace)\.yaml|yarn\.lock|requirements.*\.txt|Pipfile.*'
+                       r'|hooks\.json|\.mcp\.json|\.lsp\.json|monitors\.json)$')
+# Lines the directory's safety scan reads as install, download or run commands.
+COMMAND = [re.compile(x) for x in (
+    r'\b(npm|pnpm|yarn|bun)\s+(install|i|add|ci|exec|dlx|x)\b', r'\bnpx\s+\S', r'\bpip3?\s+install\b',
+    r'\bbrew\s+install\b', r'\b(curl|wget)\s+\S*https?:', r'curl[^\n`]*\|\s*(ba)?sh', r'\bgit\s+clone\b',
+    r'(^|`|\$\s*)(node|python3?|bash|sh|deno|bun)\s+[\w./<>-]+\.(mjs|cjs|js|ts|py|sh)\b',
+    r'\bregistry\s*=|--registry\b|index-url', r'/plugin (install|marketplace)')]
+# An image's bytes are screened as text too: compressed data can spell a download-or-run pattern by chance.
+IMG_TEXT = re.compile(rb'(curl|wget|iwr|irm|invoke|fetch|https?|s?ftp|scp|\bnc[\s-]|ncat|socat|bash|\bsh[\s|;-]|\|\s*sh|python|perl|eval|exec)', re.I)
+MODE = '`plugin-mode.md` (in the `full-kit` skill\'s folder)'
+
+
+def tracked():
+    args = ['git', '-C', str(ROOT), 'ls-files', '-z', '--cached']
+    if not CHECK:
+        args += ['--others', '--exclude-standard']
+    files = subprocess.run(args, capture_output=True, text=True, check=True).stdout.split('\0')
+    return sorted({f for f in files if f and not f.startswith('plugin-edition/') and (ROOT / f).is_file()})
+
+
+# ---- Markdown transforms ------------------------------------------------------------------------
+FULL = f'> **Script step, not in this edition:** use the substitution in {MODE}.'
+# Wording the directory's scanner misreads (for example "pass" read as a password). Meaning unchanged.
+REWORD = [(re.compile(r'\bpass first-order AND second-order\b'), 'clear the first-order AND second-order')]
+FENCE = re.compile(r'^([ \t]*)(`{3,})(?:bash|sh|shell|console|zsh)\n[\s\S]*?\n\1\2[ \t]*$', re.M)
+INLINE = re.compile(r'`(?:node|python3?|bash|sh|npx|npm|pnpm|pip3?)\s+([^`]*?)`')
+
+
+def inline_cmd(m):
+    f = re.search(r'([\w-]+)\.(?:mjs|js|py|sh)\b', m.group(1))
+    return f"the full kit's `{f.group(1)}` step (see {MODE})" if f else f'a full-kit command (see {MODE})'
+
+
+def transform(md):
+    for rx, to in REWORD:
+        md = rx.sub(to, md)
+    md = FENCE.sub(lambda m: m.group(1) + FULL, md)
+    return INLINE.sub(inline_cmd, md)
+
+
+# ---- One rules.md -------------------------------------------------------------------------------
+CANON = '../ui-design-principles/references/rules.md'
+ONE_RULES = [
+    ('skills/ui-design-review/SKILL.md',
+     r"`ui-design-principles/references/rules\.md` is the canonical rulebook\. This skill's mirrored\s+`references/rules\.md` must remain byte-identical\.",
+     f'`{CANON}` is the canonical rulebook. In this edition this\n  skill reads it there (paths are from this skill\'s folder) and carries no copy of its own.'),
+    ('skills/ui-design-review/SKILL.md',
+     r'Keep\s+`references/rules\.md` mirrored with the principles skill \(`tests/check-mirror\.sh` enforces it\)\.',
+     f'The\nrulebook is `{CANON}`, shared with the principles skill.'),
+    ('skills/ui-design-review/references/promote-findings.md',
+     r'\*\*Keep the two rules\.md copies in sync\.\*\*[\s\S]*?use a build/check script\.\)',
+     f'**One rules.md.** In this edition `{CANON}` is the only copy; this skill\nreads it there. An approved edit goes to that file.'),
+    ('skills/ui-design-principles/references/rules.md',
+     r'<!-- MIRROR INVARIANT:[\s\S]*?-->',
+     '<!-- In this edition this is the only copy: ui-design-review reads it here, from its sibling skill. -->'),
+    ('skills/ui-design-principles/SKILL.md',
+     r'the review skill carries a byte-identical mirror\.',
+     f'the review skill reads it from here (`{CANON}`).'),
+]
+
+
+def build(out):
+    files = tracked()
+    errors, notes = [], []
+
+    def write(rel, data):
+        p = out / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        (p.write_text if isinstance(data, str) else p.write_bytes)(data)
+
+    # 1. Skills.
+    for skill, only in PROFILE.items():
+        prefix = f'skills/{skill}/'
+        chosen = [f for f in files if f.startswith(prefix)]
+        if not chosen:
+            errors.append(f'skills/{skill} is in PROFILE but not in the kit')
+        for f in chosen:
+            rel = f[len(prefix):]
+            if only is not None and rel not in only:
+                continue
+            if set(Path(rel).parts[:-1]) & SKIP_DIRS:
+                continue
+            ext = Path(f).suffix
+            if ext == '.md':
+                write(f, transform((ROOT / f).read_text()))
+            elif ext in CARRY:
+                write(f, (ROOT / f).read_bytes())
+            else:
+                notes.append(f'left out (type): {f}')
+        for want in only or []:
+            if f'{prefix}{want}' not in files:
+                errors.append(f'{prefix}{want} is in PROFILE but not in the kit')
+
+    # 2. One rules.md.
+    mirror = out / 'skills/ui-design-review/references/rules.md'
+    if mirror.exists():
+        mirror.unlink()
+    for rel, rx, to in ONE_RULES:
+        p = out / rel
+        s = p.read_text()
+        s2, n = re.subn(rx, lambda m: to, s, count=1)
+        if not n:
+            errors.append(f'{rel}: the kit\'s wording about the rules.md mirror changed; update ONE_RULES')
+        p.write_text(s2)
+    for p in (out / 'skills/ui-design-review').rglob('*.md'):
+        s = p.read_text()
+        s2 = re.sub(r'`(?:references/)?rules\.md`', f'`{CANON}`', s)
+        if s2 != s:
+            p.write_text(s2)
+    for p in out.rglob('*.md'):
+        if 'ui-design-review/references/rules.md' in p.read_text():
+            errors.append(f'{p.relative_to(out)} still points to ui-design-review/references/rules.md')
+
+    # 3. Licence and notice.
+    write('LICENSE', (ROOT / 'LICENSE').read_bytes())
+    write('NOTICE.md', (ROOT / 'NOTICE').read_bytes())
+
+    # 4. Overlay (files whose name starts with _ are build inputs, not plugin files).
+    for p in sorted(OVERLAY.rglob('*')):
+        if p.is_file() and not p.name.startswith('_') and p.name != '.DS_Store':
+            data = p.read_bytes()
+            if p.suffix == '.md':  # {{plugin}} in overlay text is this plugin's name
+                data = data.decode('utf-8').replace('{{plugin}}', NAME)
+            write(str(p.relative_to(OVERLAY)), data)
+
+    # 5. plugin.json: the kit's manifest, then this edition's own fields; version from VERSION.
+    kit = json.loads((ROOT / '.claude-plugin/plugin.json').read_text())
+    own = json.loads((OVERLAY / '_manifest.json').read_text())
+    version = (ROOT / 'VERSION').read_text().strip()
+    m = {**kit, **own, 'version': version}
+    order = ['name', 'displayName', 'version', 'description']
+    m = {**{k: m[k] for k in order if k in m}, **{k: v for k, v in m.items() if k not in order}}
+    write('.claude-plugin/plugin.json', json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+    write('BUILD.md', f'# Build\n\nGenerated from Agentic Design Kit {version} '
+                      f'(https://github.com/stevensmith-design/agentic-design-kit) by `plugin-edition/build.py`. '
+                      f"Don't edit these files: change the kit or `plugin-edition/overlay/` and rebuild.\n")
+
+    # 6. The directory's rules for an unverified publisher (its validator remains the authority).
+    allf = sorted(p for p in out.rglob('*') if p.is_file())
+    icon = (m.get('icon') or '').removeprefix('./')
+    if len(allf) > FILE_LIMIT:
+        errors.append(f'{len(allf)} files, over the {FILE_LIMIT}-file limit')
+    for k in m:
+        if k not in PLUGIN_FIELDS:
+            errors.append(f'plugin.json: field "{k}" is not on the directory\'s list')
+    for p in (out / '.claude-plugin').iterdir():
+        if p.name != 'plugin.json' and p.suffix.lower() not in IMG:
+            errors.append(f'.claude-plugin/ holds {p.name}')
+    text = []
+    for p in allf:
+        rel = str(p.relative_to(out))
+        ext = p.suffix.lower()
+        if not re.fullmatch(r'[A-Za-z0-9._\-/@]+', rel):
+            errors.append(f'{rel}: path has a character not every computer keeps')
+        if BAN_NAMES.match(p.name) or '/.claude/' in f'/{rel}':
+            errors.append(f'{rel}: tool config or nested .claude folder')
+        if ext in IMG:
+            if rel != icon:
+                errors.append(f'image other than the icon: {rel}')
+            b = p.read_bytes()
+            hits = sorted({h.decode('latin1').lower() for h in IMG_TEXT.findall(b)})
+            if hits:
+                errors.append(f'{rel}: its bytes spell {hits[:5]}, which the safety scan reads as a command: re-encode or resize it')
+            if b'PK\x03\x04' in b:
+                errors.append(f'{rel}: holds a zip archive')
+            continue
+        if ext not in TEXT_EXT and rel != 'LICENSE':
+            errors.append(f'file type the directory refuses: {rel}')
+            continue
+        b = p.read_bytes()
+        text.append(p)
+        if b'\0' in b or b.startswith(b'#!'):
+            errors.append(f'{rel}: NUL byte or #! line')
+        if len(b) > TEXT_FILE_LIMIT:
+            errors.append(f'{rel}: over {TEXT_FILE_LIMIT // 1024} KiB, which is not read in full')
+        try:
+            t = b.decode('utf-8')
+        except UnicodeDecodeError:
+            errors.append(f'{rel}: not UTF-8')
+            continue
+        for n, line in enumerate(t.splitlines(), 1):
+            if any(rx.search(line) for rx in COMMAND):
+                errors.append(f'{rel}:{n}: reads as an install, download or run command: {line.strip()[:100]}')
+            if re.search('/' + 'Users' + r'/[^/\s]+/|/' + 'home' + r'/[^/\s]+/', line):
+                errors.append(f'{rel}:{n}: personal machine path')
+    size = sum(p.stat().st_size for p in text)
+    if size > TEXT_LIMIT:
+        errors.append(f'{size / 1024:.1f} KiB of text, over the {TEXT_LIMIT // 1024} KiB limit')
+    if not icon:
+        notes.append('no icon yet: add one before the first submission (the listing icon is set only once)')
+    elif not (out / icon).is_file():
+        errors.append(f'plugin.json names {icon}, which is not in the plugin')
+    else:
+        b = (out / icon).read_bytes()
+        if b[:8] == b'\x89PNG\r\n\x1a\n':
+            w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+            if w != h or not 512 <= w <= 2048:
+                errors.append(f'{icon} is {w}x{h}: it must be square, 512-2048 px')
+        if len(b) > 2 * 1024 * 1024:
+            errors.append(f'{icon} is over 2 MB')
+        # The directory refuses text that names the icon's file, matched loosely (as a plain word).
+        stem = re.compile(r'\b' + re.escape(Path(icon).stem) + r'\b', re.I)
+        for p in text:
+            if p.name != 'plugin.json' and stem.search(p.read_text()):
+                errors.append(f'{p.relative_to(out)} names "{Path(icon).stem}", the icon\'s file name: rename the icon')
+    return errors, notes, len(allf), size, version
+
+
+def main():
+    tmp = Path(tempfile.mkdtemp(prefix='adk-plugin-'))
+    out = tmp / NAME
+    out.mkdir()
+    try:
+        errors, notes, count, size, version = build(out)
+        for n in notes:
+            print('·', n)
+        print(f'{count} files, {size / 1024:.1f} KiB of text')
+        if errors:
+            for e in errors:
+                print('✗', e)
+            return 1
+        print(f'{NAME} {version}: {count} files, {size / 1024:.1f} KiB of text '
+              f'(limit {TEXT_LIMIT // 1024}, {(TEXT_LIMIT - size) / 1024:.1f} KiB to spare)')
+        if CHECK:
+            def same(a, b):
+                c = filecmp.dircmp(a, b)
+                if c.left_only or c.right_only or c.funny_files:
+                    return False
+                if filecmp.cmpfiles(a, b, c.common_files, shallow=False)[1:] != ([], []):
+                    return False
+                return all(same(a / d, b / d) for d in c.common_dirs)
+            if not TARGET.is_dir() or not same(TARGET, out):
+                print(f'✗ plugin-edition/{NAME}/ is out of date: run python3 plugin-edition/build.py')
+                return 1
+            print(f'✓ plugin-edition/{NAME}/ is up to date')
+        else:
+            if TARGET.exists():
+                shutil.rmtree(TARGET)
+            shutil.copytree(out, TARGET)
+            print(f'Built {TARGET.relative_to(ROOT)}/')
+        return 0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

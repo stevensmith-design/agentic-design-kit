@@ -1,0 +1,68 @@
+# Plugin edition (for the Claude plugin directory)
+
+`<name>/` is the plugin submitted to the plugin directory; its name is `name` in
+`overlay/_manifest.json`. It is generated: never edit it by hand. Change the kit's skills or `overlay/`, then rebuild.
+
+```
+python3 plugin-edition/build.py           # rebuild plugin-edition/<name>/
+python3 plugin-edition/build.py --check   # fail if it is out of date
+claude plugin validate plugin-edition/<name>
+```
+
+## Why a separate edition
+
+The directory accepts, from an unverified publisher, at most 500 KiB of text per plugin and only
+Markdown, text, JSON, YAML and images: no scripts, HTML or CSS. The full kit is about 715 KiB of
+Markdown alone, and its workflows run scripts. So the directory edition carries the design
+standards and reviews at full strength and points to the full kit for the rest.
+
+| In the directory edition | Full kit only |
+|---|---|
+| `ui-design-principles` (with the full `rules.md`), `ui-design-review`, `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and the pointer skill `full-kit` | `direction-study`, `design-build`, `starter-directions`, `brand-to-system`, `ia-review`, and every script (detector, code scan, rendered measurements, token validator, preflight) |
+
+Script steps are replaced in the skills by a pointer to
+`overlay/skills/full-kit/plugin-mode.md`, which says how each check is done by review or in the
+browser, and that a checkout of the full kit in the workspace is used when present ("full mode").
+
+## What the build does
+
+- Copies the skills in `PROFILE` (in `build.py`): `.md` and `.json` only; tests, evals, scripts
+  and fixtures left out. `design-build` contributes only `references/skill-invocation.md`.
+- Keeps one `rules.md`: the review skill's byte-identical mirror is left out and that skill reads
+  the canonical copy. If the kit's wording about the mirror changes, the build stops and says so.
+- Adds `overlay/` and writes `plugin.json` from the kit's manifest, `overlay/_manifest.json` and
+  `VERSION`.
+- Fails on a file type the directory refuses, an image other than the icon, more than 500 KiB of
+  text, download or install wording the directory's safety scan may flag, or a personal path.
+
+The edition is close to the limit (about 8 KiB spare). A skill that grows may need something moved
+out; the build says when.
+
+## Submitting
+
+Submit this repository with the subfolder `plugin-edition/<name>`. Before the **first**
+submission, add a square PNG (512–2048 px, under 2 MB) in `overlay/.claude-plugin/` and name it in
+`"icon"` in `overlay/_manifest.json`: the listing icon is set only the first time the plugin is
+saved or submitted. Don't call the file `icon.png`. The directory refuses a plugin whose text
+names its icon's file, matched as a plain word, and "icon" appears throughout these skills; use
+a name no text uses, such as `adk-mark.png`. The build checks this, and screens the image's bytes
+for patterns the safety scan reads as commands.
+
+## Installing the full kit as a plugin
+
+The repository root is also a plugin marketplace (`.claude-plugin/marketplace.json`). In Claude
+Code:
+
+```
+/plugin marketplace add stevensmith-design/agentic-design-kit
+/plugin install agentic-design-kit@agentic-design-kit
+```
+
+The directory edition has its own name, so both can be installed together: each plugin's skills
+carry its own prefix. Never tell people to disable the directory edition; other plugins may
+depend on it.
+
+## Later: single-purpose plugins
+
+Each further plugin would be another `PROFILE` with its own overlay, built from these same skills.
+The directory takes one plugin per repository, so each would be published from its own repository.
