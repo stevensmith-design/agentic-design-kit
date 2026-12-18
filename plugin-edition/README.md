@@ -14,11 +14,12 @@ claude plugin validate plugin-edition/<name>
 The directory accepts, from an unverified publisher, at most 500 KiB of text per plugin and only
 Markdown, text, JSON, YAML and images: no scripts, HTML or CSS. The full kit is about 715 KiB of
 Markdown alone, and its workflows run scripts. So the directory edition carries the design
-standards and reviews at full strength and points to the full kit for the rest.
+standards and review skills, with `rules.md` trimmed to its decision tiers, and points to the full
+kit for the rest.
 
 | In the directory edition | Full kit only |
 |---|---|
-| `ui-design-principles` (with the full `rules.md`), `ui-design-review`, `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and the pointer skill `full-kit` | `direction-study`, `design-build`, `starter-directions`, `brand-to-system`, `ia-review`, and every script (detector, code scan, rendered measurements, token validator, preflight) |
+| `ui-design-principles` (`rules.md` trimmed to its decision tiers; `quick-rules.md` indexes the design standards), `ui-design-review`, `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and the pointer skill `full-kit` | `direction-study`, `design-build`, `starter-directions`, `brand-to-system`, `ia-review`, and every script (detector, code scan, rendered measurements, token validator, preflight) |
 
 Script steps are replaced in the skills by a pointer to
 `overlay/skills/full-kit/plugin-mode.md`, which says how each check is done by review or in the

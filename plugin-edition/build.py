@@ -122,6 +122,35 @@ OWN_ONLY += [
     # A CLAUDE.md snippet that imports the skill from a project folder this edition doesn't use.
     ('skills/ui-design-principles/SKILL.md', r'\n---\n\n## CLAUDE\.md setup\n[\s\S]*\Z', '\n'),
 ]
+# The directory's text scan could not finish at 483 KiB (2.1.3), so rules.md keeps its three
+# decision tiers and drops the long Design standards section, which quick-rules.md indexes rule by
+# rule. The kit's own rules.md is unchanged.
+STANDARDS_NOTE = (
+    '## Design standards\n\n'
+    'Not in this edition: the plugin directory limits how much text a plugin can carry. Every\n'
+    'standard (the four registers, surfaces and elevation, colour, typography, contrast, tap targets,\n'
+    'buttons, forms, spacing, behaviour and recovery, AI and agentic interfaces, copy, motion, platform\n'
+    'notes and the rest) is indexed rule by rule, with its numbers, in `quick-rules.md`. Where a skill\n'
+    'names one of those sections here, the lines for it in `quick-rules.md` are the rule. The full text\n'
+    'is part of the full kit (see the `full-kit` skill).\n')
+OWN_ONLY += [
+    ('skills/ui-design-principles/references/rules.md', r'\n## Design standards\n[\s\S]*\Z', '\n' + STANDARDS_NOTE),
+    ('skills/ui-design-principles/references/rules.md',
+     r'(- \[AI-tell risk indicators\]\(#ai-tell-risk-indicators\)[^\n]*\n)[\s\S]*?(?=\n---\n)',
+     lambda m: m.group(1) + '- [Design standards](#design-standards): not in this edition; indexed in `quick-rules.md`\n'),
+    ('skills/ui-design-principles/references/rules.md',
+     r'Contains the complete rule set —\s+three decision tiers \(quality requirements, design decision gates, AI-tell risk indicators\) plus the\s+design standards\.',
+     'In this edition it holds the\nthree decision tiers (quality requirements, design decision gates, AI-tell risk indicators); the\ndesign standards are indexed in `quick-rules.md`.'),
+]
+OWN_ONLY += [
+    # Trimmed, the file is short enough to read whole; its line ranges would point to the wrong place.
+    ('skills/ui-design-principles/references/rules.md',
+     r'\*\*Read this file by range, never whole\.\*\*[\s\S]*?wrong place\.',
+     'In this edition the file is short enough to read whole.'),
+    ('skills/ui-design-principles/references/rules.md',
+     r'(## Contents\n[\s\S]*?\n---\n)',
+     lambda m: re.sub(r'  · lines \d+–\d+', '', m.group(1))),
+]
 ONE_RULES = [
     ('skills/ui-design-review/SKILL.md',
      r"`ui-design-principles/references/rules\.md` is the canonical rulebook\. This skill's mirrored\s+`references/rules\.md` must remain byte-identical\.",
@@ -194,7 +223,7 @@ def build(out):
             errors.append(f'{p.relative_to(out)} still points to ui-design-review/references/rules.md')
     for rel, rx, to in OWN_ONLY:
         p = out / rel
-        s, n = re.subn(rx, lambda m: to, p.read_text(), count=1)
+        s, n = re.subn(rx, to if callable(to) else (lambda m, t=to: t), p.read_text(), count=1)
         if not n:
             errors.append(f'{rel}: the kit\'s wording changed; update OWN_ONLY')
         p.write_text(s)
