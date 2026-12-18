@@ -15,9 +15,9 @@ Other skills here read `plugin-mode.md` in this folder: how script steps are don
 
 ## When asked for one of these
 
-Say in a sentence or two what the workflow does and that it is part of the full kit, then link
-to https://github.com/stevensmith-design/agentic-design-kit#readme. Offer what this plugin can do
-now, if anything fits. Never print or run setup commands for it; the README covers that.
+Say in a sentence or two what the workflow does and that it is part of the full kit, on GitHub
+as `stevensmith-design/agentic-design-kit`. Offer what this plugin can do now, if anything fits.
+Never print or run setup commands for it.
 
 | Asked for | Full-kit workflow | What it does | What this plugin can do now |
 |---|---|---|---|

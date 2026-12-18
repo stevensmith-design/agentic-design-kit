@@ -94,6 +94,17 @@ def transform(md):
 # ---- One rules.md -------------------------------------------------------------------------------
 CANON = '../ui-design-principles/references/rules.md'
 WORDS = [
+    # Web addresses: once the plugin is live, an update that changes its text can be stopped by a web
+    # address anywhere but the top-level README, a changelog, the licence or plugin.json's link
+    # fields, or by other text that names those files or fields. Credits and references keep their
+    # names without the address.
+    (r' — https://github\.com/Nutlope/hallmark\.', '.'),
+    (r' — https://github\.com/pbakaus/impeccable ·\s+https://impeccable\.style\.', '.'),
+    (r'\*\*Inspo\*\* \(inspomcp\.dev\)', '**Inspo**'),
+    (r'as for getdesign\.md\.', "as for getdesign's."),
+    (r'linear\.app, marketing homepage', 'Linear, marketing home page'),
+    (r'\bhomepage\b', 'home page'),
+    (r'\bchangelogs\b', 'change logs'), (r'\bchangelog\b', 'change log'), (r'\bChangelog\b', 'Change log'),
     (r'variation settings', 'variation choices'),
     (r'reversibility setting the ceiling', 'reversibility deciding the ceiling'),
     (r'not against settings', 'not against what its options claim'),
@@ -134,7 +145,11 @@ POLICY = {
     'agents': r'(?i)\b(sub-?agents?|agents?|spawn\w*|fresh[- ]context|delegat\w*)\b|\bfork\b',
     'CLI options': r'(?<![\w-])--(strict|tiered|staged|diff|json|allowed\w*|[a-z]+[A-Z]\w*)\b',
     'character codes': r'&#\d+;|&#x[0-9a-fA-F]+;',
+    'web addresses': r'(?i)https?://|www\.|\b[a-z0-9-]+\.(com|app|io|dev|org|net|so|co|ai|style)\b(?<!example\.com)(?<!body\.style)',
+    'names of listing files or fields': r'(?i)\breadme\b|\bchange-?logs?\b|\bhomepage\b|supportUrl|documentationUrl|privacyPolicyUrl',
 }
+# Files where web addresses and those names may stay (the directory allows them there).
+LINK_FILES = {'README.md', 'LICENSE', '.claude-plugin/plugin.json'}
 # This edition runs nothing from outside the plugin: no third-party tool, no kit script found on
 # the machine, no instructions read from another copy of the kit. Passages that say to are replaced.
 OWN_ONLY = [
@@ -235,6 +250,9 @@ OWN_ONLY += [
      'The sibling\nskills are in this plugin.'),
     ('skills/ui-design-principles/references/design-system-template.md',
      r'> \*\*Skills root:\*\*[\s\S]*?instead of guessed\.\n\n', ''),
+    ('skills/ui-design-principles/references/material-3.md',
+     r'- \[Material Design 3\]\(https://m3\.material\.io/\)\n[\s\S]*?canonical-examples/overview\)',
+     '- The official Material Design 3 documentation: Foundations, Components, Interaction states and\n  Canonical layouts.'),
     ('skills/ui-design-principles/SKILL.md', r'If a\s+project CLAUDE\.md references this skill,',
      "If a\n  project's instructions reference this skill,"),
 ]
@@ -346,7 +364,7 @@ def build(out):
     m = {**{k: m[k] for k in order if k in m}, **{k: v for k, v in m.items() if k not in order}}
     write('.claude-plugin/plugin.json', json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     write('BUILD.md', f'# Build\n\nGenerated from Agentic Design Kit {kit_version} '
-                      f'(https://github.com/stevensmith-design/agentic-design-kit) by `plugin-edition/build.py`. '
+                      f'by `plugin-edition/build.py`. '
                       f"This plugin's version is {version}. Don't edit these files: change the kit or "
                       f"`plugin-edition/overlay/` and rebuild.\n")
 
@@ -363,6 +381,8 @@ def build(out):
         if p.is_file() and p.suffix.lower() in TEXT_EXT | {''}:
             t = p.read_text()
             for k, rx in POLICY.items():
+                if k in ('web addresses', 'names of listing files or fields') and str(p.relative_to(out)) in LINK_FILES:
+                    continue
                 for n, line in enumerate(t.splitlines(), 1):
                     if re.search(rx, line):
                         errors.append(f'{p.relative_to(out)}:{n}: the directory\'s policy check flags {k}: {line.strip()[:90]}')
@@ -419,7 +439,7 @@ def build(out):
     if size > TEXT_LIMIT:
         errors.append(f'{size / 1024:.1f} KiB of text, over the {TEXT_LIMIT // 1024} KiB limit')
     if not icon:
-        notes.append('no icon yet: add one before the first submission (the listing icon is set only once)')
+        notes.append('no icon: adding an image to the live plugin counts as a change the directory reviews')
     elif not (out / icon).is_file():
         errors.append(f'plugin.json names {icon}, which is not in the plugin')
     else:

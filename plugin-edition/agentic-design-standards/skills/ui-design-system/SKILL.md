@@ -113,7 +113,7 @@ Applying that rule:
 
 - **Project decisions** (a token, a DESIGN.md rule, a scan-exception) → propose the exact change, run
   the system-promotion gate (`references/design-system-layers.md`), and apply only when the task
-  authorizes system updates or the user approves it. Record a changelog only when persistence is
+  authorizes system updates or the user approves it. Record a change log only when persistence is
   authorized.
 - **A generalizable rule** for shared `rules.md`, **or** a new mechanical check for `scan.sh` /
   `validate-tokens.py` → propose a candidate for the project's configured review candidate log (if
