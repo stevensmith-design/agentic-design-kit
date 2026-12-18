@@ -39,10 +39,10 @@ All four packages are on the [latest release](https://github.com/stevensmith-des
 
 | Package | Use | Installation scope |
 |---|---|---|
-| `agentic-design-kit-2.0.2-portable.zip` | A connected folder in Cowork or another file-capable agent | No account installation; explicitly direct the agent to START-HERE.md |
-| `agentic-design-kit-2.0.2-plugin.zip` | A native Claude plugin | Installed/enabled through Claude; account availability is broader than one folder |
-| `agentic-design-kit-2.0.2-code.zip` | Project-local Claude Code skills | Copy the supplied project files into a chosen project after checking conflicts |
-| `agentic-design-kit-2.0.2-source.zip` | Contributing, auditing or building the packages | Source, tests and build tools; no prior project outputs |
+| `agentic-design-kit-2.1.0-portable.zip` | A connected folder in Cowork or another file-capable agent | No account installation; explicitly direct the agent to START-HERE.md |
+| `agentic-design-kit-2.1.0-plugin.zip` | A native Claude plugin | Installed/enabled through Claude; account availability is broader than one folder |
+| `agentic-design-kit-2.1.0-code.zip` | Project-local Claude Code skills | Copy the supplied project files into a chosen project after checking conflicts |
+| `agentic-design-kit-2.1.0-source.zip` | Contributing, auditing or building the packages | Source, tests and build tools; no prior project outputs |
 
 See [INSTALL.md](INSTALL.md) for the layout and checks for each mode. A folder being readable does
 not register native skills. Plugin commands use the namespace `/agentic-design-kit:<skill>`.
