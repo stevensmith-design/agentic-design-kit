@@ -2,7 +2,7 @@
 
 Read this reference when the user explicitly requests Material Design, the product targets Android,
 or the existing codebase uses Material 3 components or tokens. Verify current component guidance
-against the live official documentation and the installed library version before implementation.
+against the live official documentation and the library version in use before implementation.
 Material evolves; this file supplies the durable reasoning model.
 
 ## Contents

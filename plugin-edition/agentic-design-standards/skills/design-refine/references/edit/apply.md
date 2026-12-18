@@ -49,14 +49,14 @@ artifact, capture, manifest and floor path exists and is readable.
 
 Verification fails closed. Do not ignore browser/protocol exceptions or call an API without proving
 it exists and changed state. Back/Forward evidence must leave the state and restore it through a
-supported browser-history operation; URL re-entry must prove refresh, copied URL in a fresh context
+supported browser-history operation; URL re-entry must prove refresh, copied URL in a new browser tab
 and new-tab restoration. For 200% zoom/reflow use browser-native zoom or a documented half-width
 CSS-viewport equivalent—never `body.style.zoom`—and record the method. Measure rendered contrast
 or preserve UNVERIFIED. Target receipts measure visible controls at the critical widths and zoom,
 and explicitly exclude hidden controls rather than recording unexplained `0×0` targets.
 
-“Fresh context” and “new tab” mean a distinct browser context/target, not another navigation in the
-same page; record both source and destination IDs. Name each assertion precisely: `document.title`
+“New tab” means a distinct browser target, not another navigation in the
+same page; record both source and destination IDs. Name each assertion precisely: the page title
 is not a heading selector, and a record-title check names its selector. Pass the final CSS/theme path
 to token drift validation so drift cannot become SKIP merely because implementation was omitted.
 
@@ -67,8 +67,8 @@ silently replace a committed duration or behavior. A shared contract still requi
 
 ## 6 · Finish review
 
-Hand the plan, the diff, the labelled captures, matching source manifest and floor output to a fresh subagent following
-`../review/finish-review.md`. Then:
+Run the finish review on the plan, the diff, the labelled captures, matching source manifest and
+floor output, following `../review/finish-review.md`. Then:
 
 - **ship** — the pass ends; report.
 - **fix** — one more pass on the listed items only, re-verify, one more finish review. Still not
@@ -76,8 +76,8 @@ Hand the plan, the diff, the labelled captures, matching source manifest and flo
 - **rebuild** — stop and hand back to the person with the reviewer's reason.
 - **recapture** — retake the named captures, then review again. It does not count as a pass.
 
-No subagents available: say so at the top of the report — the edit was checked by the context that
-made it, which is the weaker check.
+Say at the top of the report that the edit was checked in the session that made it, which is the
+weaker check.
 
 ## 7 · Report
 

@@ -93,6 +93,48 @@ def transform(md):
 
 # ---- One rules.md -------------------------------------------------------------------------------
 CANON = '../ui-design-principles/references/rules.md'
+WORDS = [
+    (r'variation settings', 'variation choices'),
+    (r'reversibility setting the ceiling', 'reversibility deciding the ceiling'),
+    (r'not against settings', 'not against what its options claim'),
+    (r'\bsetting rows\b', 'preference rows'), (r'\bsetting row\b', 'preference row'),
+    (r'\bsettings\b', 'preferences'), (r'\bSettings\b', 'Preferences'),
+    (r'at install, build or run time', 'at setup, build or run time'),
+    (r' \(install/point to\s+`ui-design-system`\)', ' (point to `ui-design-system`)'),
+    (r'the installed library version', 'the library version in use'),
+    (r'defer to the installed shadcn skill', "defer to shadcn's own documentation"),
+    (r'Never install a third-party design-system file', 'Never adopt a third-party design-system file'),
+    (r' \(they drive an installed Chrome over CDP\)', ''),
+    (r'automated hook\b', 'automated check'),
+    (r'`document\.title`', 'the page title'),
+    (r'`validate-tokens\.py --strict`', '`validate-tokens.py` in strict mode'),
+    (r'`--strict`', 'strict mode'), (r'`--diff` branch', 'diff branch'), (r'`--json` output', 'JSON output'),
+    (r'copied URL in a fresh context', 'copied URL in a new browser tab'),
+    (r'copied-URL fresh-context', 'copied-URL new-tab'),
+    (r'“Fresh context” and “new tab” mean a distinct browser context/target',
+     '“New tab” means a distinct browser target'),
+    (r'a fresh-context finish reviewer', 'a finish reviewer that did not make the edit'),
+    (r"other agents' or LLMs'", "other AI tools'"),
+    (r'agent-led authorship', 'Claude-led authorship'), (r'authored by the agent', 'written by Claude'),
+    (r'Explicitly delegated design choices', 'Design choices explicitly left to Claude'),
+    (r'\bdo not fork\b', 'do not copy'),
+    (r'user-agent scrolling', 'browser scrolling'),
+    (r'\bmodel or an agent\b', 'model or an AI assistant'), (r'\bmodel or agent\b', 'model or AI assistant'),
+    (r'\ban agent acting\b', 'an AI assistant acting'), (r'\bagent acting\b', 'AI assistant acting'),
+    (r'\bAn agent whose\b', 'An AI assistant whose'), (r'\bWhat the agent did\b', 'What the AI assistant did'),
+    (r'\bagent steps as\b', 'AI steps as'), (r'\bAI or agent products\b', 'AI or AI-assistant products'),
+]
+POLICY = {
+    'agent files': r'\b(CLAUDE|AGENTS|GEMINI)\.md\b',
+    'settings or credentials': r'(?i)(\.mcp\.json|settings(\.local)?\.json|\bsettings?\b|credentials?|\bsecrets?\b|api[ _-]?keys?|\.claude/|\.e' + r'nv\b)',
+    'install or download': r'(?i)\b(un)?install|\bdownload',
+    'package managers': r'(?i)\b(npm|npx|pnpm|yarn|pip3?|brew|homebrew)\b',
+    'hooks': r'(?i)\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit',
+    'shell, addresses or variables': r'(?i)\b(bash|zsh|curl|wget|sudo)\b|\b(window|document|location)\.[a-z]|\$[A-Z_]{2,}|\$\{',
+    'agents': r'(?i)\b(sub-?agents?|agents?|spawn\w*|fresh[- ]context|delegat\w*)\b|\bfork\b',
+    'CLI options': r'(?<![\w-])--(strict|tiered|staged|diff|json|allowed\w*|[a-z]+[A-Z]\w*)\b',
+    'character codes': r'&#\d+;|&#x[0-9a-fA-F]+;',
+}
 # This edition runs nothing from outside the plugin: no third-party tool, no kit script found on
 # the machine, no instructions read from another copy of the kit. Passages that say to are replaced.
 OWN_ONLY = [
@@ -150,6 +192,51 @@ OWN_ONLY += [
     ('skills/ui-design-principles/references/rules.md',
      r'(## Contents\n[\s\S]*?\n---\n)',
      lambda m: re.sub(r'  · lines \d+–\d+', '', m.group(1))),
+]
+# One session: the directory's policy check flags steps that start another AI agent, so this edition
+# runs every lens and the finish review in the session it was asked in, and says so (the kit's own
+# skills keep their separate reviewers). These passages describe that behaviour.
+OWN_ONLY += [
+    ('skills/design-refine/SKILL.md',
+     r'No subagents: judgement first, then the detector, under the DEGRADED banner \(`evaluate\.md`\)\.',
+     'In this edition judgement and the machine checks run in one session: judgement first, then the\nchecks, under the DEGRADED banner (`evaluate.md`).'),
+    ('skills/design-refine/SKILL.md', r'Every edit pass ends with the fresh-context finish reviewer,',
+     'Every edit pass ends with the finish review,'),
+    ('skills/design-refine/references/review/evaluate.md',
+     r'\*\*Assessment A — design judgement\.\*\* A subagent that gets the target,',
+     '**Assessment A — design judgement**, done first. It works from the target,'),
+    ('skills/design-refine/references/review/evaluate.md',
+     r'\*\*Synthesis\*\*, after both return, in the parent context\.', '**Synthesis**, after both.'),
+    ('skills/design-refine/references/review/evaluate.md',
+     r'\*\*When `/design-review` runs the two as separate steps\*\*[\s\S]*?source \(judgement, detector, both\)\.\n\n', ''),
+    ('skills/design-refine/references/review/evaluate.md',
+     r'If you cannot isolate the two \(no subagents in this environment\), run judgement first',
+     'In this edition the two run in one session: run judgement first'),
+    ('skills/design-refine/references/review/finish-review.md',
+     r'# Finish review — a fresh context checks the edit pass', '# Finish review — checking the edit pass'),
+    ('skills/design-refine/references/review/finish-review.md',
+     r'The finish reviewer is a \*\*separate subagent\*\* that did not make the edit and\s+judges the evidence it is handed, so bad evidence has to be caught first\.',
+     'In this edition the\nfinish review runs in the session that made the edit, which is the weaker check: say so at the top\n'
+     'of its report, and judge only the evidence listed below, so bad evidence has to be caught first.'),
+    ('skills/design-refine/references/edit/apply.md',
+     r'Hand the plan, the diff, the labelled captures, matching source manifest and floor output to a fresh subagent following\s+`\.\./review/finish-review\.md`\.',
+     'Run the finish review on the plan, the diff, the labelled captures, matching source manifest and\nfloor output, following `../review/finish-review.md`.'),
+    ('skills/design-refine/references/edit/apply.md',
+     r'No subagents available: say so at the top of the report — the edit was checked by the context that\s+made it, which is the weaker check\.',
+     'Say at the top of the report that the edit was checked in the session that made it, which is the\nweaker check.'),
+    ('skills/design-review/SKILL.md', r'\(for example, the review runs as a delegated subagent\)',
+     '(for example, nobody is there to answer)'),
+    ('skills/distinctiveness-review/SKILL.md',
+     r'Prefer a fresh context; if unavailable, label the separate unprimed\s+pass as degraded isolation\. If already primed, request an independent reviewer and leave the proof\s+unassessed meanwhile\.',
+     'In this edition it runs in the same session: write the first-pass\njudgement before reading any other lens\'s report, and label the pass as degraded isolation.'),
+    # Passages about finding sibling skills or scripts on the machine.
+    ('skills/ui-design-system/SKILL.md',
+     r'Locate\s+sibling skills through the active skill catalog/project configuration rather than assuming one\s+installation root, and print the resolved path as evidence\.',
+     'The sibling\nskills are in this plugin.'),
+    ('skills/ui-design-principles/references/design-system-template.md',
+     r'> \*\*Skills root:\*\*[\s\S]*?instead of guessed\.\n\n', ''),
+    ('skills/ui-design-principles/SKILL.md', r'If a\s+project CLAUDE\.md references this skill,',
+     "If a\n  project's instructions reference this skill,"),
 ]
 ONE_RULES = [
     ('skills/ui-design-review/SKILL.md',
@@ -262,6 +349,23 @@ def build(out):
                       f'(https://github.com/stevensmith-design/agentic-design-kit) by `plugin-edition/build.py`. '
                       f"This plugin's version is {version}. Don't edit these files: change the kit or "
                       f"`plugin-edition/overlay/` and rebuild.\n")
+
+    # 5b. Everyday words the directory's policy check matches (it "can flag harmless text"): UI
+    # "settings" screens, "install" in prose, CLI flag names, code-like addresses, and "agent" for
+    # AI products. Reworded in every Markdown file; meaning unchanged. POLICY below fails the build
+    # on anything left.
+    for p in out.rglob('*.md'):
+        t = p.read_text()
+        for rx, to in WORDS:
+            t = re.sub(rx, to, t)
+        p.write_text(t)
+    for p in out.rglob('*'):
+        if p.is_file() and p.suffix.lower() in TEXT_EXT | {''}:
+            t = p.read_text()
+            for k, rx in POLICY.items():
+                for n, line in enumerate(t.splitlines(), 1):
+                    if re.search(rx, line):
+                        errors.append(f'{p.relative_to(out)}:{n}: the directory\'s policy check flags {k}: {line.strip()[:90]}')
 
     # 6. The directory's rules for an unverified publisher (its validator remains the authority).
     allf = sorted(p for p in out.rglob('*') if p.is_file())

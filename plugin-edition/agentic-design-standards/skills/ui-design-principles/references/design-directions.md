@@ -83,7 +83,7 @@ surface or transition role. Read `rules.md` → **Design decision gates** before
   brutalist typography; cards do not require Material.
 - Derive components from the direction's grammar: type, shape, surface, border/elevation, icon,
   imagery, and motion rules. Do not style components one by one.
-- Test the direction on a mundane screen—settings, errors, dense lists—not only the hero. A language
+- Test the direction on a mundane screen—preferences, errors, dense lists—not only the hero. A language
   that works only in a showcase is not a product system.
 - Run a subtraction pass. Any flourish that adds no meaning, hierarchy, affordance, feedback, or
   brand recognition is a removal candidate.

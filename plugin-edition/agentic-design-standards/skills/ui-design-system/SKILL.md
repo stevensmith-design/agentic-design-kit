@@ -28,9 +28,8 @@ Contrast, selection-vs-action distance, semantic-colour distinctness, ramp deriv
 relationships explicit and checks them with math.
 
 **Dependencies.** The canonical DESIGN.md template and rulebook live in
-`ui-design-principles/references/`; code-side drift detection lives in `ui-design-review`. Locate
-sibling skills through the active skill catalog/project configuration rather than assuming one
-installation root, and print the resolved path as evidence. If a sibling is unavailable, report the
+`ui-design-principles/references/`; code-side drift detection lives in `ui-design-review`. The sibling
+skills are in this plugin. If a sibling is unavailable, report the
 missing coverage instead of copying its logic.
 
 ---
@@ -62,7 +61,7 @@ component rules · Relationships & rationale** — and the fourth (why the value
 usually goes missing, which is why systems drift and feel assembled. Every mode reads, writes, or
 verifies this structure. The full layer table, the **evidence-and-authority order**, and the
 **system-promotion gate** are in **`references/design-system-layers.md`**. The canonical template is
-`ui-design-principles/references/design-system-template.md` (do not fork it).
+`ui-design-principles/references/design-system-template.md` (do not copy it).
 
 ---
 

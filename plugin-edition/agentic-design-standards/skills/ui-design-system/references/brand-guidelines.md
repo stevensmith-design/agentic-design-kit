@@ -1,14 +1,14 @@
 # Visual brand and design guidelines
 
 Use when the person asks to create a visual brand guideline, style guide or reusable design
-rules. This is agent-led authorship, not an automatic brand extractor. Match the requested scope;
+rules. This is Claude-led authorship, not an automatic brand extractor. Match the requested scope;
 a visual guide does not imply that naming, strategy, logo design or a legal identity check ran.
 
 ## Establish the source
 
 Read the brief, audience, existing brand files, selected direction and actual references. Preserve
 approved identity and system decisions. Ask only for missing information that materially changes
-the result. Explicitly delegated design choices may be made within that scope; record important
+the result. Design choices explicitly left to Claude may be made within that scope; record important
 assumptions as proposed choices rather than claiming the person approved each one.
 
 If visual direction is unresolved and comparing alternatives would help, use direction-study and
@@ -44,7 +44,7 @@ Optionally author brand.json against brand-to-system/schema/brand.schema.json wh
 brand genuinely fits that deriver's light-ground, action-hue and tinted-neutral model. Confirm
 compatibility before derivation. Dark, multi-accent or other separation strategies use Create;
 never alter the brand merely to fit the derivation tool. Automated CSS-to-brand extraction remains
-unimplemented. The brand file is authored by the agent from evidence, not inferred by a script.
+unimplemented. The brand file is written by Claude from evidence, not inferred by a script.
 
 ## Apply it to future work
 

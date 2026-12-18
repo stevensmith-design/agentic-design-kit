@@ -30,7 +30,7 @@ never quietly becomes keep or remove.
 | Gate | Look for | JUSTIFIED when |
 | --- | --- | --- |
 | `generic-page-shape` | the stock marketing sequence (hero, three features, call to action, footer), or any structure the brief did not ask for | the content really has that shape and the brief calls for it; say which content forces it |
-| `build-repeat` | the same structure or the same component variation settings as a recent build in the project's build log (`.design-build/log.jsonl`; `check-distance.mjs` is the mechanical half), or a build record that disagrees with the page — the stamp says one structure, the page shows another. No log at all is NOT ASSESSABLE | the pages belong to one product and are meant to share a locked system |
+| `build-repeat` | the same structure or the same component variation choices as a recent build in the project's build log (`.design-build/log.jsonl`; `check-distance.mjs` is the mechanical half), or a build record that disagrees with the page — the stamp says one structure, the page shows another. No log at all is NOT ASSESSABLE | the pages belong to one product and are meant to share a locked system |
 | `category-reflex` | the first idea anyone would have for this product category — or a page whose only idea is avoiding that, which is its own cliché | the convention is load-bearing: the visitor needs to recognise it to act |
 | `direction-drift` | a supplied direction (brief, references, approved system) diluted toward a generic default: its distinctive traits softened, swapped for safer ones, or kept only in the hero | a person approved the change; preference alone never justifies drift. A page older than the direction is NOT ASSESSABLE here |
 | `costume` | on an Operate or Read surface, a borrowed world that reaches past type, palette, density and one signature move into layout or controls | the borrowed control is the product's real, working control |
@@ -83,7 +83,7 @@ Quality gates. Where the last column says *never*, the verdict is CONFIRMED SLOP
 
 ## AI products
 
-Only when the product's core interaction is a model producing output or an agent acting for the
+Only when the product's core interaction is a model producing output or an AI assistant acting for the
 visitor; a product with AI somewhere inside it skips this section and the report says
 `AI product: no`. When the brief does not say, decide from the product the page sells and give
 the reason on that line. On a marketing page for such a product, judge what the page shows; a gate with
@@ -96,7 +96,7 @@ avoid it, not the licence to reuse it.
 | `ai-chat-default` | a conversation column chosen because the product is AI | the task really is dialogue; name the task |
 | `ai-prompt-hero` | a centred prompt box with a suggestion-chip row, or a glow under the input, as the page's whole identity. Test: hide the box — can you still tell what the product does? | the product is the input and the rest of the page earns its place |
 | `ai-badge-decoration` | model-name or powered-by badges the visitor cannot act on | it is a control: the visitor can switch the model |
-| `ai-undesigned-run` | agent steps as console text, typing dots, a spinner where real steps could be named, streamed output with no considered reveal | never |
+| `ai-undesigned-run` | AI steps as console text, typing dots, a spinner where real steps could be named, streamed output with no considered reveal | never |
 | `ai-persona-voice` | anthropomorphic filler standing in for character | never |
 
 ## Report

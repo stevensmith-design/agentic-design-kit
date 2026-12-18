@@ -31,6 +31,7 @@ skill says where it is).
 | `tests/run.sh`, `check-mirror.sh`, scanner fixtures | Kit maintenance; not part of this edition |
 | Build-record integrity check | Not run in this edition: say so |
 | A third-party tool | Not used in this edition |
+| A separate reviewer or a new session for a lens or the finish review | Not in this edition: see **One session** below |
 
 A check you couldn't run is UNVERIFIED, never a pass. `design-review` may not report `READY` when a
 required check is UNVERIFIED.
@@ -47,12 +48,13 @@ required check is UNVERIFIED.
 
 ## Run rules
 
-From the full kit's agent instructions, which a plugin doesn't load:
+The full kit's own rules, which a plugin doesn't load, adapted to this edition:
 
-- Run each review lens as a new agent with no conversation history. Give it the artifact, the
-  renders, the brief and the system, never another lens's conclusions or your own notes. Don't
-  reuse an agent for a second role. If separate agents aren't available, say the lenses were not
-  independent; `design-review` then reports `REVIEWED`, never readiness.
+- **One session.** This edition runs every lens and check in the session it was asked in; it starts
+  no other sessions. Run the lenses one after another. Each lens writes its judgement, from the
+  artifact, the renders, the brief and the system, before reading any other lens's report or the
+  machine-check evidence. Put this line at the top of every review report: `One session: the
+  lenses were not independent of each other.` That line does not by itself forbid readiness.
 - Render and look before judging: desktop and 375 px at least. Source inspection is not visual
   review; what couldn't be rendered is unassessed.
 - Nothing is edited until the person has seen the plan or the findings and said which to apply.

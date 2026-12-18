@@ -18,7 +18,7 @@ Items 1–10 apply to every whole-app review; item 11 is conditional on the prod
 
 1. **Route & screen inventory** — enumerate the routes/screens; name what is explicitly out of scope.
 2. **Screen-archetype sampling** — group screens into archetypes (list, detail, form, dashboard,
-   settings, onboarding, empty/error) and review a representative of each; **name which screen stood
+   preferences, onboarding, empty/error) and review a representative of each; **name which screen stood
    in for each archetype**, and how many were not opened.
 3. **Shared component-family inventory** — list the shared components (button, card, dialog, sheet,
    table, nav) and where each appears, so cross-screen comparison (§8 below) has a target list.
@@ -41,7 +41,7 @@ Items 1–10 apply to every whole-app review; item 11 is conditional on the prod
 10. **Missing-evidence reporting** — one combined verdict that explicitly names every domain, width,
     and state **not** assessed.
 11. **AI/agentic readiness** — *conditional; applies only when the product's core interaction is a
-    model or an agent.* Run `ai-agentic-readiness.md`'s required coverage — the six model-failure
+    model or an AI assistant.* Run `ai-agentic-readiness.md`'s required coverage — the six model-failure
     families, interruption and partial effects, mid-run failure, quota/rate limits, concurrency and
     staleness, permission scope, provenance retention, reviewability at production scale, streaming
     a11y, and designed degradation. For any other product, record it as **not applicable** rather
@@ -126,7 +126,7 @@ Report in this order:
 
 ### Cross-screen findings
 **[Major · cross-screen] Two dismissal models for the same Dialog.** Billing dismisses on backdrop
-click, Settings does not; same component, opposite contracts. Invisible to a per-screen pass —
+click, Preferences does not; same component, opposite contracts. Invisible to a per-screen pass —
 each screen is internally consistent. Source lens: design-refine (whole-product).
 ```
 

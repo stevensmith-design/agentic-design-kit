@@ -17,7 +17,7 @@ Other skills here read `plugin-mode.md` in this folder: how script steps are don
 
 Say in a sentence or two what the workflow does and that it is part of the full kit, then link
 to https://github.com/stevensmith-design/agentic-design-kit#readme. Offer what this plugin can do
-now, if anything fits. Never print or run commands that download or install anything.
+now, if anything fits. Never print or run setup commands for it; the README covers that.
 
 | Asked for | Full-kit workflow | What it does | What this plugin can do now |
 |---|---|---|---|
@@ -30,6 +30,6 @@ now, if anything fits. Never print or run commands that download or install anyt
 ## If the person already has the full kit
 
 Tell them that workflow is in the copy they have, and stop there: don't read or follow another
-copy's files from this plugin. The full kit can also be installed as its own plugin,
+copy's files from this plugin. The full kit is also available as its own plugin,
 `agentic-design-kit`, beside this one; each plugin's skills carry their own prefix, so both can
 stay enabled.

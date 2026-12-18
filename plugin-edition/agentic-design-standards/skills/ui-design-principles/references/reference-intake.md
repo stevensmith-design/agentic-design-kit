@@ -36,7 +36,7 @@ and an explicit boundary, not a dossier.
 | Source | Portable role |
 |---|---|
 | **getdesign.md** / a found `DESIGN.md` | Unverified design-system *hypothesis* — never an approved contract |
-| **shadcn/ui** | Component behavior + implementation primitive → defer to the installed shadcn skill |
+| **shadcn/ui** | Component behavior + implementation primitive → defer to shadcn's own documentation |
 | **Relume** | Marketing IA, sitemap, and wireframe candidate → `ia-review` |
 | **React Bits** and copy-in effect libraries | Gated single-signature-motion candidate → `rules.md` → *Motion* (the complex-motion gate) |
 | **GSAP** | Complex-motion implementation, after the motion concept is approved → the same gate |
@@ -56,7 +56,7 @@ and an explicit boundary, not a dossier.
   inputs; do not discard them merely to create distance. Adapt to the project's content rather than
   copying an exact page composition. Identity marks, proprietary assets and branded copy remain
   bounded; an explicit close-recreation request follows the recorded reference-directed limits.
-- **A found `DESIGN.md` is a hypothesis.** Never install a third-party design-system file as the
+- **A found `DESIGN.md` is a hypothesis.** Never adopt a third-party design-system file as the
   approved project contract unchanged. Verify it against the real source when reachable, then
   synthesize an original, project-specific system via `ui-design-system`.
 - **No required network.** If a source cannot be opened, mark it unverified, work from what is

@@ -157,7 +157,7 @@ hero while mundane product screens speak a different language.
 
 ## 7b. AI and agentic surfaces — conditional
 
-**Run this only when the product's core interaction is a model producing output or an agent acting
+**Run this only when the product's core interaction is a model producing output or an AI assistant acting
 for the user.** Skip it entirely otherwise and say so in the coverage record. The rules live in
 `../ui-design-principles/references/rules.md` → **AI and agentic interfaces**; what follows is this skill's own lens on them —
 *rendered evidence*, not a restatement of the rules. The other reviewers examine the same domain

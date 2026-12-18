@@ -1,7 +1,7 @@
 # AI and agentic surfaces — the production-readiness lens
 
 Read-only. **Conditional. Read this only when the product's core interaction is a model producing
-output or an agent acting on the user's behalf.** A product that merely has AI somewhere inside it
+output or an AI assistant acting on the user's behalf.** A product that merely has AI somewhere inside it
 is reviewed normally; say so in the coverage record and skip this file.
 
 **This is one of three lenses on the same domain, and it is deliberately not the others.**
@@ -45,7 +45,7 @@ copy as another, or as a generic message, is a finding. Any family you could not
 Stop mid-run and record what happens to the work: kept, discarded, or offered as a draft — and
 whether the product says which. Then check the harder half: **partial effects.** If the run had
 already written three of eight files, sent one of four messages, or committed half a change set,
-what is the user shown, and can they finish or reverse it? An agent whose stop button only hides the
+what is the user shown, and can they finish or reverse it? An AI assistant whose stop button only hides the
 output is a defect that no screen review sees.
 
 ### 3. Failure mid-run hands control back with the work intact
@@ -72,12 +72,12 @@ silent apply is a data-integrity finding, not a polish one.
 
 The rules require the scope to be stated. The production question is what happens at the boundary:
 is there a real escalation path, does refusing it leave the task in a usable state, and can the user
-see after the fact what was actually touched. Check this against a real run, not against settings
+see after the fact what was actually touched. Check this against a real run, not against what its options claim
 copy.
 
 ### 7. Provenance survives the session
 
-What the agent did, on what evidence, is retrievable later — by the user who ran it and by whoever
+What the AI assistant did, on what evidence, is retrievable later — by the user who ran it and by whoever
 inherits the result. If the run log lives only in the tab, the product cannot answer "why is this
 file like this" tomorrow. Name where the record lives and how long it lasts.
 
