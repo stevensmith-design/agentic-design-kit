@@ -1,0 +1,14 @@
+{
+  "name": "agentic-design-kit",
+  "owner": {
+    "name": "Steven Smith"
+  },
+  "description": "Agentic Design Kit: reference-first direction studies, production builds and independent design reviews.",
+  "plugins": [
+    {
+      "name": "agentic-design-kit",
+      "source": "./",
+      "description": "The full Agentic Design Kit: direction studies with rendered proofs, production builds and independent design reviews, with its scripts."
+    }
+  ]
+}
