@@ -1,8 +1,8 @@
 {
   "name": "agentic-design-standards",
   "displayName": "Agentic Design Kit: design standards and reviews",
-  "version": "2.1.3",
-  "description": "UI design standards and independent reviews: the full UI rulebook applied while you build, screen review, AI-slop and distinctiveness review, whole-product critique with approved fixes, and design-system extraction. The plugin edition of Agentic Design Kit.",
+  "version": "2.1.4",
+  "description": "UI design standards and independent reviews: a UI rulebook applied while you build, screen review, AI-slop and distinctiveness review, whole-product critique with approved fixes, and design-system extraction. The plugin edition of Agentic Design Kit.",
   "author": {
     "name": "Steven Smith",
     "url": "https://stevensmith.dev"

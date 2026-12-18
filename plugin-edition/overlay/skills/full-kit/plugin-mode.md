@@ -5,7 +5,8 @@ standards and review skills as Markdown and JSON only: the directory doesn't acc
 or CSS from unverified publishers, and limits each plugin's size. Where a skill and this file
 differ, this file wins.
 
-**In this edition:** `ui-design-principles` (with the full `rules.md`), `ui-design-review`,
+**In this edition:** `ui-design-principles` (its `rules.md` holds the decision tiers; the design
+standards are indexed in `quick-rules.md`), `ui-design-review`,
 `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and
 `design-build/references/skill-invocation.md` (a shared reference, not a skill here).
 
@@ -41,6 +42,7 @@ required check is UNVERIFIED.
 | `ia-review` | Not included. In `design-review` it is conditional: when structure, navigation or labels are material, record it as not invoked. When the person asks for an IA review, use the `full-kit` skill |
 | `direction-study/references/similarity-review.md` (`design-review` step 5) | Not included: record the similarity review as not run |
 | `direction-study`, `design-build`, `starter-directions`, `brand-to-system` | Use the `full-kit` skill. Never imitate these workflows by hand |
+| A `rules.md` section under **Design standards** | Not in this edition: the lines for that section in `quick-rules.md` are the rule |
 | Build records (`design-build/log.jsonl`) | Use them if the project already has them; never create them |
 
 ## Run rules

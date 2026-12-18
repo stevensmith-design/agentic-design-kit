@@ -9,8 +9,8 @@ each reviewer's view separate, and change nothing until you approve the fixes.
 
 ## Skills
 
-- `ui-design-principles`: the UI rulebook and its quick-rules index, applied at each decision
-  while a screen is built.
+- `ui-design-principles`: the UI rules (an index of every rule, and the full decision gates and
+  AI-tell indicators), applied at each decision while a screen is built.
 - `ui-design-review`: reviews finished screens, screenshots, rendered HTML or UI code for quality,
   consistency and accessibility.
 - `distinctiveness-review`: does it look made for its brief, or generic and AI-made? Judges the
