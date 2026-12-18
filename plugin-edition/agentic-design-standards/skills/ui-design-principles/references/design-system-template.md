@@ -97,7 +97,7 @@ universal quota), what the accent means, what stays
 
 <!-- State how prominence is assigned across a page: primary vs supporting actions, content tiers,
      and which channels carry emphasis (position/space → size/weight → value/colour → elevation).
-     For settings/action-dense screens, define row-action treatment, the Save/Apply rule, and the
+     For preferences/action-dense screens, define row-action treatment, the Save/Apply rule, and the
      separated destructive zone. Components share a family; roles do not share equal prominence. -->
 
 ## Separation model
@@ -279,7 +279,7 @@ Pick the primitive by what the card **is**, not by how it should look. Default t
 a card earns a shadow only when it is genuinely tappable or floating (elevation-by-role, Layer 2).
 
 ```css
-/* Static / data card — roster, settings group, read-only content.
+/* Static / data card — roster, preferences group, read-only content.
    Flat: value step + hairline, NO shadow (a shadow makes a non-tappable card look tappable). */
 .card-static {
   border-radius: var(--radius-md);
@@ -366,7 +366,7 @@ archetype here so it is a system decision rather than default-attractor output.
 ### Modals / sheets
 
 - Full-screen modal: multi-step flows, onboarding, media
-- Bottom sheet / half-modal: settings, quick actions, confirmations
+- Bottom sheet / half-modal: preferences, quick actions, confirmations
 - Toast: success and info only — never for errors requiring action
 
 ## Motion
@@ -404,17 +404,12 @@ Add transparent padding to small elements to meet minimums.
 
 The token-graph validator computes the relationships and gates them. Run it after any token change:
 
-> **Skills root:** `_____________________` — fill this in once, when this document is created,
-> with the path the skills actually resolved to on this project. Do not assume `.claude/skills`;
-> resolve it from the active skill catalog/configuration and paste the answer here, so every later
-> run of the commands below is reproducible instead of guessed.
-
 > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
 Resolve every `FAIL` before shipping. A `PASS` means the relationships cohere — it is not visual
 sign-off (it cannot see layout, rhythm, or taste).
 
-`--strict` is not optional here. Without it an unresolved required role is reported as a silent
+strict mode is not optional here. Without it an unresolved required role is reported as a silent
 `SKIP` rather than a `FAIL`, so a system missing a required relationship reports a clean run — and
 because this document is what every later session reads, a weak gate recorded here stays weak.
 
@@ -464,6 +459,6 @@ codebase matches this document:
 > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
 `scan.sh` exits 2 when it cannot read the target (not a git repository, or an unresolvable
-`--diff` branch). A 2 is missing coverage, not a pass.
+diff branch). A 2 is missing coverage, not a pass.
 
 Log any new overrides above. Unexplained deviations are violations — fix or log them.

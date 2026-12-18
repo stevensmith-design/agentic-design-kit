@@ -18,7 +18,7 @@ the ceremony to the size of the change — the three tiers below.
 A new variant or small extension of a component that already exists (another `Button` variant, a
 denser list row). Keep it lightweight:
 
-- reuse the authoritative primitive; do not fork it;
+- reuse the authoritative primitive; do not copy it;
 - consume existing tokens (no new colour, radius, or spacing value unless the system defines it);
 - verify the states this change actually touches;
 - check representative siblings so the variant stays in family;

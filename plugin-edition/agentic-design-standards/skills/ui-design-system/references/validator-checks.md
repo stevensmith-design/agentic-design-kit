@@ -26,10 +26,10 @@ fixture pair first, then the code.
 ## Exit codes and coverage
 
 Exit `0` = no broken relationships (WARN/INFO allowed); `1` = at least one FAIL; `2` = bad input.
-It always reports a coverage ratio (`N/4 required relationships assessed`); `--strict` makes missing
+It always reports a coverage ratio (`N/4 required relationships assessed`); strict mode makes missing
 required coverage a FAIL rather than a silent SKIP (use it for greenfield Create gating).
 
-The `--json` output carries an **additive `coverage` object** (headline ratio unchanged, also still
+The JSON output carries an **additive `coverage` object** (headline ratio unchanged, also still
 present as the `coverage/summary` item): `{required_assessed, required_total, ratio,
 per_relationship: [{relationship, assessed}]}` — so a consumer can see *which* of the four required
 relationships were assessed vs skipped, not just the count.

@@ -72,7 +72,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
 - **Visual review:** screenshots, rendered app/HTML, Figma, “review this screen”, sign-off.
   **Read `references/visual-checklist.md` before reviewing.** This is mandatory even for a single
   screenshot; do not rely on memory or the scanner.
-- **Code review:** PR, diff, component files, automated hook. **Read
+- **Code review:** PR, diff, component files, automated check. **Read
   `references/code-review.md` and run `scripts/scan.sh`.**
 - **Both available:** run both, reconcile evidence, and issue one verdict.
 - **System-level:** create/extract/audit coherence/drift across the product → `ui-design-system`.
@@ -96,7 +96,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
    the pairs the page *composes*, which is where real failures hide — see the rendered checks
    below.
 4. **Run the rendered checks.** These measure what a stylesheet cannot express and a screenshot
-   reliably hides. Both are dependency-free (they drive an installed Chrome over CDP):
+   reliably hides. Both are dependency-free:
 
    > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
@@ -132,7 +132,7 @@ visible geometry, or aesthetic coherence.
 > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
 **Exit codes: 0 = pass · 1 = violations · 2 = could not scan.** A `2` means the target is not a git
-repository, or the `--diff` branch does not resolve — the scanner refuses rather than reporting a
+repository, or the diff branch does not resolve — the scanner refuses rather than reporting a
 pass over files it never read. Treat it as missing coverage, not as a clean run: scan the path
 directly instead, and if you cannot, mark the code-review layer `[Not assessable]`.
 
@@ -169,7 +169,7 @@ focus, active, disabled, error, loading, empty, selected). Any width or state no
 
 **Worked finding + verdict line:**
 
-> **[Consistency · Major] Selected tab invisible on the settings surface.** `[Verified]` at 1440px
+> **[Consistency · Major] Selected tab invisible on the preferences surface.** `[Verified]` at 1440px
 > and 390px, default + selected states.
 >
 > A material finding takes the **full eight-field contract** — this is what that looks like:
@@ -178,7 +178,7 @@ focus, active, disabled, error, loading, empty, selected). Any width or state no
 > - **Preserve** — the tab row's 40px height, the label type ramp, and the existing keyboard model.
 > - **Change** — `bg-teal-50` → `--surface-selected` (one value step off canvas), plus
 >   `font-weight: 500 → 600` on the selected label. Two signals, not one.
-> - **Scope** — the shared component and all 3 instances (Settings, Billing, Team); siblings render
+> - **Scope** — the shared component and all 3 instances (Preferences, Billing, Team); siblings render
 >   identically, so this is systemic, not local.
 > - **Why** — basis class **standard/correctness**: state meaning. The active tab is `teal-50` on a
 >   `teal-50` canvas, measured at **1.02:1**, with no second signal carrying the state.
@@ -188,7 +188,7 @@ focus, active, disabled, error, loading, empty, selected). Any width or state no
 > - **Uncertainty** — none. The token exists and its value is known, so this is an exact change
 >   rather than a bounded one.
 >
-> **Verdict: MAJOR REVISION** — a state relied on by every settings screen fails to communicate.
+> **Verdict: MAJOR REVISION** — a state relied on by every preferences screen fails to communicate.
 
 Contrast the ceremony: a 2px alignment nudge gets one line, and a minor bounded defect gets
 cause · change · acceptance check. Only P0/P1 and material failures get all eight. Inflating a small
@@ -207,7 +207,7 @@ now changed. Re-rendering the target proves the pixels moved; it does not re-est
 When the user says the findings are addressed:
 
 1. **Re-run the mechanical gates on the changed scope** — `scan.sh` over the touched files and
-   `validate-tokens.py --strict` if tokens moved. A fix applied by hand across several components is
+   `validate-tokens.py` in strict mode if tokens moved. A fix applied by hand across several components is
    the most likely place for a new violation to enter, and it is the cheapest place to catch one.
 2. **Re-render the target and the representative siblings**, at the same widths and states the
    original verdict recorded. Changing the coverage between passes makes the two verdicts

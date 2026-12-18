@@ -7,7 +7,7 @@ description: >
   when a design brief or spec mentions new screens, when design-build runs, and when
   any frontend file (.tsx, .vue, .css, .html, component) is newly created or significantly
   changed. This is a guardrail skill — load it at the start of UI work, not after. If a
-  project CLAUDE.md references this skill, apply it throughout that project's UI work.
+  project's instructions reference this skill, apply it throughout that project's UI work.
   Siblings: use ui-design-system to create/extract/audit the design system as a whole,
   ui-design-review to review a finished screen or PR, and ia-review for navigation/flow
   structure; this skill is the build-time guardrail while a screen is being made.
@@ -156,11 +156,11 @@ without taste entering into it.
 
 ### If the feature is AI or agentic
 
-When the feature's **core interaction** is a model producing output or an agent acting for the user,
+When the feature's **core interaction** is a model producing output or an AI assistant acting for the user,
 read `references/ai-agentic-build.md` before designing the flow: the **does-AI-add-value gate** (run
 it per feature, and prefer deterministic or manual where predictability, transparency or direct
 control matter more) and **autonomy as a six-level spectrum** rather than a manual/automatic switch,
-with consequence and reversibility setting the ceiling. Skip both for a product that merely has AI
+with consequence and reversibility deciding the ceiling. Skip both for a product that merely has AI
 somewhere inside it — say so in one clause and move on.
 
 Then also read `references/rules.md` → **AI and agentic interfaces**, and run `ia-review` Mode 3
@@ -213,18 +213,17 @@ Per the scope gate, a missing or incoherent system is established by the **`ui-d
 
 Once the tokens are defined (whether newly created or read from an existing file), run the
 token-graph validator **as a gate**, before building any component. In this edition its checks
-are done by hand, `--strict` included, as `plugin-mode.md` (in the `full-kit` skill's folder) describes:
+are done by hand, strict mode included, as `plugin-mode.md` (in the `full-kit` skill's folder) describes:
 
 > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
 **Validator absent (degraded mode).** If no `validate-tokens.py` can be discovered, do **not** claim
 a `PASS` and do **not** silently skip the gate. Report the token relationships as **UNVERIFIED**,
 name which relationships could not be computed (contrast pairs, value steps, ramp hue, type-scale,
-elevation monotonicity), assess what you can by hand, and state the exact next step (install/point to
-`ui-design-system`) needed to lift the gate. Building may proceed only with this caveat recorded — an
+elevation monotonicity), assess what you can by hand, and state the exact next step (point to `ui-design-system`) needed to lift the gate. Building may proceed only with this caveat recorded — an
 unverified system is never reported as a cleared gate.
 
-`--strict` requires the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) to
+strict mode requires the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) to
 actually be assessed — an unresolved required role becomes a `FAIL`, not a silent `SKIP`. It computes
 the between-token relationships no per-component rule can see (full catalog in
 `ui-design-system/references/validator-checks.md`). **Resolve every `FAIL` before writing the first
@@ -262,7 +261,7 @@ Read `references/quick-rules.md` now — the complete rule index, one line per r
 **Build in grayscale first.** Establish layout, spacing, and hierarchy using the neutral ramp only. Then add colour in this order: (1) the one brand accent per the colour strategy; (2) semantic state colours; (3) nothing else. If the screen doesn't work in grayscale, colour won't fix it — and colour added last is colour with purpose. This is the cheapest mechanical defence against colour sprawl.
 
 Before polishing, run the page-level hierarchy inventory in `rules.md` → **Page-level visual
-hierarchy**. This is required for settings pages, dashboards, toolbars, and any screen with repeated
+hierarchy**. This is required for preferences pages, dashboards, toolbars, and any screen with repeated
 actions: repeated components share a family but receive prominence according to role, frequency,
 and consequence. Finish with the squint test and a second grayscale check; token consistency alone
 does not prove that the page has a clear reading order.

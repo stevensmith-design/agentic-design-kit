@@ -39,13 +39,14 @@ A check that couldn't run is reported as unverified, never as a pass.
 
 The full kit also runs the design process itself: direction studies with rendered proofs,
 building from a chosen direction, starter directions, brand to system, and IA review. It's free
-on GitHub: https://github.com/stevensmith-design/agentic-design-kit. It installs as its own
-plugin, `agentic-design-kit`, and both can be installed together.
+on GitHub: https://github.com/stevensmith-design/agentic-design-kit. It is also available as its own
+plugin, `agentic-design-kit`, and both can be used together.
 
 ## Troubleshooting
 
-- **A review says a lens wasn't independent.** It needs your OK to start separate agents. Say yes
-  and ask again.
+- **Reviews say the lenses weren't independent.** This edition runs every lens in one session, one
+  after another; the full kit can run them separately.
+
 - **Checks are unverified.** Connect a browser tool that can run JavaScript in the page and take
   screenshots, then ask again.
 - **Something else:** https://github.com/stevensmith-design/agentic-design-kit/issues

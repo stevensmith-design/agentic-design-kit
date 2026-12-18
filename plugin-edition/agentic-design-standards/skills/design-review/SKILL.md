@@ -100,7 +100,7 @@ product. Surface conflicts with accessibility or strong practice; do not silentl
 
 First give the confirmed material findings to the person and let them choose which to repair: all,
 some or none. A request to "review and repair" does not approve findings nobody has seen yet. If no
-person can answer in this run (for example, the review runs as a delegated subagent), stop before
+person can answer in this run (for example, nobody is there to answer), stop before
 repair and report `REVIEWED` with the findings awaiting approval; the repair runs later, once they
 are approved.
 

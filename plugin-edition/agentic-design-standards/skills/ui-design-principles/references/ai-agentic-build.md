@@ -1,6 +1,6 @@
 # AI and agentic features — build-time gates
 
-**Read this at Step 1 when the feature being built has a model or an agent at the centre of its core
+**Read this at Step 1 when the feature being built has a model or an AI assistant at the centre of its core
 interaction.** Skip it for a product that merely has AI somewhere inside it — that is a normal build,
 and saying so in one clause is the correct handling.
 
@@ -47,7 +47,7 @@ evidence accumulates, but it starts lower, moves one level at a time, and the mo
 user rather than a silent change in behaviour. A single control that flips a whole product between
 "off" and "autonomous" is the anti-pattern this replaces.
 
-If the product's core interaction is a model or an agent, also read `references/rules.md` →
+If the product's core interaction is a model or an AI assistant, also read `references/rules.md` →
 **AI and agentic interfaces** before designing the flow, and run `ia-review` Mode 3 step 2.5 for the
 structural half — actors, responsibility, persistent objects, handoffs, re-entry and provenance.
 

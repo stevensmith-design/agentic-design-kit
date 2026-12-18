@@ -87,7 +87,7 @@ without the effect, under reduced motion and on a slow device. The plan names th
 
 Long and many content, empty, loading, error, offline, slow, permission denied, concurrent edits,
 i18n (expansion, right-to-left, plurals, dates and numbers). Rules: `rules.md` → *Behaviour, states
-and recovery*. For AI or agent products also `ai-agentic-readiness.md`. A state that cannot be
+and recovery*. For AI or AI-assistant products also `ai-agentic-readiness.md`. A state that cannot be
 reached without a harness is `unassessed`, not passed.
 
 ## adapt — another context

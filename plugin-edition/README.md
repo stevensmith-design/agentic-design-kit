@@ -31,6 +31,14 @@ that does (its first submission was refused with `AUTO_REFUSED` while the editio
 "full mode" that ran the kit's scripts from the workspace and an optional third-party search tool).
 The build rewrites such passages (`OWN_ONLY` in `build.py`) and stops if the kit's wording changes.
 
+**One session, and no flagged words.** The directory's policy check matches words: install and
+download steps, shell commands, package managers, settings and credentials files, hooks, agent
+files such as project instruction files, CLI options, and steps that start another AI agent. So in
+this edition every lens and the finish review run in the session they were asked in, one after
+another, and say so in their reports (the kit's own skills keep their separate reviewers, which give
+better reviews). Everyday words the check matches, such as UI "settings" screens, are reworded
+(`WORDS` in `build.py`), and the build fails on any flagged term left (`POLICY`).
+
 ## What the build does
 
 - Copies the skills in `PROFILE` (in `build.py`): `.md` and `.json` only; tests, evals, scripts

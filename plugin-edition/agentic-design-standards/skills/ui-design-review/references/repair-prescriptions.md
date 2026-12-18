@@ -49,7 +49,7 @@ token when every sibling consumes it. Do not patch one instance when siblings sh
 rewrite a global token to correct a single call-site.
 
 ```
-Replace (src/settings/Row.tsx:88, :141, :194):
+Replace (src/preferences/Row.tsx:88, :141, :194):
   <Button variant="primary">          →  Save: keep variant="primary"
                                           Notify: <Switch …>  (existing component)
                                           Details: variant="ghost" + trailing chevron

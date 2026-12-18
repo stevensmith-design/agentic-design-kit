@@ -9,7 +9,7 @@ file says how to score and report, not what good design is.
 A score formed after reading the detector is anchored by it: a judge who has seen forty machine
 findings stops looking for the forty-first problem, which is the one no rule knows about. So:
 
-- **Assessment A — design judgement.** A subagent that gets the target, the brief or direction
+- **Assessment A — design judgement**, done first. It works from the target, the brief or direction
   source, the visitor mode per surface (Persuade, Operate, Read) and how to render it — and **not**
   the detector output or any other lens's report, even one that sits in the target's folder. It
   renders desktop and 375px, plus each state the surface can reach (long, many, empty, loading,
@@ -18,24 +18,12 @@ findings stops looking for the forty-first problem, which is the one no rule kno
   the full kit's `findings` step (see `plugin-mode.md` (in the `full-kit` skill's folder)) — the page or its
   folder; a page's local linked stylesheets are read with it. Under `/design-review`
   the merged report is handed in (if it was not, run it); it still stays out of assessment A.
-- **Synthesis**, after both return, in the parent context. Four lists: **agreement** (both saw
+- **Synthesis**, after both. Four lists: **agreement** (both saw
   it), **detector-only** (judgement missed it), **judgement-only** (no rule covers it — a fixture
   candidate for the detector), **detector false positives** (each with the reason; also a fixture
   candidate, never silently dropped).
 
-**When `/design-review` runs the two as separate steps** (judgement in one fresh context, synthesis
-in another), each writes its own report in the shape below:
-
-- The **judgement-only report** writes `Detector: static n/a · browser n/a (held out by design)`
-  and a *Synthesis* section that says only that it follows in a separate context.
-- The **synthesis report** keeps the judgement's scores exactly as written, since re-scoring after
-  reading the detector is the anchoring this split prevents; a change the detector prompts goes
-  under *Synthesis*. It restates the Detector line from the merged report, says which states and
-  widths that report covered (it scans the default render only), verifies the detector hits
-  against the source, and repeats the findings so the report stands alone, marking each one's
-  source (judgement, detector, both).
-
-If you cannot isolate the two (no subagents in this environment), run judgement first and write
+In this edition the two run in one session: run judgement first and write
 its scores down, then the detector; a change the detector prompts goes under *Synthesis*, not into
 the table. Put this line at the top of the report:
 

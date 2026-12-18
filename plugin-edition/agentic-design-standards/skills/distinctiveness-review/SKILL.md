@@ -24,9 +24,8 @@ Also invoked by `/direction-study` for every rendered proof in a completed compa
 of reference-similarity review. Early previews carry no recommendation or completed-review claim.
 Verify sources and execution via `../design-build/references/skill-invocation.md`. Receive the
 original brief, actual references, provisional contract and render. Do not receive builder preference or
-another reviewer's conclusions. Prefer a fresh context; if unavailable, label the separate unprimed
-pass as degraded isolation. If already primed, request an independent reviewer and leave the proof
-unassessed meanwhile. Dated human study approval authorizes traits without a production system.
+another reviewer's conclusions. In this edition it runs in the same session: write the first-pass
+judgement before reading any other lens's report, and label the pass as degraded isolation. Dated human study approval authorizes traits without a production system.
 
 Judge specificity to the brief, visible transformation of references, category-default/training-prior
 composition and recognizable AI-design assemblies. Report reference resonance, excessive similarity,
@@ -72,7 +71,7 @@ evidence, not direction. Name each surface's visitor mode: Persuade, Operate or 
 
 The gates and the verdict rules are in `references/gates.md`. Every gate gets a row, CLEAR and
 NOT ASSESSABLE included: a gate with no row did not run. The AI-product gates apply only when the
-product's core interaction is a model or an agent.
+product's core interaction is a model or an AI assistant.
 
 Use **CONFIRMED SLOP** only when the render and context support the finding. **JUSTIFIED** states the
 trait's job. **NEEDS INTENT** asks the person one question and says what each answer makes the

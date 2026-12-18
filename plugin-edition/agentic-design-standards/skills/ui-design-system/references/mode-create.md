@@ -28,11 +28,11 @@ visual direction; then encode and validate its system.
    Define a coherent neutral strategy from the direction and brand. A tinted ramp is one option, not a
    default. Confirm that action colours meet required contrast with their labels.
 4. **Relationships (Layer 4).** Write down why the values cohere, then prove it with the validator
-   (invocation in SKILL.md — greenfield uses `--strict`):
+   (invocation in SKILL.md — greenfield uses strict mode):
 
    > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
 
-   `--strict`: the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) must be
+   strict mode: the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) must be
    *assessed*, not SKIPped — an unresolved required role FAILs, so a half-populated token file can't
    pass on missing coverage.
    **The system must cohere before production components are finalized.** The first visual exploration
@@ -48,13 +48,13 @@ A Create run outputs: (1) the four-layer `DESIGN.md`, (2) `tokens.json` mirrorin
 (3) the **final** validator summary with its exact PASS / PASS WITH WARNINGS / FAIL verdict, counts,
 WARNs and SKIPs, and (4) the Layer-4 relationship record (which pairs were checked and why they
 hold). A greenfield Create run with an unresolved WARN, a missing Layer-4 record, or no final
-`--strict` run is incomplete.
+strict mode run is incomplete.
 
 **Page-scoped Create.** With no existing system, a single page or post gets a short page-scoped
 `DESIGN.md` + `tokens.json`. It fills the four layers briefly: intent, colour/type/spacing
 principles, the tokens used, and the key relationships (contrast pairs, signature device). Skip
 component sections the page doesn't have. Aim for under about 100 lines of DESIGN.md. The required
-outputs and the final `--strict` run above still apply.
+outputs and the final strict mode run above still apply.
 
 ### Worked example — a filled Layer-4 entry
 

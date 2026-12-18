@@ -83,7 +83,7 @@ separation model fixes twenty screens.
 | Colour | Pass | 60/30/10 held; semantic roles distinct; selection ≠ action (validator PASS) |
 | Surface & elevation | **Drift** | Cards use value-step on 4 screens but tinted shadow on billing — two separation models |
 | Component-family | Pass | One card primitive, one button system across the product |
-| Cross-screen | **Drift** | The "Save" button is 40px tall in settings, 32px in the profile editor |
+| Cross-screen | **Drift** | The "Save" button is 40px tall in preferences, 32px in the profile editor |
 
 **Five-question verdict:** Intent = *needs three sentences* (fail); Relationship = mostly by-rule;
 Consistency = fails on Save height + separation model; Variation = billing differs arbitrarily;

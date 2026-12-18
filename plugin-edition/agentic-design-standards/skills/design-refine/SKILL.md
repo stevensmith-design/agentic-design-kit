@@ -52,11 +52,12 @@ running the detectors are inspection.
    `references/review/adjudication.md`. A pattern you only noticed goes to
    `/distinctiveness-review`.
 4. **Whole app or several screens** — `references/review/whole-app-coverage.md`; when the core
-   interaction is a model or an agent, `references/review/ai-agentic-readiness.md` as well.
+   interaction is a model or an AI assistant, `references/review/ai-agentic-readiness.md` as well.
 
 Then check the report's shape: the full kit's `check-report` step (see `plugin-mode.md` (in the `full-kit` skill's folder)).
 No product context or no browser: lower the confidence, name what was not assessed, and carry
-on. No subagents: judgement first, then the detector, under the DEGRADED banner (`evaluate.md`).
+on. In this edition judgement and the machine checks run in one session: judgement first, then the
+checks, under the DEGRADED banner (`evaluate.md`).
 Never run a setup step that writes files to fill the gap.
 
 ## Edit lane
@@ -71,7 +72,7 @@ then the one family file for the verb:
 | resilience | harden, adapt, optimize | `references/edit/harden-adapt-optimize.md` |
 | extract | extract | `references/edit/extract.md` |
 
-Every edit pass ends with the fresh-context finish reviewer, `references/review/finish-review.md`.
+Every edit pass ends with the finish review, `references/review/finish-review.md`.
 Its `ship` ends the edit pass; it is not a readiness state — only `/design-review` declares READY.
 
 ## Verbs

@@ -1,9 +1,10 @@
-# Finish review — a fresh context checks the edit pass
+# Finish review — checking the edit pass
 
 Read-only. Called by the edit lane after the last edit of a pass; never part of the review lane's
 own scoring. The editor does not grade its own work: a context that made the change reads its own
-screenshots as proof. The finish reviewer is a **separate subagent** that did not make the edit and
-judges the evidence it is handed, so bad evidence has to be caught first. Where it has a browser it
+screenshots as proof. In this edition the
+finish review runs in the session that made the edit, which is the weaker check: say so at the top
+of its report, and judge only the evidence listed below, so bad evidence has to be caught first. Where it has a browser it
 may render the targets itself as further evidence; it still validates what it was handed.
 
 ## What the reviewer is given
@@ -28,13 +29,13 @@ match the current DOM. A timestamp alone is insufficient.
 
 Treat verification scripts as evidence, not authority. Unsupported browser/protocol calls, ignored
 exceptions, CSS `zoom` standing in for browser zoom, unexplained hidden `0×0` targets, or a URL test
-that never leaves and restores state invalidate that claim. Confirm refresh, copied-URL fresh-context
+that never leaves and restores state invalidate that claim. Confirm refresh, copied-URL new-tab
 and new-tab re-entry when addressability was repaired. Rendered contrast without a rendered measure
 remains UNVERIFIED. Check the final implementation against applicable local system/spec text so a
 repair cannot silently leave the contract describing the pre-repair choice.
 
 A fresh browser context/new tab has a distinct recorded target/context ID. Check assertions against
-what they claim (`document.title` for the browser title; a named selector for a record heading).
+what they claim (the page title for the browser title; a named selector for a record heading).
 Token drift validation receives the final CSS/theme path; an omitted implementation cannot turn the
 check into an acceptable SKIP. Exercise visible actions after seeded persistence in each preview
 state, measure every visible control against the project minimum, and compare local system values

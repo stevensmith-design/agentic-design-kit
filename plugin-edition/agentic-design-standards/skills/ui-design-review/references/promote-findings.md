@@ -1,7 +1,7 @@
 # Promote findings — the self-improving loop
 
 Run this after every review, in every mode — **and over every external review report the
-project receives** (design-refine critiques, designer feedback files, other agents' or LLMs'
+project receives** (design-refine critiques, designer feedback files, other AI tools'
 audits). External reports count as reviews: every rationale in them either maps to an
 existing rule (bucket 1) or gets logged (buckets 2–4), *including the reasoning behind
 recommendations you disagree with* — the rationale may encode a real failure mode even when
