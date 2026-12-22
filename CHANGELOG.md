@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- CI checkout no longer leaves its read-only token in `.git/config` (`persist-credentials: false`);
+  no later step needs it.
+
 ## 2.1.0 — plugin-directory edition, review gaps and anti-slop bans
 
 - Plugin-directory edition, `agentic-design-standards`, in `plugin-edition/`: the design standards
