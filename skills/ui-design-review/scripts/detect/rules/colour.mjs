@@ -32,7 +32,9 @@ const radialHalo = {
       const stops = colorsIn(d.value);
       if (stops.length < 2) continue;
       const first = stops[0];
-      if (first.a >= 0.7 && spread(first) >= 24 && stops.slice(1).some((s) => s.a <= 0.05)) {
+      // fades out (alpha ≤ 0.05) or into the page colour itself
+      const fades = stops.slice(1).some((s) => s.a <= 0.05 || (Math.abs(s.r - page.r) + Math.abs(s.g - page.g) + Math.abs(s.b - page.b) <= 12));
+      if (first.a >= 0.5 && spread(first) >= 24 && fades) {
         report({ line: d.line, file: r.file, snippet: `${r.selectorText.trim()} { ${d.prop}: radial-gradient(…) }` });
       }
     }
@@ -89,7 +91,8 @@ const grayOnColour = {
     for (const { el } of textElements(ctx)) {
       if (clippedText(ctx, el)) continue;
       const fg = fgColor(ctx, el);
-      if (!fg || spread(fg) >= 16) continue;
+      // ≤ 24: Tailwind's cool greys (gray-400 #9ca3af, spread 19) are still neutral grey
+      if (!fg || spread(fg) > 24) continue;
       const lum = luminance(fg);
       if (lum < 0.05 || lum > 0.85) continue;
       const { color: bg, stops, image } = backgroundBehind(ctx, el);

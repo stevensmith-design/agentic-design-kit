@@ -201,6 +201,14 @@ if [ ${#EXCEPTIONS[@]} -gt 0 ] && [ -n "$DESIGN_MD" ]; then
       echo -e "    Rule:  Orphaned scan-exception id"
       echo -e "    Found: ${YELLOW}id: ${id}${RESET}  (pattern: ${pat})"
       echo -e "    Fix:   document override '${id}' in ${DESIGN_MD##*/} override log, or remove the exception\n"
+    elif grep -F "$id" "$DESIGN_MD" | grep -qiE '\b(agent|claude|assistant|ai|model|llm|builder|reviewer|automated|auto-approved|self)\b'; then
+      # Only the user can allow a tell: an override the build or review agent approved for itself is void.
+      VIOLATIONS=$((VIOLATIONS + 1)); ERRORS=$((ERRORS + 1))
+      echo -e "  ${RED}✘${RESET} ${BOLD}scan-exceptions.conf${RESET}"
+      echo -e "    Rule:  Override not approved by the user"
+      echo -e "    Found: ${YELLOW}id: ${id}${RESET}  ($(grep -F "$id" "$DESIGN_MD" | head -1 | cut -c1-100))"
+      echo -e "    Fix:   only the user can allow a tell — ask them; record their approval (Requested by: the user, with the date) or remove the exception\n"
+      EXCEPTIONS[$((gi - 1))]='^$a'   # never matches: the self-approved exception silences nothing
     fi
   done
 fi
@@ -293,14 +301,18 @@ for FILE in "${FILES[@]}"; do
   # Parse the border-radius value itself — not the first Npx on the line
   # (which may be padding or margin).
   while IFS=: read -r lineno match; do
-    px=$(echo "$match" | sed -nE 's/.*[bB]order-?[rR]adius[^:]*:[[:space:]]*['"'"'"]?([0-9]+)px.*/\1/p' | head -1 || true)
-    if [ -n "$px" ] && [ "$px" -gt 16 ] 2>/dev/null; then
-      context=$(sed -n "$((lineno > 3 ? lineno - 3 : 1)),${lineno}p" "$FILE" | grep -iE 'card|modal|sheet|panel|container|\.box|section' || true)
+    px=$(echo "$match" | sed -nE 's/.*[bB]order-?[rR]adius[^:]*:[[:space:]]*['"'"'"]?([0-9.]+)(px|rem).*/\1 \2/p' | head -1 | awk '{printf "%d", ($2=="rem" ? $1*16 : $1)}' || true)
+    if [ -n "$px" ] && [ "$px" -gt 16 ] && [ "$px" -lt 999 ] 2>/dev/null; then
+      # any box, not only ones named card/panel; pill-shaped tags, badges, chips and avatars are exempt
+      context=$(sed -n "$((lineno > 3 ? lineno - 3 : 1)),${lineno}p" "$FILE" | grep -viE 'pill|tag|badge|chip|avatar|dot|toggle|switch' | grep -iE '[{]|card|modal|sheet|panel|container|\.box|section' || true)
       if [ -n "$context" ]; then
         flag "$FILE" "$lineno" "Border radius > 16px on card/container" "$match" "Use --radius-md (12px) or --radius-lg (16px) max for cards"
       fi
     fi
   done < <(grep -n "border-radius" "$FILE" 2>/dev/null || true)
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "Border radius > 16px on card/container" "$match" "Use --radius-md (12px) or --radius-lg (16px) max for cards"
+  done < <(grep -nE "class(Name)?=[\"'][^\"']*\brounded-(2xl|3xl|\[([2-9][0-9]px|[1-9](\.[0-9]+)?rem)\])" "$FILE" 2>/dev/null | grep -viE "rounded-[^ \"']*[^\"']*\b(pill|tag|badge|chip|avatar)\b" || true)
 
   # ── 3. Colored side-stripe borders (border-left/right > 1px with color) ────
   while IFS=: read -r lineno match; do
@@ -308,14 +320,24 @@ for FILE in "${FILES[@]}"; do
     if [ -n "$px" ] && [ "$px" -gt 1 ] 2>/dev/null; then
       flag "$FILE" "$lineno" "Colored side-stripe border" "$match" "Use background tint, full border, or leading icon instead"
     fi
-  done < <(grep -n "border-left\|border-right" "$FILE" 2>/dev/null | grep -v "none\|0px\|0 " || true)
+  done < <(grep -nE "border-(left|right|inline-start|inline-end)" "$FILE" 2>/dev/null | grep -v "none\|0px\|0 " | grep -viE 'gr[ae]y|silver|#ddd\b|#eee\b|#ccc\b|var\(--(border|rule|divider|line|neutral)' | while IFS= read -r l; do
+      # a neutral grey rule (quote rule, column divider) is not a coloured stripe
+      hx=$(echo "$l" | grep -oiE '#[0-9a-f]{6}\b' | head -1 | tr -d '#' || true)
+      if [ -n "$hx" ]; then r=$((16#${hx:0:2})); g=$((16#${hx:2:2})); b=$((16#${hx:4:2})); mx=$(( r > g ? (r > b ? r : b) : (g > b ? g : b) )); mn=$(( r < g ? (r < b ? r : b) : (g < b ? g : b) )); [ $((mx - mn)) -lt 24 ] && continue; fi
+      echo "$l"
+    done || true)
+  # border-width: 0 0 0 Npx (one side only), inset side shadow, Tailwind border-l-N
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "Colored side-stripe border" "$match" "Use background tint, full border, or leading icon instead"
+  done < <(grep -nE "border-width\s*:\s*0(px)?\s+0(px)?\s+0(px)?\s+[2-9]px|border-width\s*:\s*0(px)?\s+[2-9]px\s+0(px)?\s+0(px)?|box-shadow\s*:\s*inset\s+-?[2-9]px\s+0(px)?\s+0|class(Name)?=[\"'][^\"']*\bborder-[lrs]-([2-8]|\[[2-9]px\])\b" "$FILE" 2>/dev/null || true)
 
   # ── 4. Ghost-card pattern — border + wide box-shadow on nearby lines ────────
   while IFS=: read -r lineno match; do
     start=$((lineno > 5 ? lineno - 5 : 1))
     end=$((lineno + 10))
-    block=$(sed -n "${start},${end}p" "$FILE" 2>/dev/null || true)
-    has_border=$(echo "$block" | grep -E '^[^/]*border\s*:' || true)
+    # the rule the shadow is in: from its "{" to its "}" (a border in a neighbouring rule is another element)
+    block=$(sed -n "${start},${end}p" "$FILE" 2>/dev/null | awk -v at=$((lineno - start + 1)) '{l[NR]=$0} END{s=1; for(i=at;i>=1;i--) if (index(l[i],"{")) {s=i; break}; e=NR; for(i=at;i<=NR;i++) if (index(l[i],"}")) {e=i; break}; for(i=s;i<=e;i++) print l[i]}' || true)
+    has_border=$(echo "$block" | grep -E '^[^/]*border(-width)?\s*:\s*[1-9]' || true)
     has_shadow=$(echo "$block" | grep -oE 'box-shadow[^;]+' | grep -oE '[0-9]+px' | sort -n | tail -1 || true)
     if [ -n "$has_border" ] && [ -n "$has_shadow" ]; then
       blur_px=$(echo "$has_shadow" | tr -d 'px')
@@ -324,30 +346,52 @@ for FILE in "${FILES[@]}"; do
       fi
     fi
   done < <(grep -n "box-shadow" "$FILE" 2>/dev/null || true)
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "Ghost-card pattern (border + wide shadow)" "$match" "Pick one: solid border OR shadow ≤ 8px blur"
+  done < <(grep -nE "class(Name)?=[\"'][^\"']*\bborder\b[^\"']*\bshadow-(lg|xl|2xl)\b|class(Name)?=[\"'][^\"']*\bshadow-(lg|xl|2xl)\b[^\"']*\bborder\b" "$FILE" 2>/dev/null || true)
 
   # ── 5. Gradient text ────────────────────────────────────────────────────────
   while IFS=: read -r lineno match; do
     flag "$FILE" "$lineno" "Gradient text (absolute ban)" "$match" "Use solid color. Emphasize with font-weight or size."
-  done < <(grep -n "background-clip.*text\|webkit-background-clip.*text" "$FILE" 2>/dev/null || true)
+  done < <(grep -niE "background-?clip[\"']?\s*:\s*[\"']?text|\bbg-clip-text\b|<text[^>]*fill=[\"']url\(#" "$FILE" 2>/dev/null | grep -vE '^[0-9]+:\s*(/\*|\*|//)' || true)
 
   # ── 6. Warm/cream background tokens by name ─────────────────────────────────
   while IFS=: read -r lineno match; do
+    # A token named "paper" that is plain white is not cream.
+    echo "$match" | grep -qiE -- '--[a-z-]+\s*:\s*(#fff\b|#ffffff\b|white\b)' && continue
+    tok=$(echo "$match" | grep -oiE -- 'var\(--[a-z-]+' | head -1 | sed 's/var(//' || true)
+    [ -n "$tok" ] && grep -qiE -- "$tok\s*:\s*(#fff\b|#ffffff\b|white\b)" "$FILE" 2>/dev/null && continue
     flag "$FILE" "$lineno" "Warm/cream background token" "$match" "Use a true off-white or brand-tinted neutral instead"
   done < <(grep -in "\-\-paper\|\-\-cream\|\-\-sand\|\-\-bone\|\-\-linen\|\-\-parchment\|\-\-ivory\|\-\-warm-white" "$FILE" 2>/dev/null || true)
+  # Whatever the name: a light background whose hex is warm (R ≥ G ≥ B, R ≥ 235, R−B 8–40).
+  while IFS=: read -r lineno match; do
+    hex=$(echo "$match" | grep -oiE '#[0-9a-f]{6}\b' | head -1 | tr -d '#' || true)
+    [ -n "$hex" ] || continue
+    r=$((16#${hex:0:2})); g=$((16#${hex:2:2})); b=$((16#${hex:4:2}))
+    if [ "$r" -ge 235 ] && [ "$r" -ge "$g" ] && [ "$g" -ge "$b" ] && [ $((r - b)) -ge 8 ] && [ $((r - b)) -le 40 ]; then
+      echo "$match" | grep -qiE -- '--(paper|cream|sand|bone|linen|parchment|ivory|warm-white)' && continue
+      flag "$FILE" "$lineno" "Warm/cream background token" "$match" "Use a true off-white or brand-tinted neutral instead"
+    fi
+  done < <(grep -niE 'background(-color)?\s*:\s*#[0-9a-f]{6}|--[a-z-]*(bg|background|canvas|surface|page)[a-z-]*\s*:\s*#[0-9a-f]{6}|bg-\[#[0-9a-f]{6}\]' "$FILE" 2>/dev/null || true)
 
   # ── 7. Generic font as sole primary font ────────────────────────────────────
   while IFS=: read -r lineno match; do
-    if echo "$match" | grep -qiE "font-family\s*:\s*['\"]?(Inter|Roboto|Arial|Geist)['\"]?\s*;"; then
+    # First family of the stack, set directly or through a --font-* custom property.
+    if echo "$match" | grep -qiE "(font-family|--font[a-z-]*)\s*:\s*['\"]?(Inter|Roboto|Arial|Geist)['\"]?\s*[,;]"; then
       flag "$FILE" "$lineno" "Generic font as primary design choice" "$match" "Add a distinctive display font. Inter/Roboto/Arial/Geist are fallbacks, not a design decision."
     fi
-  done < <(grep -in "font-family" "$FILE" 2>/dev/null || true)
+  done < <(grep -inE "font-family|--font[a-z-]*\s*:|next/font" "$FILE" 2>/dev/null || true)
+  # next/font import of the same faces (JSX / TSX)
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "Generic font as primary design choice" "$match" "Add a distinctive display font. Inter/Roboto/Arial/Geist are fallbacks, not a design decision."
+  done < <(grep -nE "import\s*\{[^}]*\b(Inter|Roboto|Geist)\b[^}]*\}\s*from\s*['\"]next/font" "$FILE" 2>/dev/null || true)
 
   # ── 7b. Saturated display/mono font (AI training-data default) ──────────────
   # These are the fonts an unguided model reaches for by reflex (an upstream "reflex-reject"
   # list, credited in NOTICE). Flagged only when set as
   # an actual font-family (not merely a fallback further down the stack).
   while IFS=: read -r lineno match; do
-    if echo "$match" | grep -qiE "font-family\s*:\s*['\"]?(Space Grotesk|JetBrains Mono|Space Mono|Sora)['\"]?"; then
+    if echo "$match" | grep -qiE "(font-family|--font[a-z-]*)\s*:\s*['\"]?(Space Grotesk|JetBrains Mono|Space Mono|Sora|Instrument Serif)['\"]?"; then
       flag "$FILE" "$lineno" "Saturated AI-default font (Space Grotesk / JetBrains Mono family)" "$match" "Training-data default that reads as 'AI made this'. Pick a distinctive face for the brand's voice."
     fi
   done < <(grep -in "font-family" "$FILE" 2>/dev/null || true)
@@ -363,21 +407,25 @@ for FILE in "${FILES[@]}"; do
   # ── 8. Bounce / elastic easing ──────────────────────────────────────────────
   while IFS=: read -r lineno match; do
     flag "$FILE" "$lineno" "Bounce/elastic easing (absolute ban)" "$match" "Use ease-out-quart/quint/expo. No spring physics on UI elements."
-  done < <(grep -in "bounce\|elastic\|spring\|wiggle\|wobble" "$FILE" 2>/dev/null | grep -iE "animation|transition|timing-function|keyframe" || true)
+  done < <(grep -inE "(bounce|elastic|spring|wiggle|wobble)([^a-z-]|$)" "$FILE" 2>/dev/null | grep -iE "animation|transition|timing-function|animate-bounce|type:\s*['\"]spring" | grep -viE "^[0-9]+:\s*@keyframes" || true)
 
   # Also catch cubic-bezier overshoot (4th value > 1 or < 0)
   while IFS=: read -r lineno match; do
     # Extract the 4th parameter of cubic-bezier
-    fourth=$(echo "$match" | grep -oE 'cubic-bezier\s*\([^)]+\)' | grep -oE '[-0-9.]+\s*\)' | grep -oE '[-0-9.]+' || true)
-    if [ -n "$fourth" ]; then
-      # Check if it's outside 0-1 range (overshoot = bounce)
-      if echo "$fourth" | awk '{exit ($1 >= 0 && $1 <= 1) ? 0 : 1}' 2>/dev/null; then
+    # y1 and y2 (2nd and 4th values): either outside 0–1 overshoots
+    ys=$(echo "$match" | grep -oE 'cubic-bezier\s*\([^)]+\)' | head -1 | sed -E 's/.*\(//; s/[) ]//g' | awk -F, '{print $2" "$4}' || true)
+    if [ -n "$ys" ]; then
+      if echo "$ys" | awk '{exit ($1 >= 0 && $1 <= 1 && $2 >= 0 && $2 <= 1) ? 0 : 1}' 2>/dev/null; then
         : # within range, ok
       else
         flag "$FILE" "$lineno" "Bounce easing via cubic-bezier overshoot" "$match" "Use ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1)"
       fi
     fi
   done < <(grep -n "cubic-bezier" "$FILE" 2>/dev/null || true)
+  # linear() easing that overshoots: any output value above 1
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "Bounce easing via cubic-bezier overshoot" "$match" "Use ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1)"
+  done < <(grep -nE "linear\([^)]*(^|[ ,(])(1\.[0-9]*[1-9]|[2-9](\.[0-9]+)?)( [0-9.]+%)?[ ,)]" "$FILE" 2>/dev/null || true)
 
   # ── 9. Layout property animation ────────────────────────────────────────────
   while IFS=: read -r lineno match; do
@@ -422,22 +470,32 @@ for FILE in "${FILES[@]}"; do
       continue
     fi
     flag "$FILE" "$lineno" "Numbered section markers (AI tell)" "$match" "Remove unless content is a true sequence. Use structural hierarchy instead."
-  done < <(grep -nE '>\s*0[1-9]\.?\s*<|content:\s*["'"'"']0[1-9]' "$FILE" 2>/dev/null || true)
+  done < <(grep -nE '>\s*0[1-9]\.?\s*<|>\s*0[1-9]\s*[/·.—–-]\s*[^<]{1,24}<|content:\s*["'"'"']0[1-9]|padStart\(\s*2\s*,\s*["'"'"']0["'"'"']\s*\)' "$FILE" 2>/dev/null | grep -vE '<t[dh][ >]' || true)
 
   # ── 12. All-caps on long text blocks ────────────────────────────────────────
   while IFS=: read -r lineno match; do
     # Only flag on elements that typically contain body text, not labels
     context=$(sed -n "$((lineno > 2 ? lineno - 2 : 1)),${lineno}p" "$FILE" | grep -iE 'p\s*{|\.body|\.text|\.content|\.description|\.prose' || true)
+    # When the page that uses the class is in this file, judge by the text it is applied to (≥ 60 chars).
+    cls=$(sed -n "$((lineno > 3 ? lineno - 3 : 1)),${lineno}p" "$FILE" | grep '{' | tail -1 | grep -oE '\.[A-Za-z][A-Za-z0-9_-]*' | tail -1 | tr -d '.' || true)
+    if [ -n "$cls" ] && grep -qE "class(Name)?=[\"'][^\"']*\b$cls\b" "$FILE" 2>/dev/null; then
+      context=$(grep -oE "class(Name)?=[\"'][^\"']*\b$cls\b[^\"']*[\"'][^>]*>[^<]{60,}" "$FILE" 2>/dev/null | head -1 || true)
+    fi
     if [ -n "$context" ]; then
       flag "$FILE" "$lineno" "All-caps on body text" "$match" "Reserve text-transform: uppercase for short labels (4-6 words max)."
     fi
   done < <(grep -n "text-transform\s*:\s*uppercase" "$FILE" 2>/dev/null || true)
+  # Typed capitals and Tailwind `uppercase` on running text (≥ 60 characters)
+  while IFS=: read -r lineno match; do
+    flag "$FILE" "$lineno" "All-caps on body text" "$match" "Reserve capitals for short labels (4-6 words max); write body text in sentence case."
+  done < <(grep -nE "<(p|li|dd|blockquote)[^>]*>[A-Z0-9 ,.;:'’!?&-]{60,}<|<(p|li)[^>]*class(Name)?=[\"'][^\"']*\buppercase\b[^>]*>[^<]{60,}" "$FILE" 2>/dev/null || true)
 
   # ── 13. Marketing buzzwords in UI copy ──────────────────────────────────────
-  BUZZWORDS="supercharge\|supercharges\|supercharging\|streamline\|streamlines\|streamlining\|enterprise-grade\|world-class\|next-generation\|game-changing\|cutting-edge\|state-of-the-art\|revolutionary\|empower\|empowers"
+  BUZZWORDS="supercharge\|supercharges\|supercharging\|streamline\|streamlines\|streamlining\|enterprise-grade\|world-class\|next-generation\|game-changing\|cutting-edge\|state-of-the-art\|revolutionary\|empower\|empowers\|leverage\|seamless\|seamlessly\|all-in-one\|effortless\|effortlessly\|blazing-fast\|unlock your\|elevate your\|次世代\|革新的\|シームレス"
   while IFS=: read -r lineno match; do
-    # Only flag in JSX/HTML string content, not in comments or class names
-    if echo "$match" | grep -qvE '^\s*//' && echo "$match" | grep -qvE 'className|class='; then
+    # Only flag in JSX/HTML string content, not in comments, class names or the proper noun Streamline Moderne
+    text=$(echo "$match" | sed -E 's/(className|class)=("[^"]*"|'"'"'[^'"'"']*'"'"'|\{[^}]*\})//g; s/Streamline Moderne//g')
+    if echo "$match" | grep -qvE '^\s*//' && echo "$text" | grep -qi "$BUZZWORDS"; then
       flag "$FILE" "$lineno" "Marketing buzzword in UI copy" "$match" "Replace with specific, literal description of what the product does."
     fi
   done < <(grep -in "$BUZZWORDS" "$FILE" 2>/dev/null || true)
@@ -445,11 +503,22 @@ for FILE in "${FILES[@]}"; do
   # ── 14. Em-dash overuse (more than 2 per line) ──────────────────────────────
   while IFS=: read -r lineno match; do
     # Count em-dashes in the line
-    count=$(echo "$match" | grep -o "—\|&mdash;\|&#8212;" | wc -l || true)
+    # a table cell holding only a dash is an empty-value marker, not prose
+    count=$(echo "$match" | sed -E 's#<t[dh][^>]*>[[:space:]]*(—|&mdash;|&#8212;)[[:space:]]*</t[dh]>##g' | grep -o "—\|&mdash;\|&#8212;" | wc -l || true)
     if [ "$count" -ge 3 ] 2>/dev/null; then
       flag "$FILE" "$lineno" "Em-dash overuse (AI copy tell)" "$match" "Use commas, colons, periods, or parentheses instead. Max 2 em-dashes per text block."
+      emdash_flagged=y
     fi
   done < <(grep -n "—\|&mdash;\|&#8212;" "$FILE" 2>/dev/null || true)
+  # Per text block and per page, not per source line: a block wrapped over lines with ≥ 3, or ≥ 6 in the page's prose.
+  if [ -z "${emdash_flagged:-}" ]; then
+    em=$(awk '{gsub(/<t[dh][^>]*>[[:space:]]*(—|&mdash;|&#8212;)[[:space:]]*<\/t[dh]>/, ""); printf "%s ", $0}' "$FILE" 2>/dev/null | sed -E 's#</(p|li|h[1-6]|blockquote|dd|figcaption)>#\n#g' | awk '{n=gsub(/—|&mdash;|&#8212;/, "&"); t+=n; if (n>m) m=n} END{print m+0, t+0}' || true)
+    if [ "${em% *}" -ge 3 ] 2>/dev/null || [ "${em#* }" -ge 6 ] 2>/dev/null; then
+      lineno=$(grep -n "—\|&mdash;\|&#8212;" "$FILE" | head -1 | cut -d: -f1)
+      flag "$FILE" "$lineno" "Em-dash overuse (AI copy tell)" "$(sed -n "${lineno}p" "$FILE")" "Use commas, colons, periods, or parentheses instead. Max 2 em-dashes per text block (${em% *} in one block, ${em#* } on the page)."
+    fi
+  fi
+  emdash_flagged=""
 
   # ── 15. Translucent content-surface fills ───────────────────────────────────
   # Content cards/panels/rows must be opaque. Native chrome (tab bar, sheet,
@@ -535,10 +604,10 @@ for FILE in "${FILES[@]}"; do
     if echo "$match" | grep -qiE 'focus|ring|outline'; then
       continue
     fi
-    if echo "$match" | grep -qE 'box-shadow[^;]*:\s*(inset\s+)?0(px)? 0(px)? [1-9][0-9]*px'; then
+    if echo "$match" | grep -qE '(box|text)-shadow[^;]*:\s*(inset\s+)?0(px)? 0(px)? [1-9][0-9]*px|shadow-\[0_0_[1-9][0-9]*px'; then
       flag "$FILE" "$lineno" "Offsetless glow shadow" "$match" "Shadows need a vertical offset (y ≥ blur ÷ 2). Use the --elev ramp, e.g. 0 4px 12px."
     fi
-  done < <(grep -niE 'box-?shadow' "$FILE" 2>/dev/null || true)
+  done < <(grep -niE 'box-?shadow|text-shadow|shadow-\[0_0_' "$FILE" 2>/dev/null || true)
 
   # ── 19. Glassmorphism on content surfaces ───────────────────────────────────
   # backdrop-filter blur belongs on native chrome overlaying scroll (nav/tab
@@ -547,11 +616,17 @@ for FILE in "${FILES[@]}"; do
     if echo "$match" | grep -qiE 'tab-?bar|nav|sheet|toast|snackbar|scrim|backdrop-color'; then
       continue
     fi
-    context=$(sed -n "$((lineno > 5 ? lineno - 5 : 1)),${lineno}p" "$FILE" | grep -iE 'card|panel|\.row|list|container|\bbox\b' || true)
-    if [ -n "$context" ]; then
-      flag "$FILE" "$lineno" "Glassmorphism on content surface" "$match" "Blur+translucency only on chrome overlaying scroll (nav/tab bar, sheet). Content cards are opaque."
-    fi
+    echo "$match" | grep -qiE 'backdrop-filter\s*:\s*none' && continue
+    # Judge by the rule's own selector (the nearest "{" at or above), not by neighbouring rules:
+    # any surface that is not chrome (nav, header, modal/overlay, sheet, toast) is a content surface.
+    sel=$(sed -n "$((lineno > 8 ? lineno - 8 : 1)),${lineno}p" "$FILE" | grep '{' | tail -1 || true)
+    echo "$sel" | grep -qiE 'tab-?bar|nav|header|sheet|toast|snackbar|scrim|backdrop|overlay|modal|dialog|popover|menu|tooltip' && continue
+    flag "$FILE" "$lineno" "Glassmorphism on content surface" "$match" "Blur+translucency only on chrome overlaying scroll (nav/tab bar, sheet). Content cards are opaque."
   done < <(grep -niE 'backdrop-filter' "$FILE" 2>/dev/null || true)
+  while IFS=: read -r lineno match; do
+    echo "$match" | grep -qiE '<(nav|header|dialog)|nav|header|sheet|toast|overlay|modal|dialog|popover|menu' && continue
+    flag "$FILE" "$lineno" "Glassmorphism on content surface" "$match" "Blur+translucency only on chrome overlaying scroll (nav/tab bar, sheet). Content cards are opaque."
+  done < <(grep -nE "class(Name)?=[\"'][^\"']*\bbackdrop-blur(-[a-z0-9]+)?\b" "$FILE" 2>/dev/null || true)
 
   # ── 20. Literal high z-index ────────────────────────────────────────────────
   while IFS=: read -r lineno match; do
@@ -588,6 +663,16 @@ for FILE in "${FILES[@]}"; do
       flag "$FILE" "$lineno" "Oversized display clamp (advisory)" "$match" "clamp() max is ${px}px. Verify hero fit rendered at 1280x800 — headline, lede and primary CTA must all sit above the fold, headline on 2-3 lines. If it overflows, pull this max down first (see rules.md Typography, Hero fit)."
     fi
   done < <(grep -niE 'clamp\(' "$FILE" 2>/dev/null || true)
+  # The same size set literally on the h1 / hero: ≥ 96px, ≥ 6rem, ≥ 7vw, or Tailwind text-8xl / text-9xl.
+  while IFS=: read -r lineno match; do
+    v=$(echo "$match" | grep -oiE 'font-size[[:space:]]*:[[:space:]]*[0-9.]+(px|rem|vw)' | grep -oiE '[0-9.]+(px|rem|vw)' | head -1 || true)
+    if [ -n "$v" ]; then
+      big=$(echo "$v" | awk '/vw$/{exit !($1+0 >= 7)} /rem$/{exit !($1+0 >= 6)} /px$/{exit !($1+0 >= 96)}' && echo y || true)
+      [ -n "$big" ] || continue
+      sed -n "$((lineno > 3 ? lineno - 3 : 1)),${lineno}p" "$FILE" | grep -qiE 'h1|hero|display' || continue
+    fi
+    flag "$FILE" "$lineno" "Oversized display clamp (advisory)" "$match" "The hero headline is set at ${v:-text-8xl or larger}. Verify hero fit rendered at 1280x800 — headline, lede and primary CTA must all sit above the fold, headline on 2-3 lines (see rules.md Typography, Hero fit)."
+  done < <(grep -niE 'font-size[[:space:]]*:[[:space:]]*[0-9.]+(px|rem|vw)|<h1[^>]*class(Name)?=["'"'"'][^"'"'"']*text-(8|9)xl' "$FILE" 2>/dev/null || true)
 
   # ── 20b. Display line-height below 1.0 ──────────────────────────────────────
   # A hard floor, not a preference: below 1.0 the cap-tops of line N+1 collide
@@ -674,11 +759,13 @@ for FILE in "${FILES[@]}"; do
   # as the banned badge-above-H1. REVIEW tier: it can still clear through the
   # Tier-2 gate with a purpose logged in DESIGN.md.
   EYEBROW_CLASS='eyebrow|kicker|overline|pretitle|pre-title|supertitle|super-title|section-tag|hero-tag|hero-label|hero-kicker'
+  CHIP_CLASS="$EYEBROW_CLASS|pill|badge|chip|announcement|rounded-full|inline-flex"  # badge / pill forms, above the h1 only
   while IFS=: read -r lineno _; do
     lo=$(( lineno > 4 ? lineno - 4 : 1 ))
-    before=$(sed -n "${lo},$((lineno - 1))p" "$FILE" 2>/dev/null || true)
-    if echo "$before" | grep -qiE "class=[\"'][^\"']*($EYEBROW_CLASS)"; then
-      hit=$(echo "$before" | grep -iE "class=[\"'][^\"']*($EYEBROW_CLASS)" | head -1)
+    # The lines above plus anything before <h1 on its own line (badge and h1 on one line).
+    before=$( { sed -n "${lo},$((lineno - 1))p" "$FILE"; sed -n "${lineno}p" "$FILE" | sed -E 's/<[hH]1[ >].*//'; } 2>/dev/null || true)
+    if echo "$before" | grep -qiE "(class|className)=[\"'][^\"']*($CHIP_CLASS)"; then
+      hit=$(echo "$before" | grep -iE "(class|className)=[\"'][^\"']*($CHIP_CLASS)" | head -1)
       flag "$FILE" "$lineno" "Eyebrow above the hero H1" "$hit" "Presumed decorative regardless of whether it repeats — it occupies the same slot as the banned badge-above-H1 and does the same job. Fold the message into the headline or subhead, or cut it. Clears only through the Tier-2 gate with a stated purpose in DESIGN.md, and 'it labels the section' is not a purpose when the H1 below already names it."
       break
     fi
@@ -1003,10 +1090,30 @@ for FILE in "${FILES[@]}"; do
   # Only same-line empty/placeholder values are flagged (multi-line tags and
   # dynamic src={expr} are left alone — no false positives on JSX).
   while IFS=: read -r lineno match; do
-    if echo "$match" | grep -qE 'src=["'"'"'][[:space:]]*["'"'"']|src=["'"'"']#["'"'"']|src=["'"'"'](placeholder|TODO|FIXME|about:blank)'; then
+    src=$(echo "$match" | sed -nE 's/.*[[:space:]]src=["'"'"']([^"'"'"']*)["'"'"'].*/\1/p' | head -1 || true)
+    bad=""
+    if echo "$match" | grep -qE 'src=["'"'"'][[:space:]]*["'"'"']|src=["'"'"']#["'"'"']|src=["'"'"'](placeholder|TODO|FIXME|about:blank)'; then bad=y
+    elif ! echo "$match" | grep -qE '[[:space:]](src|srcSet|srcset)=|\{\.\.\.'; then bad=y   # no src at all (spread props may carry it)
+    elif echo "$src" | grep -qiE 'placeholder|placehold\.|dummyimage\.|picsum\.photos|placekitten|loremflickr|fakeimg'; then bad=y
+    elif [ -n "$src" ] && ! echo "$src" | grep -qE '^(https?:|data:|//|/|\{|\$)'; then
+      [ -e "$(dirname "$FILE")/${src%%[?#]*}" ] || bad=y   # relative file that is not there
+    fi
+    if [ -n "$bad" ]; then
       flag "$FILE" "$lineno" "Broken/placeholder image src" "$match" "Use a real image, a generated asset, or remove the tag — empty src ships a broken-image box."
     fi
-  done < <(grep -n '<img' "$FILE" 2>/dev/null || true)
+  done < <(awk '/<img([[:space:]]|$)/{buf=$0; n=NR; while (buf !~ />/ && (getline l) > 0) buf=buf " " l; print n ":" buf}' "$FILE" 2>/dev/null || true)
+
+  # ── 24b. Tailwind / JSX forms of tells checked in CSS by detect.mjs ─────────
+  # detect.mjs reads HTML and CSS only; these utility-class and library forms are caught here.
+  while IFS=: read -r lineno match; do
+    echo "$match" | grep -qE "shadow-\[-?[3-9][0-9]*px_-?[3-9][0-9]*px_0(px)?_" && flag "$FILE" "$lineno" "Hard offset shadow" "$match" "Use the elevation ramp (soft blur, small y-offset) or a flat border."
+    if echo "$match" | grep -qE "class(Name)?=[\"'][^\"']*-?rotate-([1-9]|1[0-2]|\[-?[1-9][0-9]?deg\])\b" && ! echo "$match" | grep -qE '<(svg|img|i)[ >]|hover:-?rotate|group-hover'; then flag "$FILE" "$lineno" "Sticker label (tilted)" "$match" "Set the label straight; a brand that really uses tilted labels needs a user override."; fi
+    if echo "$match" | grep -qE "\banimate-(pulse|ping)\b" && echo "$match" | grep -qE "\brounded-full\b"; then flag "$FILE" "$lineno" "Pulsing decorative dot" "$match" "A dot that pulses forever reads as fake liveness. Keep it static unless it shows real status."; fi
+    echo "$match" | grep -qE "\banimate-(marquee|scroll|ticker|slide-infinite)\b|from ['\"](react-fast-marquee|react-marquee-slider|@magicui/marquee)['\"]|<Marquee[ >]" && flag "$FILE" "$lineno" "Marquee / infinite ticker" "$match" "Show the logos or items as a static row or grid; an endless ticker needs a pause control."
+    echo "$match" | grep -qE "\btext-justify\b" && flag "$FILE" "$lineno" "Justified text" "$match" "Left-align body text; justify only with hyphens: auto in narrow measured columns."
+    echo "$match" | grep -qE "\bfrom-(purple|violet|indigo|fuchsia)-[3-7]00\b.*\bto-(cyan|blue|pink|sky|indigo|violet|purple)-[3-7]00\b" && flag "$FILE" "$lineno" "AI-default purple gradient" "$match" "Pick colours from the brand's own voice, not the violet-to-cyan default."
+    true
+  done < <(grep -nE "shadow-\[|rotate-|animate-|Marquee|marquee|text-justify|from-(purple|violet|indigo|fuchsia)" "$FILE" 2>/dev/null || true)
 
   # ── 25. Override-citation integrity ─────────────────────────────────────────
   # A code comment that cites a DESIGN.md override ("per DESIGN.md override

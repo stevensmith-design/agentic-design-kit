@@ -1,0 +1,2 @@
+:root { --paper: #ffffff; }
+.page { background: var(--paper); }

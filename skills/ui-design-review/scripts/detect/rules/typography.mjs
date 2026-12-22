@@ -41,8 +41,10 @@ const flatHierarchy = {
   run(ctx, report) {
     const els = textElements(ctx);
     const sizes = new Set(els.map(({ el }) => Math.round(ctx.fontPx(el) * 2) / 2));
-    if (sizes.size < 3) return;
     const max = Math.max(...sizes), min = Math.min(...sizes);
+    // one size for headings and body alike is the flattest case; two sizes in a narrow band count too
+    if (sizes.size === 1 && els.some(({ el }) => HEADINGS.has(el.tag)) && els.length >= 2) { report({ el: els.find(({ el }) => HEADINGS.has(el.tag)).el, message: `Headings and body text are all ${max}px.` }); return; }
+    if (sizes.size < 2 || (sizes.size === 2 && max / min >= 1.1)) return;
     if (max / min >= 2.0) return;
     const anchor = els.find(({ el }) => HEADINGS.has(el.tag)) || els[0];
     report({ el: anchor.el, message: `${sizes.size} text sizes span only ${min}–${max}px (ratio ${(max / min).toFixed(2)}; needs ≥ 2.0).` });
@@ -85,7 +87,8 @@ const crushed = {
   kinds: ['html'],
   run(ctx, report) {
     for (const { el, text } of textElements(ctx)) {
-      if (text.length <= 20) continue;
+      // short text is exempt unless it is a heading: a crushed two-word headline is still crushed
+      if (text.length <= 20 && !HEADINGS.has(el.tag)) continue;
       const em = emValue(ctx, el, 'letter-spacing');
       if (em != null && em <= -0.05) report({ el, message: `letter-spacing ${em.toFixed(3)}em on ${text.length} characters.` });
     }
@@ -196,6 +199,8 @@ function hasIcon(el) {
       if (!t) continue;
       // An emoji alone in the tile is the icon (fixture --emoji); any other text is a label.
       if (/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(t)) return true;
+      // so is a lone dingbat / symbol glyph (✦ ★ ◆ ⚡): one or two symbol characters, no letters
+      if (/^[\p{So}\p{Sm}]{1,2}$/u.test(t)) return true;
       return false;
     }
     if (ICONISH.has(c.tag)) return true;
@@ -212,7 +217,9 @@ const iconTile = {
   run(ctx, report) {
     for (const el of ctx.elements) {
       if (!['div', 'span', 'figure'].includes(el.tag) || isHidden(ctx, el)) continue;
-      const w = ctx.px(el, 'width'), h = ctx.px(el, 'height');
+      let w = ctx.px(el, 'width'), h = ctx.px(el, 'height');
+      // a tile sized by padding around one glyph: padding on both sides + one line of the glyph
+      if (w == null && h == null) { const f = ctx.fontPx(el), pl = ctx.px(el, 'padding-left') ?? 0, pt = ctx.px(el, 'padding-top') ?? 0; if (pl >= 8 && pt >= 8) { w = 2 * pl + f; h = 2 * pt + f; } }
       if (w == null || h == null || w < 32 || w > 128 || h < 32 || h > 128) continue;
       if (w / h < 0.7 || w / h > 1.4) continue;
       const bg = ctx.get(el, 'background-color') || ctx.get(el, 'background-image');

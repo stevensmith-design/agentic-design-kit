@@ -9,8 +9,8 @@
 // DESIGN.md between a file's folder and the scan target it was found under.
 // Exit: 0 clean · 1 findings · 2 cannot scan (bad args, nothing readable).
 //
-// Suppress with a comment naming the rule:  detect-ignore-next-line <rule>  (next line only)
-//                                          detect-ignore <rule>            (whole file)
+// Comments cannot silence a finding. A `detect-ignore[-next-line] <rule>` comment is reported with the
+// finding it tried to hide: only the user can allow a tell, through a user-approved DESIGN.md override.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,14 +108,13 @@ async function main(argv) {
     for (const rule of rules) {
       if (only && !only.has(rule.id)) continue;
       if (rule.kinds && !rule.kinds.includes(ctx.kind)) continue;
-      if (sup.file.has(rule.id)) continue;
       const seen = new Set();
       const report = (f) => {
         const line = f.line ?? f.el?.line ?? 1;
         const key = `${line}:${f.message || ''}`;
         if (seen.has(key)) return;
         seen.add(key);
-        if (sup.lines.has(`${line}:${rule.id}`)) return;
+        const ignored = sup.file.has(rule.id) || sup.lines.has(`${line}:${rule.id}`);
         const file2 = path.relative(process.cwd(), path.resolve(f.file || file)) || f.file || file;
         const gk = `${rule.id}:${path.resolve(file2)}:${line}:${f.message || ''}`;
         if (globalSeen.has(gk)) return;
@@ -124,7 +123,8 @@ async function main(argv) {
         const snippet = (f.snippet ?? linesOf(f.file || file)[line - 1] ?? '').trim().slice(0, 160);
         findings.push({ rule: rule.id, severity: f.severity || registry[rule.id].severity,
           family: registry[rule.id].family, file: file2, line, snippet,
-          message: f.message || rule.why, fix: rule.fix });
+          message: (f.message || rule.why) + (ignored ? ' [a detect-ignore comment tried to silence this: comments cannot allow a tell; only a user-approved DESIGN.md override can]' : ''),
+          fix: rule.fix, ...(ignored ? { suppression: 'detect-ignore (not honoured)' } : {}) });
       };
       try { rule.run(ctx, report); } catch (e) { console.error(`detect: rule ${rule.id} crashed on ${file}: ${e.stack}`); return 2; }
     }

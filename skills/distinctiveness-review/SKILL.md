@@ -50,9 +50,9 @@ bash <ui-design-review-path>/scripts/scan.sh <file-or-directory>...
 ```
 
 - A rule owned by `detect`, `browser`, `scan` or `tokens` in `scripts/detect/registry.tsv` is
-  **not re-judged** here. List its slop findings as evidence; they feed the sameness read. A
-  pattern you can see whose rule stayed silent goes under evidence as `missed: <rule>`: a detector
-  gap to fix with a fixture, not a verdict.
+  **not re-judged** here; its slop findings are evidence for the sameness read. Check the render
+  against every id in the AI-tell list (`ui-design-principles/references/quick-rules.md`): one you
+  can see that no rule caught goes under evidence as `missed: <rule>`, a detector gap, not a verdict.
 - If `findings.mjs` printed an **UNVERIFIED** banner, put it at the top of your report. A pass
   that did not run is not a clean pass.
 - Detector output can confirm, challenge or add to the first-pass judgement. It does not define the

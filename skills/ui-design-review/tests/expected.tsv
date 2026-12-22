@@ -39,3 +39,29 @@
 37-shadow-boundary-no-forced-colors.css	forced-colors not evaluated
 38-gsap-no-cleanup.jsx	Animation library with no lifecycle cleanup
 39-scrolltrigger-no-reduced-motion.jsx	Scroll-linked motion with no reduced-motion branch
+40-inter-first-in-stack.css	Generic font as primary design choice
+41-next-font-inter.jsx	Generic font as primary design choice
+42-instrument-serif.css	Saturated AI-default font
+43-cream-literal-hex.css	Warm/cream background token
+44-overshoot-y1.css	Bounce easing via cubic-bezier overshoot
+45-linear-overshoot.css	Bounce easing via cubic-bezier overshoot
+46-buzzword-on-classed-element.html	Marketing buzzword in UI copy
+47-pill-above-hero-h1.html	Eyebrow above the hero H1
+48-literal-oversized-h1.css	Oversized display clamp
+49-radius-rem-any-box.css	Border radius > 16px on card/container
+50-side-stripe-inline-start.css	Colored side-stripe border
+51-side-stripe-inset-shadow.css	Colored side-stripe border
+52-ghost-card-width-longhand.css	Ghost-card pattern
+53-glass-any-class.css	Glassmorphism on content surface
+54-bg-clip-text-tailwind.jsx	Gradient text
+55-placeholder-image-service.html	Broken/placeholder image src
+56-text-shadow-glow.css	Offsetless glow shadow
+57-numbered-label-slash-word.html	Numbered section markers
+58-tailwind-offset-shadow.jsx	Hard offset shadow
+59-tailwind-sticker.jsx	Sticker label
+60-tailwind-pulse-dot.jsx	Pulsing decorative dot
+61-marquee-library.jsx	Marquee / infinite ticker
+62-text-justify-tailwind.jsx	Justified text
+63-tailwind-violet-gradient.jsx	AI-default purple gradient
+64-em-dash-per-block.html	Em-dash overuse
+65-typed-capitals-body.html	All-caps on body text
