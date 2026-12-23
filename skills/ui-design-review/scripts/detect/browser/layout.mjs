@@ -289,6 +289,9 @@ async function ragProbe(kind) {
   for (const el of document.querySelectorAll(sel)) {
     if (!U.shown(el) || U.srOnly(el)) continue;
     if ([...el.children].some((c) => !/^inline/.test(getComputedStyle(c).display))) continue; // prose only
+    // the author already asked the browser to fix the rag (the rule's own fix): what remains is the font's call
+    const wrap = getComputedStyle(el);
+    if (/pretty|balance/.test(wrap.textWrapStyle || wrap.textWrap || '')) continue;
     const words = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
