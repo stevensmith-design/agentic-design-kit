@@ -77,6 +77,10 @@ const justified = {
       const hyph = ctx.rules.some((x) => (x === r || x.selectorText.trim() === r.selectorText.trim()) && x.decls.some((d) => /^(-webkit-)?hyphens$/.test(d.prop) && d.value === 'auto'));
       if (!hyph) report({ line: ta.line, file: r.file, snippet: `${r.selectorText.trim()} { text-align: ${ta.value} }` });
     }
+    for (const el of ctx.elements) {
+      if (!/text-align\s*:\s*justify/i.test(el.attrs.style || '') || /hyphens\s*:\s*auto/i.test(el.attrs.style)) continue;
+      if (ctx.get(el, 'hyphens') !== 'auto') report({ el, snippet: `<${el.tag} style="${el.attrs.style}">` });
+    }
   },
 };
 
@@ -105,4 +109,25 @@ const deadRelativeLink = {
   },
 };
 
-export default [skippedHeading, inputStateShift, justified, deadRelativeLink];
+// A hover / focus rule that changes box geometry moves the element and its neighbours.
+const GEOMETRY = /^(padding|margin)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(width|height|min-width|min-height|font-size|font-weight|letter-spacing)$/;
+const hoverShift = {
+  id: 'hover-layout-shift',
+  why: 'Hover or focus changes the size of the box, so the element and the content around it jump.',
+  fix: 'Keep geometry constant across states: change colour, outline, shadow or transform, never padding, margin, border width, size or weight.',
+  run(ctx, report) {
+    for (const r of ctx.rules) {
+      const states = r.selectors.filter((s) => /:(hover|focus(-visible|-within)?)\b/.test(s));
+      if (!states.length || states.every((s) => FIELD.test(s))) continue; // fields: input-state-shift
+      const bases = new Set(states.map((s) => s.replace(/:(hover|focus(-visible|-within)?)\b/g, '').trim()));
+      const base = ctx.rules.filter((b) => b.selectors.some((s) => bases.has(s.trim())));
+      const baseVal = (prop) => { let v = null; for (const b of base) for (const d of b.decls) if (d.prop === prop) v = d.value.trim(); return v; };
+      const changed = r.decls.filter((d) => GEOMETRY.test(d.prop) && baseVal(d.prop) !== d.value.trim());
+      const hw = widthOf(r.decls), bw = widthOf(base.flatMap((b) => b.decls));
+      if (hw != null && hw !== (bw ?? '0') && parseFloat(hw) !== parseFloat(bw ?? '0')) changed.push(r.decls.find((d) => /^border/.test(d.prop)));
+      if (changed.length) report({ line: changed[0].line, file: r.file, message: `${states[0]} changes ${[...new Set(changed.map((d) => d.prop))].join(', ')}; the layout shifts.` });
+    }
+  },
+};
+
+export default [skippedHeading, inputStateShift, justified, deadRelativeLink, hoverShift];

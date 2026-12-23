@@ -1,0 +1,3 @@
+.promo { animation: spring-sale-fade .3s ease-out; }
+@keyframes spring-sale-fade { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .promo { animation: none; } }

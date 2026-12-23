@@ -72,6 +72,11 @@ async function hiddenProbe() {
       if (o < 0.05 && !owner) owner = e;
       op *= o;
     }
+    // visibility: hidden hides as surely as opacity 0 (and inherits): the topmost hidden ancestor owns it
+    if (getComputedStyle(el).visibility === 'hidden') {
+      op = 0;
+      if (!owner) for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).visibility === 'hidden') owner = e;
+    }
     return { op, owner };
   };
   // Text counts as visible if it is ever shown while it is on screen: scroll-linked fades and

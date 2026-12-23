@@ -3,13 +3,15 @@
 # origin: H<n> = upstream slop gate n · I3 = upstream detector rule (v3.9.1) · I4 = upstream detector rule new in v4.5.2 · kit = this kit's own · S = upstream /slop review item · upstream sources are credited in NOTICE
 # status: live = exists today in scan.sh / validate-tokens · todo = not yet implemented · n/a = judgement only
 id	family	type	owner	severity	origin	status	heuristic
-font-outside-system	design-system	quality	tokens	advisory	I3	live	font family not declared in DESIGN.md / tokens (verify validate-tokens covers literal families in 1b; else move to detect)
-color-outside-system	design-system	quality	tokens	advisory	I3	live	literal colour not in the token set
-radius-outside-system	design-system	quality	tokens	advisory	I3	live	literal radius not on the radius scale
+font-outside-system	design-system	quality	detect	warning	I3	live	component font-family whose first family is not a font token in the nearest tokens.json (generic families pass)
+color-outside-system	design-system	quality	detect	warning	I3	live	component colour literal not equal to a colour in the nearest tokens.json
+radius-outside-system	design-system	quality	detect	warning	I3	live	literal border-radius (not 0 or a pill ≥ 999px) off the radius scale in the nearest tokens.json
 font-size-outside-ramp	design-system	quality	detect	advisory	I4	live	literal font-size or clamp() endpoint (px/rem/pt) > 0.5px off the ramp in tokens.json / DESIGN.md (--design, else nearest up to the scan target); no ramp → silent
 inline-colour-or-font	design-system	slop	detect	warning	H48	live	style="" colour/font literal when the page has colour/font tokens; component-level literal equal to a token's value
 grid-line-background	visual-details	slop	detect	warning	I3	live	≥2 hairline `Npx, transparent Npx` stops + background-size
 border-accent-on-rounded	visual-details	slop	detect	warning	I3	live	top/bottom border ≥2px coloured, ≥2× other sides, on radius > 0
+hard-offset-shadow	visual-details	slop	detect	warning	kit	live	box-shadow / drop-shadow layer with zero or omitted blur and an offset ≥ 3px; inset and :focus rules excluded
+sticker-label	visual-details	slop	detect	warning	kit	live	text element ≤ 40 chars rotated 1–20° at rest (transform or rotate); icons, images and :hover states excluded
 side-stripe	visual-details	slop	scan	warning	I3,H5	live	"Colored side-stripe border"
 thin-border-wide-shadow	visual-details	slop	scan	warning	I3	live	"Ghost-card pattern (border + wide shadow)"
 repeating-stripes	visual-details	slop	detect	warning	I3	live	repeating-linear-gradient stripes as fill
@@ -51,6 +53,8 @@ edge-flush-cards	layout	quality	browser	warning	I4	live	card in a horizontal scr
 text-occlusion	layout	quality	browser	error	I4	live	text under an opaque layer (bg α ≥ 0.5, image, media, backdrop blur ≥ 4px) or blurred ≥ 4px; full-screen layers waited out for 3s, then reported once; pinned chrome only counts at rest; consent UI excluded
 first-viewport-column-overflow	layout	quality	browser	warning	I4	live	one column > 1.4× viewport tall while its sibling ≤ 1×
 heading-rhythm	layout	quality	browser	warning	I4	live	space above heading < 0.75× space below (deficit ≥12px) on ≥2 headings
+straggler	typography	quality	browser	warning	kit	live	prose block (≥ 8 words, inline children only) whose last rendered line is one word under a line ≥ 70% full, after fonts load
+unbalanced-heading	typography	quality	browser	warning	kit	live	h1–h3 whose last rendered line is ≤ 2 words and under half the width of the line above, after fonts load
 hero-metric-layout	layout	slop	judgement	advisory	S,H46	n/a	huge number + small stats as the hero template; bare number as whole headline
 identical-card-grid	layout	slop	judgement	warning	S,H3	n/a	three equal cards, icon above heading; every point given equal weight
 generic-page-shape	layout	slop	judgement	warning	H8,H21	n/a	hero → 3 features → CTA → footer, or the last build's structure repeated (log-checked)
@@ -62,7 +66,7 @@ clipped-popover	layout	quality	browser	warning	I3	live	overflow hidden/clip cutt
 image-grid-bare-1fr	layout	quality	detect	advisory	H50	live	grid-template-columns with bare 1fr in a grid that holds images (use minmax(0,1fr))
 double-sticky-top	layout	quality	detect	warning	H56	live	two sticky elements at top: 0 where one is the nav
 hero-bottom-heavy	layout	slop	scan	advisory	H44	live	static half of gate 44 already in scan.sh
-cramped-padding	layout	quality	browser	warning	I3	live	extend measure-padding.mjs (exists) — padding < max(4, 0.3×font) vertical or max(8, 0.5×font) horizontal in a bordered/filled box
+cramped-padding	layout	quality	detect	warning	I3	live	static: padding < max(4, 0.3×font) vertical or max(8, 0.5×font) horizontal in a bordered (≥3 sides) or filled box holding text; rendered loss is measure-padding.mjs
 body-text-edge	layout	quality	browser	warning	I3	live	p/li > 40 chars spanning > 50% of the viewport, text lines within 16px of the screen edge; text running off screen is content-overflow's
 default-nav-footer	layout	slop	judgement	advisory	H42,H43	n/a	default AI nav (wordmark + links + CTA) / four-column link footer
 pulsing-dot	motion	slop	detect	warning	I4	live	infinite opacity/shadow/scale animation on a 2–16px round element; error inside header/nav; skip reduced-motion blocks
@@ -96,6 +100,7 @@ script-error	general	quality	browser	error	I4	live	uncaught exception on load
 content-hidden-at-rest	general	quality	browser	error	I4	live	after a scroll-through: ≥ 200 chars, ≥ 150 never visible while on screen, > 30% of the page's text (scroll-linked fades and working reveals pass; closed dialogs / menus / consent UI excluded)
 skipped-heading	general	quality	detect	warning	I3	live	heading level jumps by more than one
 input-state-shift	general	quality	detect	warning	H39	live	:focus changes border-width; disabled styled by opacity only
+hover-layout-shift	general	quality	detect	warning	kit	live	:hover / :focus rule (non-field) changing padding, margin, border width, size, font-size, weight or tracking from its base rule
 button-text-wraps	general	quality	browser	warning	H49	live	button / role=button / submit / button-like or nav-header link label renders on > 1 line at any sweep width; links in prose may wrap; separate block title/description rows are composite controls
 radio-tab-jump	general	quality	judgement	advisory	H53	n/a	radio-hack tabs make the page jump
 spacing-off-scale	design-system	quality	scan	warning	H24	live	"Hardcoded spacing bypasses the scale" (a file that declares a --space-* scale uses a literal)

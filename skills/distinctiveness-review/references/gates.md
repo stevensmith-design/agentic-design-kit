@@ -15,7 +15,7 @@ do not turn a pattern's mere presence into a visual failure or its absence into 
 | Verdict | Means |
 | --- | --- |
 | **CONFIRMED SLOP** | The pattern is present and nothing names its job. For a quality gate, read it as *confirmed defect*. |
-| **JUSTIFIED** | The brief, the supplied direction, the design contract or the visitor's task names the job the pattern does, and it is used systematically. The reason states that job. |
+| **JUSTIFIED** | The brief, the supplied direction, the design contract or the visitor's task names the job the pattern does, and it is used systematically. The reason states that job and where the user allowed it; the reviewer's own view never justifies a tell (use NEEDS INTENT). |
 | **NEEDS INTENT** | A reason exists but its standing cannot be settled from here: an undated override, a direction that reads two ways. The reason is one question, and says what each answer makes the verdict. |
 | **CLEAR** | Checked; the pattern is absent, or the gate does not apply to this surface (say why). |
 | **NOT ASSESSABLE** | The evidence the gate needs is missing (width not rendered, state not reached, no build record). The reason names what is missing. |

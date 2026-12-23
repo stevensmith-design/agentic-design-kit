@@ -42,8 +42,8 @@ candidates; project evidence and this skill adjudicate them.
 
 ## Design decision gates (Tier 2 — the tells; each earns its place via DESIGN.md log)
 
-**A `DESIGN.md` the model wrote this session is a proposal, not an authority** — pre-existing
-entries clear a gate, same-session ones are self-authored justification. A system can be coherent,
+**A `DESIGN.md` the model wrote this session is a proposal, not an authority** — only an entry
+the user approved clears a gate; one the model wrote (any session) is self-authored justification, and a `detect-ignore` comment silences nothing. A system can be coherent,
 documented, consistently applied and still made of unexamined defaults; when a defect traces to a
 value in `DESIGN.md`, the finding is against the system (→ Authoring resolution).
 
@@ -78,6 +78,30 @@ Decision gates for the recurring five).
 - One in isolation may be fine; **weight rises as they stack** — 2+ with no unifying rationale = strong "assembled, not designed" tell → downgrade Contextual fitness / Craft
 - Fix is "break the assembly" (asymmetry, product-first, real screenshot), never "remove the gradient"
 - A removed pattern invites its stand-in in the same slot (badge → kicker; "not X but Y" → "rather than"; hype → virtue words): the stand-in is the same finding, so use the positive move (→ AI-tell risk indicators)
+
+## AI-tell list — build avoids, review checks (only the user can allow one)
+
+Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-rounded` `gpt-thin-border-wide-shadow` `nested-cards` `over-round` `cream-palette` `glassmorphism` `dark-glow` `radial-halo` `radial-spotlight-glow` `icon-tile-stack` `identical-card-grids` `hero-eyebrow-chip` `kicker-above-heading` `numbered-section-labels` `all-caps-body` `sketchy-svg` `pulsing-dot` `italic-serif-display` `overused-font` `single-font` `ai-color-palette` `hero-metric-layout` `bounce-easing` `marketing-buzzword` `em-dash-overuse` `theater-slop-phrase` `aphoristic-cadence` `gray-on-color` `low-contrast` `flat-type-hierarchy` `tight-leading` `tiny-text` `undersized-ui-text` `design-system-font-size` `wide-tracking` `monotonous-spacing` `cramped-padding` `body-text-viewport-edge` `edge-flush-cards` `first-viewport-column-overflow` `clipped-overflow-container` `text-overflow` `content-hidden-at-rest` `skipped-heading`. The rest:
+
+- `design-system-color` / `design-system-font` / `design-system-radius`: a value not in the approved tokens → use the token; a new value needs the user's approval
+- `oversized-h1`: display ≥ 96px (or a clamp that reaches it) → size the headline to its measure (Hero headline line)
+- `hard-offset-shadow`: zero-blur offset shadow (neo-brutalist badge/button) → neutral soft elevation, or a border
+- `sticker-label`: small text rotated 1–20° → set it straight; position or colour does the emphasis
+- `straggler` / `unbalanced-heading`: one-word last line in prose, two-word stub under a heading → `text-wrap: pretty` / `balance`, or rewrite
+- `hover-layout-shift`: hover/focus changes size, padding, weight or border width → change colour, shadow or `transform` only
+- `codex-grid-background` / `repeating-stripes-gradient`: tiled grid, dot grid or stripe canvas → one flat canvas; structure from content
+- `extreme-negative-tracking`: display tracking below −0.04em → −0.01 to −0.03em at most
+- `text-occlusion`: text overlapping text → separate them in the layout; never stack copy
+- `heading-rhythm`: a heading as close to the block above as to its own → more space above than below
+- `line-length`: body over ~75ch, any container → cap the measure at 45–75ch
+- `marquee` / `blinking-cursor`: infinite ticker or fake typing cursor → a static row; real text appears whole
+- `repeated-container-text`: the same label in every sibling → say it once in the heading
+- `shape-assembled-illustration`: art built from circles/rects/blobs → a real image, or none
+- `organic-clip-path`: blob or rounded-polygon clip on images → the image's own rectangle
+- `buried-raster`: an image faded or overlaid until it reads as texture → show it, or drop it
+- `broken-image`: empty, placeholder-service or missing src → a real asset or a named stand-in
+- `justified-text`: justified prose without hyphenation → left-aligned
+- `script-error`: an uncaught page error → fix it; a page that throws is unfinished
 
 ## Craft — the numbers (→ named section)
 

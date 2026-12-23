@@ -83,6 +83,8 @@ UX/product hypotheses are handed off, not presented as UI defects.
 - **Code review:** PR, diff, component files, automated hook. **Read
   `references/code-review.md` and run `scripts/scan.sh`.**
 - **Both available:** run both, reconcile evidence, and issue one verdict.
+- **Either mode:** check against the AI-tell list in `ui-design-principles/references/quick-rules.md`;
+  a tell stays a finding unless the user allowed it (a `detect-ignore` comment or a note by the model does not).
 - **System-level:** create/extract/audit coherence/drift across the product → `ui-design-system`.
 - **Structural findings:** when the issue is navigation, grouping, labels, information scent, or
   progressive disclosure, run `ia-review` alongside this skill. Keep its structural verdict

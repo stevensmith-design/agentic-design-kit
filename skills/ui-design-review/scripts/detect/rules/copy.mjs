@@ -42,8 +42,11 @@ const cadence = {
       const s = norm(line);
       if (!s) continue;
       CADENCE.lastIndex = 0;
-      if (CADENCE.test(s)) hits.push(s);
+      if (CADENCE.test(s) || /\b(?:this|that|it)\s+(?:isn'?t|is not)\s+[^.!?\n]{1,40}[.!?]\s+(?:it'?s|it is)\s+[^.!?\n]{1,40}[.!?]/i.test(s)) hits.push(s);
       else if (/^(not|no)\s+[^.!?]{1,40}[.!?]\s*$/i.test(s)) hits.push(s);
+      // a run of "No X." fragments ("No setup. No fees. No lock-in.") counts once per fragment
+      const nos = s.match(/(?:^|(?<=[.!?])\s+)no\s+[\w-]+(?:\s[\w-]+)?[.!?]/gi) || [];
+      if (nos.length >= 3) hits.push(...nos.slice(1).map(() => s));
     }
     // pair a lone "Not X." block with the following short line
     if (hits.length >= 3) report({ line: lineOfText(ctx, hits[0].split(/[.!?]/)[0]), message: `${hits.length} contrast-slogan lines, e.g. "${hits[0]}".` });

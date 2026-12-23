@@ -94,8 +94,14 @@ const pulsingDot = {
       const pulses = names.some((n) => /pulse|ping|blink|beat|glow|breath/i.test(n) ||
         /\b(opacity|box-shadow)\s*:|scale\(|\bscale\s*:/i.test(ctx.keyframes[n].text));
       if (!pulses) continue;
-      const w = pxOf(decl(r, 'width')?.value) ?? pxOf(decl(r, 'inline-size')?.value);
-      const h = pxOf(decl(r, 'height')?.value) ?? pxOf(decl(r, 'block-size')?.value) ?? w;
+      let w = pxOf(decl(r, 'width')?.value) ?? pxOf(decl(r, 'inline-size')?.value);
+      let h = pxOf(decl(r, 'height')?.value) ?? pxOf(decl(r, 'block-size')?.value) ?? w;
+      // ::before / ::after with inset: 0 takes its size from the element it sits on
+      if (w == null && /::?(before|after)\b/.test(r.selectorText) && /^0(px)?$/.test((decl(r, 'inset')?.value || '').trim())) {
+        const host = r.selectorText.replace(/::?(before|after)\b/g, '').trim();
+        const base = ctx.rules.find((x) => x.selectorText.trim() === host && decl(x, 'width'));
+        if (base) { w = pxOf(decl(base, 'width')?.value); h = pxOf(decl(base, 'height')?.value) ?? w; }
+      }
       if (w == null || h == null || w < 2 || w > 16 || h < 2 || h > 16) continue;
       const rad = decl(r, 'border-radius')?.value || '';
       const round = /%/.test(rad) ? parseFloat(rad) >= 40 : (pxOf(rad) ?? 0) >= 0.4 * Math.min(w, h);
@@ -117,8 +123,9 @@ const marquee = {
       if (reducedMotionOnly(r) || !isInfinite(r)) continue;
       for (const n of animationNames(r, ctx)) {
         const text = ctx.keyframes[n].text;
-        const m = [...text.matchAll(/translate(?:X|3d)?\(\s*(-?[\d.]+)%/gi)].map((x) => Math.abs(parseFloat(x[1])));
-        if (m.some((v) => v >= 20)) {
+        // translateX(-50%) / translate: -50% 0 / a long px travel (-1200px)
+        const m = [...text.matchAll(/translate(?:X|3d)?(?:\(\s*|\s*:\s*)(-?[\d.]+)(%|px)/gi)].map((x) => ({ v: Math.abs(parseFloat(x[1])), u: x[2] }));
+        if (m.some(({ v, u }) => (u === '%' ? v >= 20 : v >= 200))) {
           const line = r.decls.find((d) => /^animation/.test(d.prop))?.line ?? r.line;
           report({ line, file: r.file, snippet: r.selectorText.trim() });
           break;

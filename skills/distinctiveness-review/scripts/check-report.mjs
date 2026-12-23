@@ -73,6 +73,10 @@ for (const l of (section || '').split('\n')) {
   if (verdict === 'JUSTIFIED') {
     if (empty(reason) || reason.length < 12) problems.push(`${id}: JUSTIFIED needs the job the pattern does`);
     else if (NON_REASON.test(reason)) problems.push(`${id}: not a job — consistency or polish does not justify a pattern`);
+    // Only the user can allow a tell: the reason cites where they did (brief, their direction, the
+    // user-approved DESIGN.md / override log, their request). The reviewer's own judgement is not one.
+    else if (!/\b(user|person|client|brief|requested|approved|override|DESIGN\.md|design contract|supplied direction)\b/i.test(reason))
+      problems.push(`${id}: JUSTIFIED needs the user's allowance cited (brief, their direction, approved DESIGN.md override); an agent cannot justify a tell — use NEEDS INTENT and ask`);
   }
   if (verdict === 'NEEDS INTENT' && !reason.includes('?')) problems.push(`${id}: NEEDS INTENT needs a question for the person`);
   if (verdict === 'NOT ASSESSABLE' && empty(reason)) problems.push(`${id}: NOT ASSESSABLE needs the missing evidence named`);

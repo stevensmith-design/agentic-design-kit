@@ -1,0 +1,2 @@
+.sheet { transition: transform .6s linear(0, 0.5 20%, 1.2 45%, 0.95 70%, 1); }
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

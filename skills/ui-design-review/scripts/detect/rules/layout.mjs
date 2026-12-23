@@ -1,4 +1,4 @@
-import { isCardLike, isHidden, textOf, norm, textElements, elementChildren } from '../lib/util.mjs';
+import { isCardLike, isHidden, textOf, norm, textElements, elementChildren, borderWidthPx, bgColor } from '../lib/util.mjs';
 import { toPx, mediaExcluded } from '../lib/cascade.mjs';
 import { splitTopLevel } from '../lib/css.mjs';
 import { resolveGlobal } from '../lib/tokens.mjs';
@@ -199,4 +199,26 @@ const doubleSticky = {
   },
 };
 
-export default [nestedCards, monotonous, lineLength, bareFrGrid, doubleSticky];
+// Text packed against the edge of its own bordered or filled box (button, badge, card).
+const NO_BOX = new Set(['html', 'body', 'main', 'input', 'select', 'textarea', 'img', 'svg', 'hr', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'pre', 'code']);
+const cramped = {
+  id: 'cramped-padding',
+  why: 'Text sits almost against the edge of its own box, so the control or card looks squeezed.',
+  fix: 'Padding at least max(4px, 0.3em) top and bottom and max(8px, 0.5em) left and right; use the spacing scale.',
+  kinds: ['html'],
+  run(ctx, report) {
+    for (const el of ctx.elements) {
+      if (NO_BOX.has(el.tag) || isHidden(ctx, el) || !norm(textOf(el))) continue;
+      const sides = ['top', 'right', 'bottom', 'left'].filter((s) => borderWidthPx(ctx, el, s) >= 1).length;
+      if (sides < 3 && !bgColor(ctx, el)) continue;
+      const f = ctx.fontPx(el);
+      const p = Object.fromEntries(['top', 'right', 'bottom', 'left'].map((s) => [s, ctx.px(el, `padding-${s}`) ?? 0]));
+      if (Object.values(p).every((v) => v === 0) && sides < 3) continue; // a fill with no box intent (a highlight)
+      const v = Math.min(p.top, p.bottom), h = Math.min(p.left, p.right);
+      // vertical minimum only for a bordered box; a filled inline tag or highlight is judged on its sides
+      if ((sides >= 3 && v < Math.max(4, 0.3 * f)) || h < Math.max(8, 0.5 * f)) report({ el, snippet: `<${el.tag} class="${el.attrs.class || ''}"> padding ${p.top} ${p.right} ${p.bottom} ${p.left}px at ${f}px text` });
+    }
+  },
+};
+
+export default [nestedCards, monotonous, lineLength, bareFrGrid, doubleSticky, cramped];

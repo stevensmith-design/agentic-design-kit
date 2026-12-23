@@ -111,6 +111,34 @@ export function findRamp(ctx) {
   }
 }
 
+// The permitted set from the nearest tokens.json (same lookup as the ramp): colour strings, first font
+// families and radius lengths in px. null when the project has no tokens.json.
+const setCache = new Map();
+export function findTokenSet(ctx) {
+  const stop = path.resolve(ctx.opts.root || path.dirname(ctx.file));
+  const cands = ctx.opts.design && /\.json$/i.test(ctx.opts.design) ? [path.resolve(ctx.opts.design)] : [];
+  for (let dir = path.dirname(path.resolve(ctx.file)); !ctx.opts.design; dir = path.dirname(dir)) {
+    for (const f of ['tokens.json', 'design-tokens.json']) cands.push(path.join(dir, f));
+    if (dir === stop || !dir.startsWith(stop) || dir === path.dirname(dir)) break;
+  }
+  const file = cands.find((f) => fs.existsSync(f));
+  if (!file) return null;
+  if (!setCache.has(file)) {
+    let flat = {};
+    try { flat = flatten(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch { /* unreadable: no set */ }
+    const set = { colors: [], fonts: [], radii: [], source: file };
+    for (const [p, v] of Object.entries(flat)) {
+      if (typeof v !== 'string' && typeof v !== 'number') continue;
+      const lp = p.toLowerCase(), sv = String(v).trim();
+      if (/radius|radii|corner|round/.test(lp)) { const px = literalPx(sv) ?? (typeof v === 'number' ? v : null); if (px != null) set.radii.push(px); }
+      else if (/family|font(?!-?size)/.test(lp) && !/size|weight|line|track|letter/.test(lp)) set.fonts.push(sv.split(',')[0].replace(/["']/g, '').trim().toLowerCase());
+      else if (/^(#|rgb|hsl|oklch|oklab|lab|lch)/i.test(sv)) set.colors.push(sv);
+    }
+    setCache.set(file, set);
+  }
+  return setCache.get(file);
+}
+
 export { splitTopLevel, mediaExcluded };
 
 // Breakpoints a project commits to: DESIGN.md lines that mention a breakpoint, and tokens.json

@@ -7,8 +7,9 @@ function overflowProbe() {
   const over = se.scrollWidth - vw;
   // A masked headline can lose text without increasing the document's scroll width.
   const clipped = [];
-  for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+  for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li')) {
     if (!U.shown(h) || U.srOnly(h) || U.consent(h)) continue;
+    if (/^(P|LI)$/.test(h.tagName) && !/^(nowrap|pre)$/.test(getComputedStyle(h).whiteSpace)) continue; // wrapping prose cannot be clipped sideways
     const boxes = [];
     const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -26,7 +27,7 @@ function overflowProbe() {
       const left = rect.left + e.clientLeft;
       const right = left + e.clientWidth;
       if (boxes.some((b) => b.left < left - 2 || b.right > right + 2)) {
-        clipped.push(U.found(h, 'Heading text is cut off by an overflow hidden/clip container'));
+        clipped.push(U.found(h, `${/^H/.test(h.tagName) ? 'Heading' : 'Unwrapped'} text is cut off by an overflow hidden/clip container`));
         break;
       }
     }
@@ -62,8 +63,9 @@ function edgeProbe() {
   const U = window.__udr;
   const vw = document.scrollingElement.clientWidth;
   const out = [];
-  for (const el of document.querySelectorAll('p, li')) {
+  for (const el of document.querySelectorAll('p, li, div, section, article')) {
     if (!U.shown(el) || U.srOnly(el)) continue;
+    if (!/^(P|LI)$/.test(el.tagName) && U.ownText(el).length <= 40) continue; // a div counts when it holds running text itself
     const t = U.text(el);
     if (t.length <= 40) continue;
     const lines = U.lines(el);
@@ -278,4 +280,55 @@ const textOcclusion = {
   async probe(ctx) { return ctx.probe(occlusionProbe); },
 };
 
-export default [contentOverflow, bodyTextEdge, headingRhythm, columnOverflow, edgeFlush, clippedPopover, textOcclusion];
+// Rag: the last rendered line of a paragraph or heading, measured word by word after fonts load.
+async function ragProbe(kind) {
+  const U = window.__udr;
+  await document.fonts.ready;
+  const out = [];
+  const sel = kind === 'straggler' ? 'p, li, blockquote, figcaption, dd' : 'h1, h2, h3';
+  for (const el of document.querySelectorAll(sel)) {
+    if (!U.shown(el) || U.srOnly(el)) continue;
+    if ([...el.children].some((c) => !/^inline/.test(getComputedStyle(c).display))) continue; // prose only
+    // the author already asked the browser to fix the rag (the rule's own fix): what remains is the font's call
+    const wrap = getComputedStyle(el);
+    if (/pretty|balance/.test(wrap.textWrapStyle || wrap.textWrap || '')) continue;
+    const words = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      for (const m of n.nodeValue.matchAll(/\S+/g)) {
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        const b = r.getClientRects()[0]; if (b) words.push({ w: m[0], top: b.top, left: b.left, right: b.right, h: b.height });
+      }
+    }
+    const lines = [];
+    for (const w of words) { const l = lines[lines.length - 1]; if (l && Math.abs(l.top - w.top) < w.h / 2) { l.words.push(w.w); l.right = w.right; } else lines.push({ top: w.top, left: w.left, right: w.right, words: [w.w] }); }
+    if (lines.length < 2) continue;
+    const cs = getComputedStyle(el);
+    const box = el.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const last = lines[lines.length - 1], prev = lines[lines.length - 2];
+    const full = (l) => (l.right - l.left) / box;
+    if (kind === 'straggler' && words.length >= 8 && last.words.length === 1 && full(prev) >= 0.7)
+      out.push(U.found(el, `The last line is one word ("${last.words[0]}")`));
+    if (kind === 'unbalanced-heading' && last.words.length <= 2 && full(last) < 0.5 * full(prev))
+      out.push(U.found(el, `The heading ends on a short stub line ("${last.words.join(' ')}")`));
+  }
+  return out;
+}
+
+const straggler = {
+  id: 'straggler',
+  phase: 'desktop',
+  why: 'A paragraph ends on a single word: the rag looks unset.',
+  fix: 'text-wrap: pretty on prose, or edit the sentence.',
+  async probe(ctx) { return ctx.probe(ragProbe, 'straggler'); },
+};
+
+const unbalancedHeading = {
+  id: 'unbalanced-heading',
+  phase: 'desktop',
+  why: 'A heading breaks onto a short stub line of one or two words.',
+  fix: 'text-wrap: balance on h1–h3, or rewrite the heading to break where the meaning does.',
+  async probe(ctx) { return ctx.probe(ragProbe, 'unbalanced-heading'); },
+};
+
+export default [contentOverflow, bodyTextEdge, headingRhythm, columnOverflow, edgeFlush, clippedPopover, textOcclusion, straggler, unbalancedHeading];

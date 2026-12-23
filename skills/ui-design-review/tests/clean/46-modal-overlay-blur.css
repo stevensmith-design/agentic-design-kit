@@ -1,0 +1,7 @@
+.list {
+  padding: 8px;
+}
+.modal-overlay {
+  backdrop-filter: blur(4px);
+}
+.dialog { backdrop-filter: none; }
