@@ -10,7 +10,7 @@ whatever recurs most.
    roles; recurring sizes → type scale. Note near-duplicates (`#1A2E2B` vs `#1B2B2A` — almost
    certainly one intent) and off-scale outliers.
 3. Draft a four-layer `DESIGN` + `tokens.json` from the clusters (see
-   [design-system-layers](./design-system-layers.md)). Infer Layer 1 intent from the product; mark inferred intent
+   `ui-design-system/references/design-system-layers`). Infer Layer 1 intent from the product; mark inferred intent
    as *provisional — confirm with the team*.
 4. **Run the validator on the extracted tokens.** Extraction frequently reveals a relationship the
    code never satisfied (a muted text that never cleared 4.5:1, a selection that matches the CTA).
@@ -40,7 +40,7 @@ The **Reading** column is the point. A value list is not an extraction — the j
 value *is* the system, which is drift, and which is a legitimate second case is the work, and it is
 what Layer 4 of `DESIGN` records.
 
-**The drift list** uses the **same table as Drift mode** ([mode-drift](./mode-drift.md) → Output) — token expected
+**The drift list** uses the **same table as Drift mode** (`ui-design-system/references/mode-drift` → Output) — token expected
 vs. value found vs. locations — so an extracted backlog and a drift report are directly comparable,
 and re-running Drift after the extraction lands measures progress against the same shape.
 

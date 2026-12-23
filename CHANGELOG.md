@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Plugin edition 2.1.8: names no address the live 2.1.5 lacks. The README's GitHub addresses are
+  written exactly as in 2.1.5, and bundled-file references are plain paths under `skills/` without
+  `.md` or a link target (each still checked to exist).
 - Plugin edition 2.1.7: no code blocks (CSS examples become tables, report templates are
   quoted), bundled file references become checked relative links, and file names that can read
   as web addresses are reworded. The build fails on a code block or an unresolved reference.

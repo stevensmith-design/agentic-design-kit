@@ -68,7 +68,7 @@ silently replace a committed duration or behavior. A shared contract still requi
 ## 6 · Finish review
 
 Run the finish review on the plan, the diff, the labelled captures, matching source manifest and
-floor output, following [finish-review](../review/finish-review.md). Then:
+floor output, following `design-refine/references/review/finish-review`. Then:
 
 - **ship** — the pass ends; report.
 - **fix** — one more pass on the listed items only, re-verify, one more finish review. Still not

@@ -7,7 +7,7 @@ metadata:
 
 # design-review
 
-DESIGN refers to the project’s design document in Markdown. BRAND refers to its brand guidelines in Markdown.
+File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension. DESIGN refers to the project’s design document in Markdown. BRAND refers to its brand guidelines in Markdown.
 
 Run this in a context that did not build the artifact whenever possible. A fresh reviewer sees the
 work more clearly and preserves the separation between making and judging.
@@ -19,7 +19,7 @@ The lenses:
 - `/ui-design-review` is the rules and implementation lens;
 - `/ia-review` is conditional on navigation, grouping, labels or hierarchy being material.
 
-For every lens and repair handoff, follow [skill-invocation](../design-build/references/skill-invocation.md):
+For every lens and repair handoff, follow `design-build/references/skill-invocation`:
 invoke each skill natively and report completed evidence.
 Listing or reading a lens never counts as running it. If a required workflow cannot execute,
 report `REVIEWED` with the missing lens; readiness remains forbidden.
@@ -72,7 +72,7 @@ the subjective decision to the person. A disagreement is evidence, not a pipelin
 Now run objective checks. This placement is deliberate: detectors and provenance validate the design
 after initial visual exploration and independent critique; they do not frame the aesthetic read.
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 Use the static result even when a browser pass is unavailable, and preserve every `WARN`, `SKIP` and
 `UNVERIFIED` label. When build records exist, run their integrity check. A variation/distance check is

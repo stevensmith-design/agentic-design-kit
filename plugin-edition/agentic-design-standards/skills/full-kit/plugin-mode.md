@@ -5,10 +5,10 @@ standards and review skills as Markdown and JSON only: the directory doesn't acc
 or CSS from unverified publishers, and limits each plugin's size. Where a skill and this file
 differ, this file wins.
 
-**In this edition:** `ui-design-principles` (its [rules](../ui-design-principles/references/rules.md) holds the decision tiers; the design
-standards are indexed in [quick-rules](../ui-design-principles/references/quick-rules.md)), `ui-design-review`,
+**In this edition:** `ui-design-principles` (its `ui-design-principles/references/rules` holds the decision tiers; the design
+standards are indexed in `ui-design-principles/references/quick-rules`), `ui-design-review`,
 `ui-design-system`, `design-refine`, `distinctiveness-review`, `design-review`, and
-[skill-invocation](../design-build/references/skill-invocation.md) (a shared reference, not a skill here).
+`design-build/references/skill-invocation` (a shared reference, not a skill here).
 
 ## No scripts
 
@@ -22,10 +22,10 @@ skill says where it is).
 
 | Full kit | Plugin mode |
 |---|---|
-| `validate-tokens` (token validator) | Read `tokens.json`. Compute and record each declared contrast pair and its ratio, the type-scale steps, the background-to-card value step and the elevation ramp, against the table in [validator-checks](../ui-design-system/references/validator-checks.md). strict mode still applies: an unresolved required role is a FAIL, never a skip |
+| `validate-tokens` (token validator) | Read `tokens.json`. Compute and record each declared contrast pair and its ratio, the type-scale steps, the background-to-card value step and the elevation ramp, against the table in `ui-design-system/references/validator-checks`. strict mode still applies: an unresolved required role is a FAIL, never a skip |
 | `measure-padding.mjs`, `measure-contrast.mjs` (rendered checks) | With a browser tool that can run JavaScript in the page: rendered padding on all four sides of containers with a bottom-anchored child, and composited contrast of text over coloured or image backgrounds. No browser tool: UNVERIFIED |
-| AI-tell detector | No detector runs. After the first-pass visual judgement, check the code and render against [gates](../distinctiveness-review/references/gates.md) and [rules](../ui-design-principles/references/rules.md) → **AI-tell risk indicators**, and label the evidence "judged by review; detector not run". Never report the detector as clean |
-| Code scan | Read the files in scope for the banned patterns in [code-review](../ui-design-review/references/code-review.md). Report it as done by reading |
+| AI-tell detector | No detector runs. After the first-pass visual judgement, check the code and render against `distinctiveness-review/references/gates` and `ui-design-principles/references/rules` → **AI-tell risk indicators**, and label the evidence "judged by review; detector not run". Never report the detector as clean |
+| Code scan | Read the files in scope for the banned patterns in `ui-design-review/references/code-review`. Report it as done by reading |
 | A skill's `check-report.mjs` | Check the report's shape by hand against the format the skill names |
 | the folder preflight | Not needed: this plugin's skills are registered as `agentic-design-standards:<name>` |
 | the full kit test suite, the mirror check, scanner fixtures | Kit maintenance; not part of this edition |
@@ -43,7 +43,7 @@ required check is UNVERIFIED.
 | `ia-review` | Not included. In `design-review` it is conditional: when structure, navigation or labels are material, record it as not invoked. When the person asks for an IA review, use the `full-kit` skill |
 | the full kit’s similarity review (`design-review` step 5) | Not included: record the similarity review as not run |
 | `direction-study`, `design-build`, `starter-directions`, `brand-to-system` | Use the `full-kit` skill. Never imitate these workflows by hand |
-| A [rules](../ui-design-principles/references/rules.md) section under **Design standards** | Not in this edition: the lines for that section in [quick-rules](../ui-design-principles/references/quick-rules.md) are the rule |
+| A `ui-design-principles/references/rules` section under **Design standards** | Not in this edition: the lines for that section in `ui-design-principles/references/quick-rules` are the rule |
 | Build records (`design-build/log.jsonl`) | Use them if the project already has them; never create them |
 
 ## Run rules

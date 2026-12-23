@@ -1,6 +1,6 @@
 # Dry-run format
 
-Read-only. The shape of every verb's plan. Diagnosis per verb is in [verbs](./verbs.md).
+Read-only. The shape of every verb's plan. Diagnosis per verb is in `design-refine/references/review/verbs`.
 
 > ### Dry run — design-refine <verb>
 >
@@ -28,11 +28,11 @@ Read-only. The shape of every verb's plan. Diagnosis per verb is in [verbs](./ve
 > #### What it would hand off
 > <Follow-on verbs or work outside this verb's responsibility.>
 
-Fields 2–9 are the eight of [repair-prescriptions](../../../ui-design-review/references/repair-prescriptions.md), by the same
-names. A defect carries its severity (P0–P3, [evaluate](./evaluate.md) § 3); a move that improves rather than
+Fields 2–9 are the eight of `ui-design-review/references/repair-prescriptions`, by the same
+names. A defect carries its severity (P0–P3, `design-refine/references/review/evaluate` § 3); a move that improves rather than
 repairs — most of bolder, delight, overdrive — is marked `improvement`.
 
-**Where the plan goes.** The dry run is a section of the report in [evaluate](./evaluate.md) § 5 — the same
+**Where the plan goes.** The dry run is a section of the report in `design-refine/references/review/evaluate` § 5 — the same
 header, banners and *Coverage and limits*, written once — placed after *Findings*. A verb that
 works from a critique (polish) carries the critique too when none was in hand. A verb scoped to
 one section or component carries no scores: ten heuristics on a hero measure nothing.
@@ -53,12 +53,12 @@ one section or component carries no scores: ten heuristics on a hero measure not
 > - **Preserve:** the recommended plan stays the first thing the eye lands on
 > - **Change:** `bg-gradient-to-r from-indigo-500 to-violet-500` → `bg-[--color-primary]`
 > - **Scope:** shared component — 3 sibling CTAs checked; all use the same class
-> - **Why:** established principle ([rules](../../../ui-design-principles/references/rules.md) → Design decision gates: Gradient) — false depth with
+> - **Why:** established principle (`ui-design-principles/references/rules` → Design decision gates: Gradient) — false depth with
 >   no meaning
 > - **How:** one CSS change in the shared class
 > - **Proof:** re-render at 1280 and 375; code scan "No gradient on interactive elements" goes quiet
 > - **AI-tell verdict:** CONFIRMED SLOP — no DESIGN entry, per-element, no stated purpose (see
->   [adjudication](./adjudication.md))
+>   `design-refine/references/review/adjudication`)
 >
 > #### Where it would stop and ask
 > Whether the "Popular" plan should stay visually elevated — if yes, that is a **documented** intent
@@ -75,9 +75,9 @@ Rules:
 - Adjudicate every detector hit; JUSTIFIED items remain visible as “keep,” not actions.
 - Accessibility failures are mandatory fixes, never override suggestions.
 - A material action entry meets the repair-prescription bar in
-  [repair-prescriptions](../../../ui-design-review/references/repair-prescriptions.md): constraints preserved, an exact or
+  `ui-design-review/references/repair-prescriptions`: constraints preserved, an exact or
   bounded change with its owning layer, a Proof, and any uncertainty given as bounded candidates
   plus a selection rule. A verb name is a handoff, not a prescription.
 - Content that does not exist (a price, a customer, a benchmark, a quote) is a stop, never an
   invented value; demo data that would ship is labelled as such in the plan.
-- A locked run ends with the lock line from [design-refine](../../SKILL.md), and nothing in the plan says it was applied.
+- A locked run ends with the lock line from `design-refine`, and nothing in the plan says it was applied.

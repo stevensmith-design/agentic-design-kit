@@ -1,8 +1,8 @@
 # Quick Rules — index card
 
-One line per rule. **[rules](./rules.md) is canonical** — this file is an index and never overrides it. Work
-from this card; open the named [rules](./rules.md) section at each decision point (routing table at the end).
-New rules are promoted into [rules](./rules.md) sections first, then get one pointer line here.
+One line per rule. **`ui-design-principles/references/rules` is canonical** — this file is an index and never overrides it. Work
+from this card; open the named `ui-design-principles/references/rules` section at each decision point (routing table at the end).
+New rules are promoted into `ui-design-principles/references/rules` sections first, then get one pointer line here.
 
 **Three tiers (→ Decision tiers and the override process):** Tier 1 Quality requirements =
 non-negotiable · Tier 2 Design decision gates = earn their place via the six gate questions +
@@ -25,7 +25,7 @@ measure and pace, *few* actions, never dashboard density) · **Experience** (exp
 design *recedes*). A product needs several and that is not incoherence: tokens hold across
 registers, density/motion/type-sizing/decoration differ by register.
 
-**Direction gate (→ [design-directions](./design-directions.md)):** classify visual language separately from layout,
+**Direction gate (→ `ui-design-principles/references/design-directions`):** classify visual language separately from layout,
 content primitive, theme/mode, effect, and responsive/accessibility requirements. Commit one
 dominant language plus an exclusion sentence.
 
@@ -152,7 +152,7 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 - Motion is designed **with** the layout, not added at the end — the added-at-the-end version is what generated UI produces. Budget: **≤3 distinct animation primitives per screen**, nothing over 2s except a deliberate continuous loop. `transform-origin` is considered, not defaulted (a menu scales from its trigger corner). Stagger *within* one list is fine; the same entrance on every section is AI grammar (→ Motion)
 - Never by default, any register: body text revealing on scroll · background gradient shifts · cursor followers · section-by-section fade-up-stagger · tab content sliding sideways · scroll-linked motion below ~40rem · parallax on text · scroll-jacking (→ Motion)
 - **CSS is the default and the default has moved** — scroll-driven animations (`animation-timeline: scroll()/view()`), `@starting-style` + `allow-discrete`, the View Transitions API and `linear()` easing cover most of what a library used to be needed for. A JS library (GSAP, WAAPI, Framer Motion, Motion One) is justified for five things only — coordinated timelines · scroll-linked *progress* · SVG/path · interruptible or reversible sequences · multi-element cross-component transitions — and then carries all seven of the implementation points, of which **cleanup-on-unmount, an explicit reduced-motion branch, and complete teardown are correctness, not taste** (→ Motion)
-- Building an actual interaction? Open [motion-recipes](./motion-recipes.md) — trigger · change · duration · easing · a11y line, for the ~16 interactions that recur in every product (→ [motion-recipes](./motion-recipes.md))
+- Building an actual interaction? Open `ui-design-principles/references/motion-recipes` — trigger · change · duration · easing · a11y line, for the ~16 interactions that recur in every product (→ `ui-design-principles/references/motion-recipes`)
 - States — every reachable one designed, by kind: **loading** (skeleton for content, spinner for action feedback; delay ~300ms, hold ≥500ms, skeleton = exact content size) · **empty** (first-use / user-cleared / no-results are three different screens, not one template) · **error** (network / data / permission each get their own copy and recovery action) · **partial data** (1 item, 100 items, a very long name) · **partially loaded** (some arrived, some pending — render what resolved, mark what didn't; never a page spinner over data you have) · **offline** (what stays usable, how queued actions show, what happens on reconnect) · **expired session** (re-auth in place, never bounce a half-filled form to login and back empty) · **role/permission variants** for every screen more than one role sees (→ Behaviour, states and recovery)
 - States — the runtime must not destroy work: browser back / refresh / open-in-new-tab, native backgrounding, interruption and reconnection all preserve in-progress input; optimistic updates carry a **visible** rollback + retry and are never used for payments or destructive actions (→ Behaviour, states and recovery)
 - States — design for **return**, not just first use and steady use: what changed since they left, where they were, recovery from a stale cache or expired token; onboarding doesn't replay (→ Behaviour, states and recovery)
@@ -185,7 +185,7 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 
 ## Decision-point routing
 
-| Building… | Open [rules](./rules.md) section |
+| Building… | Open `ui-design-principles/references/rules` section |
 |---|---|
 | Screen canvas / surfaces / shadows | Choosing the canvas; Surface and elevation; Shadows |
 | First card or list | Border radius scale; List and card patterns |
@@ -198,20 +198,20 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 | Horizontal rail / carousel / media scroller | Horizontal rails and carousels; Accessible semantics and keyboard; Platform notes |
 | Forms | Form and input rules |
 | Modal / sheet | Modal and sheet weight |
-| Motion / animation / a microinteraction | Motion; then [motion-recipes](./motion-recipes.md) for the concrete recipe |
+| Motion / animation / a microinteraction | Motion; then `ui-design-principles/references/motion-recipes` for the concrete recipe |
 | Microcopy | Copy hygiene |
 | Any gradient | Gradients — when and how |
 | **Behaviour over time: states, failure, interruption, recovery** | **Behaviour, states and recovery** — the single owner for state kinds, runtime hazards, control-type semantics and form behaviour under failure |
 | States / density / preferences pages | Behaviour, states and recovery; Cognitive load; Page-level visual hierarchy; Button rules |
 | Data table | Data tables |
 | Web layout / breakpoints | Responsive and adaptive layout |
-| Named/unclear/mixed visual style | [design-directions](./design-directions.md) → selection, composition, and review |
-| External reference / screenshot / component library / found DESIGN | [reference-intake](./reference-intake.md) → record provenance, extract principles, adopt nothing as authority |
-| Material / Android / Material-token project | [material-3](./material-3.md) → adoption boundary, system layers, components, adaptive layout |
+| Named/unclear/mixed visual style | `ui-design-principles/references/design-directions` → selection, composition, and review |
+| External reference / screenshot / component library / found DESIGN | `ui-design-principles/references/reference-intake` → record provenance, extract principles, adopt nothing as authority |
+| Material / Android / Material-token project | `ui-design-principles/references/material-3` → adoption boundary, system layers, components, adaptive layout |
 | **AI or agentic product** (model output, assistant, AI assistant acting for the user) | AI and agentic interfaces — *conditional section, skip for non-AI products* |
 | Web/SaaS structure: large collections, current location, URLs, back/refresh/deep links, title↔nav↔breadcrumb agreement | `ia-review` → Web and SaaS structure (the persistence half stays here: Behaviour, states and recovery → Runtime hazards) |
 | Accessibility semantics | Accessible semantics and keyboard |
 | Whole design system / tokens.json | ui-design-system skill (Create/Extract/Coherence audit/Drift) + `validate-tokens` gate |
 | A refinement verb (polish, bolder, harden …), or an ambiguous "improve this" request | `design-refine` — read-only lane by default, edits only on a go-ahead; DESIGN and tokens.json stay owned by ui-design-system |
-| **AI or agentic feature** — a model or AI assistant at the centre of the interaction | [ai-agentic-build](./ai-agentic-build.md) — the does-AI-add-value gate and the autonomy spectrum, then [rules](./rules.md) → AI and agentic interfaces |
+| **AI or agentic feature** — a model or AI assistant at the centre of the interaction | `ui-design-principles/references/ai-agentic-build` — the does-AI-add-value gate and the autonomy spectrum, then `ui-design-principles/references/rules` → AI and agentic interfaces |
 | DESIGN claims / override citations | Documentation integrity |

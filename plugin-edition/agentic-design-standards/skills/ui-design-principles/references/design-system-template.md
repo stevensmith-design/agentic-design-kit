@@ -55,7 +55,7 @@
 
 **Register (product UI / brand UI):** <!-- Is design serving the product (app, dashboard, tool) or IS design the product (landing page, campaign)? This is the Step 1 question in `ui-design-principles`, and it sets how bold to go. -->
 
-**Intent register:** <!-- One of the four in [rules](./rules.md) → Design intent — the four registers: Persuade · Operate · Read · Experience. A different axis from the line above — a landing page is brand UI AND Persuade; a docs site is product UI AND Read. Both are recorded because type, density and colour decisions downstream cite this one by name. -->
+**Intent register:** <!-- One of the four in `ui-design-principles/references/rules` → Design intent — the four registers: Persuade · Operate · Read · Experience. A different axis from the line above — a landing page is brand UI AND Persuade; a docs site is product UI AND Read. Both are recorded because type, density and colour decisions downstream cite this one by name. -->
 
 ## Defaults retained vs product-specific decisions
 
@@ -336,7 +336,7 @@ archetype here so it is a system decision rather than default-attractor output.
   minimal / command-palette-first / banner + retract — pick ONE and say why in a clause -->
 - **Rationale:** <!-- what about this product's character makes this the right shape? If the answer
   would read identically for a bakery and a B2B dashboard, the archetype is genre-blind — see
-  [rules](./rules.md) → Design decision gates → The default SaaS nav bar -->
+  `ui-design-principles/references/rules` → Design decision gates → The default SaaS nav bar -->
 - **Destinations:** <!-- how many, and their labels. The bare wordmark + two links shape is only for
   a page that genuinely has two destinations -->
 - **Collapse behaviour:** <!-- the breakpoint, AND the affordance that appears at it: sheet, drawer,
@@ -386,7 +386,7 @@ Add transparent padding to small elements to meet minimums.
 
 The token-graph validator computes the relationships and gates them. Run it after any token change:
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 Resolve every `FAIL` before shipping. A `PASS` means the relationships cohere — it is not visual
 sign-off (it cannot see layout, rhythm, or taste).
@@ -421,7 +421,7 @@ because this document is what every later session reads, a weak gate recorded he
 
 ## Override log
 
-Any intentional deviation from a Tier-2 design decision gate in [rules](./rules.md) must be logged here. An
+Any intentional deviation from a Tier-2 design decision gate in `ui-design-principles/references/rules` must be logged here. An
 override without a log entry is a violation, not a design decision.
 
 | Date | Tier-2 gate | Justification | Requested by |
@@ -438,7 +438,7 @@ override without a log entry is a violation, not a design decision.
 Run `ui-design-review` (code scan) and `ui-design-system` (Drift mode) periodically to check the
 codebase matches this document:
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 The full kit’s code scan exits 2 when it cannot read the target (not a git repository, or an unresolvable
 diff branch). A 2 is missing coverage, not a pass.

@@ -5,14 +5,14 @@ output or an AI assistant acting on the user's behalf.** A product that merely h
 is reviewed normally; say so in the coverage record and skip this file.
 
 **This is one of three lenses on the same domain, and it is deliberately not the others.**
-[visual-checklist](../../../ui-design-review/references/visual-checklist.md) § 7b asks whether the distinction survives the
-rendered pixels. [gates](../../../distinctiveness-review/references/gates.md) → *AI products* asks whether the
+`ui-design-review/references/visual-checklist` § 7b asks whether the distinction survives the
+rendered pixels. `distinctiveness-review/references/gates` → *AI products* asks whether the
 product has a design of its own or the category template. This file asks the whole-product
 question: **does the product survive the model failing, the run being interrupted, and the second
 user arriving?** Findings from the three are expected to differ. Reconciliation groups
 duplicates and preserves disagreement; it does not pick a winner.
 
-The rules are in [rules](../../../ui-design-principles/references/rules.md) → *AI and agentic interfaces* and
+The rules are in `ui-design-principles/references/rules` → *AI and agentic interfaces* and
 *Behaviour, states and recovery*. This file does not restate them — it is the coverage discipline
 that decides whether a package-level sign-off is honest.
 
@@ -23,7 +23,7 @@ that decides whether a package-level sign-off is honest.
 Every failure worth catching here spans surfaces. A run starts on one screen, produces work that
 lands on another, and is reviewed on a third; the state that decides whether the product is
 trustworthy lives between them. A per-screen review can pass every screen and miss all of it —
-which is the same failure mode [whole-app-coverage](./whole-app-coverage.md) exists for, in a domain where the cost is
+which is the same failure mode `design-refine/references/review/whole-app-coverage` exists for, in a domain where the cost is
 higher because the system acted on the user's behalf while they were not watching.
 
 ---
@@ -113,4 +113,4 @@ demo for a production review.
 **The hard boundary still applies.** Reaching several of these reliably needs fault injection, a
 seeded failure harness, or a long-running-job fixture. This skill may inspect the evidence available
 and refuse sign-off; it must not imply it ran automation it did not. When an item needs the harness,
-name it as the next step and mark the item `[Not assessable]` — see [whole-app-coverage](./whole-app-coverage.md) § 3.
+name it as the next step and mark the item `[Not assessable]` — see `design-refine/references/review/whole-app-coverage` § 3.

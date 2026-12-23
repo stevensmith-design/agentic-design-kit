@@ -52,12 +52,12 @@ nothing a user needed disappears silently. Structure questions go to `/ia-review
 ## clarify — the words
 
 Labels, buttons (verb + object), errors (what happened, why, what to do), empty states, loading,
-confirmations, destructive dialogs. Rules: [rules](../../../ui-design-principles/references/rules.md) → *Copy hygiene*. Inconsistent names for one
+confirmations, destructive dialogs. Rules: `ui-design-principles/references/rules` → *Copy hygiene*. Inconsistent names for one
 thing across screens are a finding even when each is fine alone.
 
 ## colorize, typeset, layout
 
-The rules are [rules](../../../ui-design-principles/references/rules.md) → *Color strategy* and *Color — semantic roles*; *Typography*; *Spacing
+The rules are `ui-design-principles/references/rules` → *Color strategy* and *Color — semantic roles*; *Typography*; *Spacing
 system* and *Page-level visual hierarchy*. The verb's job is the diagnosis: which roles are
 missing or overloaded, which levels collapse into each other, where rhythm goes even or a grid goes
 monotonous. **colorize** stops before adding a hue the system does not declare. **typeset** stops
@@ -66,7 +66,7 @@ things should be the order they matter.
 
 ## animate, delight
 
-Motion rules: [rules](../../../ui-design-principles/references/rules.md) → *Motion*. **animate** — every motion names its job (feedback, state
+Motion rules: `ui-design-principles/references/rules` → *Motion*. **animate** — every motion names its job (feedback, state
 change, orientation, one hero moment) and has a reduced-motion form; motion that only decorates
 is cut, not tuned. **delight** — only where it is earned: success, empty, first run, recovery,
 milestones. Never on the critical path, never on an error the user caused, never twice in one task.
@@ -86,14 +86,14 @@ without the effect, under reduced motion and on a slow device. The plan names th
 ## harden — real data, real failure
 
 Long and many content, empty, loading, error, offline, slow, permission denied, concurrent edits,
-i18n (expansion, right-to-left, plurals, dates and numbers). Rules: [rules](../../../ui-design-principles/references/rules.md) → *Behaviour, states
-and recovery*. For AI or AI-assistant products also [ai-agentic-readiness](./ai-agentic-readiness.md). A state that cannot be
+i18n (expansion, right-to-left, plurals, dates and numbers). Rules: `ui-design-principles/references/rules` → *Behaviour, states
+and recovery*. For AI or AI-assistant products also `design-refine/references/review/ai-agentic-readiness`. A state that cannot be
 reached without a harness is `unassessed`, not passed.
 
 ## adapt — another context
 
 Phone, tablet, wide desktop, print, email; touch, pointer, keyboard. Rethink, do not scale: what
-does the task need on that device, and in what order? Rules: [rules](../../../ui-design-principles/references/rules.md) → *Responsive and adaptive
+does the task need on that device, and in what order? Rules: `ui-design-principles/references/rules` → *Responsive and adaptive
 layout* and *Tap targets*.
 
 ## optimize — measured speed

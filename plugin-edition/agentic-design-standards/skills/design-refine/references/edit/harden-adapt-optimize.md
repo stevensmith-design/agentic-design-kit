@@ -1,8 +1,8 @@
 # Harden, adapt, optimize — applying an approved plan
 
 **Precondition: an unlocked run and an approved plan.** A locked run never opens this file; if it
-has, stop and report the plan instead. [apply](./apply.md) comes first. Rules stay in
-[rules](../../../ui-design-principles/references/rules.md) → *Behaviour, states and recovery*, *Responsive and
+has, stop and report the plan instead. `design-refine/references/edit/apply` comes first. Rules stay in
+`ui-design-principles/references/rules` → *Behaviour, states and recovery*, *Responsive and
 adaptive layout*, *Tap targets*.
 
 ## harden

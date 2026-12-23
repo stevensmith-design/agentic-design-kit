@@ -102,6 +102,7 @@ WORDS = [
     (r' — https://github\.com/pbakaus/impeccable ·\s+https://impeccable\.style\.', '.'),
     (r'\*\*Inspo\*\* \(inspomcp\.dev\)', '**Inspo**'),
     (r'as for getdesign\.md\.', "as for getdesign's."),
+    (r'DESIGN\.md/tokens\.json', 'DESIGN.md and tokens.json'),
     (r'\[AI-tell risk\nindicators\]', '[AI-tell risk indicators]'),
     (r'\[Design decision\ngates\]', '[Design decision gates]'),
     (r'`ui-design-system` → `references/component-integration\.md`', '`ui-design-system` → `ui-design-system/references/component-integration.md`'),
@@ -360,8 +361,12 @@ def directory_markdown(root, page, text):
     skills = root / 'skills'
     current = skills / page.relative_to(root).parts[1] if page.is_relative_to(skills) else root
     # Project artefacts are not part of the plugin. Keep their naming convention explicit.
-    if page.name == 'SKILL.md' and re.search(r'\b(?:DESIGN|BRAND)\.md', text):
-        legend = 'DESIGN refers to the project’s design document in Markdown.'
+    # A reference names a bundled file by its path under skills/, without .md and without a link:
+    # a link target or a dotted file name reads as a web address the live version lacks (2.1.7 refusal).
+    if page.name == 'SKILL.md':
+        legend = 'File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension.'
+        if re.search(r'\b(?:DESIGN|BRAND)\.md', text):
+            legend += ' DESIGN refers to the project’s design document in Markdown.'
         if 'BRAND.md' in text:
             legend += ' BRAND refers to its brand guidelines in Markdown.'
         text = re.sub(r'^(# [^\n]+)\n', lambda m: m[0] + '\n' + legend + '\n', text, count=1, flags=re.M)
@@ -380,11 +385,8 @@ def directory_markdown(root, page, text):
         for candidate in options:
             dest = candidate.resolve()
             if dest.is_relative_to(skills) and dest.is_file():
-                rel = os.path.relpath(dest, page.parent)
-                if not rel.startswith('.'):
-                    rel = './' + rel
-                label = dest.stem if dest.name != 'SKILL.md' else dest.parent.name
-                return f'[{label}]({rel})'
+                ref = dest.relative_to(skills).with_suffix('').as_posix()
+                return f'`{ref.removesuffix("/SKILL")}`' if ref.endswith('/SKILL') else f'`{ref}`'
         return m[0]  # update_errors reports unresolved references
 
     # Preserve already valid local links instead of rewriting the target a second time.

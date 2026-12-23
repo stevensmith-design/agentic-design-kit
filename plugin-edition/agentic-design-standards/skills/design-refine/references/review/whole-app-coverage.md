@@ -36,12 +36,12 @@ Items 1–10 apply to every whole-app review; item 11 is conditional on the prod
    every screen it appears. A component that differs across routes is a finding **even if each
    instance is internally fine**.
 9. **Integrated repair backlog** — collate findings as repair prescriptions (per the review skills'
-   [repair-prescriptions](../../../ui-design-review/references/repair-prescriptions.md)), deduped and prioritized — coherence fixes are usually few and
+   `ui-design-review/references/repair-prescriptions`), deduped and prioritized — coherence fixes are usually few and
    structural.
 10. **Missing-evidence reporting** — one combined verdict that explicitly names every domain, width,
     and state **not** assessed.
 11. **AI/agentic readiness** — *conditional; applies only when the product's core interaction is a
-    model or an AI assistant.* Run [ai-agentic-readiness](./ai-agentic-readiness.md)'s required coverage — the six model-failure
+    model or an AI assistant.* Run `design-refine/references/review/ai-agentic-readiness`'s required coverage — the six model-failure
     families, interruption and partial effects, mid-run failure, quota/rate limits, concurrency and
     staleness, permission scope, provenance retention, reviewability at production scale, streaming
     a11y, and designed degradation. For any other product, record it as **not applicable** rather
@@ -79,7 +79,7 @@ mistakes a partial review for a whole-app pass.
 
 ## 5. Output — the shape a whole-app review actually takes
 
-**The score comes from [evaluate](./evaluate.md), not from here.** That file owns the critique rubric — ten
+**The score comes from `design-refine/references/review/evaluate`, not from here.** That file owns the critique rubric — ten
 heuristics 0–4, `n/a` and `unassessed` left out of the maximum, bands by percentage — and a
 second scale in this file would drift from it. Run that rubric and report that total. What this
 file adds is the coverage record, which is what stops a number from being read as a sign-off.
@@ -100,7 +100,7 @@ Report in this order:
 > (each one a finding only a whole-app pass can see, with source lens and severity preserved)
 >
 > ### Adjudicated flags
-> (CONFIRMED SLOP / JUSTIFIED / NEEDS INTENT, in the finding format from [adjudication](./adjudication.md))
+> (CONFIRMED SLOP / JUSTIFIED / NEEDS INTENT, in the finding format from `design-refine/references/review/adjudication`)
 >
 > ### Not assessed, and the next step for each
 > ### If this were run for real: the dry-run plans
