@@ -18,7 +18,7 @@ for implementation evidence instead of inventing a coherent history.
 
 ## Author the requested guide
 
-Use BRAND.md or the person's requested format. Make it useful to the next designer:
+Use BRAND or the person's requested format. Make it useful to the next designer:
 
 - Intent, audience, character and provenance; distinguish approved decisions from proposals.
 - Colour roles and usable text/ground pairings, including semantic states and theme limits.
@@ -34,8 +34,8 @@ Review representative rendered applications: a plausible written guide may still
 
 ## Connect guidance to an implementation system
 
-If the task includes a system, use Create or Extract for the four-layer DESIGN.md, tokens.json
-and component rules. Link BRAND.md to those artifacts: the brand records intent and use; DESIGN.md
+If the task includes a system, use Create or Extract for the four-layer DESIGN, tokens.json
+and component rules. Link BRAND to those artifacts: the brand records intent and use; DESIGN
 and tokens record implementation. Keep values in one canonical location and link rather than
 maintaining contradictory copies. Validate the final token graph, inspect representative renders,
 and report exact failures, warnings and unassessed areas.
@@ -48,7 +48,7 @@ unimplemented. The brand file is written by Claude from evidence, not inferred b
 
 ## Apply it to future work
 
-Hand off the approved guide, DESIGN.md, tokens, component references and original design sources.
+Hand off the approved guide, DESIGN, tokens, component references and original design sources.
 Future builds consume these before choosing new values. Prefer existing components; use Drift and
 Coherence modes to compare implementation against the system and assess whether it still works.
 Review requests stay read-only. A request to create guidelines authorizes those deliverables;

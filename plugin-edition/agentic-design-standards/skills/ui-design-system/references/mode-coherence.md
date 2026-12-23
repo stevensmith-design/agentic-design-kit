@@ -45,7 +45,7 @@ here, because these are about meaning, not math.
 
    **Scope this per register before you fail it.** A product may legitimately span several of the
    four registers — **Persuade · Operate · Read · Experience**
-   (`ui-design-principles/references/rules.md` → *Design intent — the four registers*). A persuasive
+   ([rules](../../ui-design-principles/references/rules.md) → *Design intent — the four registers*). A persuasive
    landing page, an efficient dashboard and a readable docs surface in one product are **three
    registers, not three intents**, and reading that as incoherence is this question's most likely
    false positive. Ask it **per register**: within the Operate surfaces, is there one intent? Then
@@ -70,7 +70,7 @@ finding — reported as the relationship that's missing, not the pattern that's 
 The **eleven-axis table** (pass/drift for every axis 1–11 — an axis not assessed is recorded as such, never omitted), the validator summary, the five-question verdict, and a
 prioritized coherence backlog. Each backlog item is a repair prescription, not a symptom: name the
 owner (the shared token, component, or separation model), the exact-or-bounded change, the scope of
-screens affected, and an acceptance check — the same implementation-ready bar the review skills apply (see their `repair-prescriptions.md`). Coherence fixes are usually few and structural — one resolved
+screens affected, and an acceptance check — the same implementation-ready bar the review skills apply (see their [repair-prescriptions](../../ui-design-review/references/repair-prescriptions.md)). Coherence fixes are usually few and structural — one resolved
 separation model fixes twenty screens.
 
 ### Worked example — the axis table (filled; abridged to four rows, a real report carries all eleven)

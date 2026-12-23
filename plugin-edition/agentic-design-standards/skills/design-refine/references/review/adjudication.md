@@ -46,7 +46,7 @@ a non-reason, and a verdict that leans on one is still CONFIRMED SLOP:
   to JUSTIFIED on its own.
 
 A valid justification points to a **real encoded meaning, affordance, brand rule, or platform
-convention**, logged in `DESIGN.md`.
+convention**, logged in `DESIGN`.
 
 An override records intent; it does not prove quality and cannot waive an applicable accessibility
 or correctness requirement. It records intent only when it **pre-dates** the use — an override
@@ -66,7 +66,7 @@ and is itself a finding.
 > by
   > `ui-design-principles` — its six questions are **Purpose · Direction-fit · Systematic ·
   > Still-communicates-without-it · No a11y/hierarchy cost · Legible** (see `ui-design-principles`
-  > SKILL.md, "Tier-2 Design decision gates" / rules.md gate question 6). Adjudication uses two
+  > [ui-design-principles](../../../ui-design-principles/SKILL.md), "Tier-2 Design decision gates" / [rules](../../../ui-design-principles/references/rules.md) gate question 6). Adjudication uses two
   > gates; authoring a Tier-2 pattern must clear all six. They are complementary, not the same count
   > stated twice.
 - **Review** (the pattern already exists in the target): resolve by **surfacing it to the human** —
@@ -86,17 +86,15 @@ Only standards and broken current project contracts automatically fail Correctne
 
 ## Finding format
 
-```markdown
-### [CONFIRMED SLOP | JUSTIFIED | NEEDS INTENT] Technique at file:line
-- **Flagged as:** the detector rule that fired, or `plan (<verb>)` for a technique the plan would
-  keep or remove
-- **Case for the concern:** why it is risky here
-- **Case for the use:** named purpose/principle, or none found
-- **Project contract:** supports, contradicts, or is silent
-- **Evidence and scope:** class, observed instances, representative siblings
-- **Verdict:** which gates passed/failed
-- **Action:** remove/replace, keep, or ask
-```
+> ### [CONFIRMED SLOP | JUSTIFIED | NEEDS INTENT] Technique at file:line
+> - **Flagged as:** the detector rule that fired, or `plan (<verb>)` for a technique the plan would
+>   keep or remove
+> - **Case for the concern:** why it is risky here
+> - **Case for the use:** named purpose/principle, or none found
+> - **Project contract:** supports, contradicts, or is silent
+> - **Evidence and scope:** class, observed instances, representative siblings
+> - **Verdict:** which gates passed/failed
+> - **Action:** remove/replace, keep, or ask
 
 Apply this to both evaluation reports and action-command dry runs.
 
@@ -112,24 +110,22 @@ separates them: **CONFIRMED SLOP is silence — no reason exists in the code or 
 NEEDS INTENT is a reason that exists but cannot be established** — its owner, its date, or its scope
 is unresolved, and asking is cheaper than guessing wrong in either direction.
 
-```markdown
-### [NEEDS INTENT] Same-hue vertical gradient on the primary CTA at Checkout.tsx:118
-- **Flagged as:** scan.sh "No gradient on interactive elements"
-- **Case for the concern:** the flat `--color-primary` is used for every other primary in the app;
-  this instance is the only gradient, so it reads as drift rather than system.
-- **Case for the use:** DESIGN.md carries an override entry — "same-hue ≤5% vertical gradient on
-  primaries, as a light-source cue" — with a stated purpose that clears five of the six gates.
-- **Project contract:** supports it, *conditionally*. The entry is undated and unattributed, and
-  `git log` shows it added in the same commit as this component.
-- **Evidence and scope:** [Verified] one instance; 14 sibling primaries all flat. Basis class:
-  project contract — but the contract's own standing is what is in question.
-- **Verdict:** gates 1–5 pass on the written justification. Gate 6 (legibility) cannot be assessed:
-  a purpose the author wrote for their own change in the same change is self-authored justification,
-  and this review cannot tell whether a human ratified it or the author wrote both halves.
-- **Action:** ask. "Was the primary-gradient override ratified before Checkout shipped, or written
-  alongside it?" A yes makes this JUSTIFIED and the 14 flat siblings become the finding instead.
-  A no makes it CONFIRMED SLOP and the flat default is the fix.
-```
+> ### [NEEDS INTENT] Same-hue vertical gradient on the primary CTA at Checkout.tsx:118
+> - **Flagged as:** code scan "No gradient on interactive elements"
+> - **Case for the concern:** the flat `--color-primary` is used for every other primary in the app;
+>   this instance is the only gradient, so it reads as drift rather than system.
+> - **Case for the use:** DESIGN carries an override entry — "same-hue ≤5% vertical gradient on
+>   primaries, as a light-source cue" — with a stated purpose that clears five of the six gates.
+> - **Project contract:** supports it, *conditionally*. The entry is undated and unattributed, and
+>   `git log` shows it added in the same commit as this component.
+> - **Evidence and scope:** [Verified] one instance; 14 sibling primaries all flat. Basis class:
+>   project contract — but the contract's own standing is what is in question.
+> - **Verdict:** gates 1–5 pass on the written justification. Gate 6 (legibility) cannot be assessed:
+>   a purpose the author wrote for their own change in the same change is self-authored justification,
+>   and this review cannot tell whether a human ratified it or the author wrote both halves.
+> - **Action:** ask. "Was the primary-gradient override ratified before Checkout shipped, or written
+>   alongside it?" A yes makes this JUSTIFIED and the 14 flat siblings become the finding instead.
+>   A no makes it CONFIRMED SLOP and the flat default is the fix.
 
 Note what the example does **not** do: it does not resolve the ambiguity by picking the cautious
 option. NEEDS INTENT that quietly becomes "keep it" is JUSTIFIED without evidence; NEEDS INTENT

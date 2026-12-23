@@ -68,5 +68,5 @@ parallel system; it does not remove it.
 Test the candidate **locally, against its family, on representative screens, and across the app**
 before it becomes a shared component. Restyle through project tokens; preserve its semantics, focus,
 and keyboard behavior. Each surviving defect becomes a repair prescription in the coherence backlog
-(see `mode-coherence.md` and the review skills' `repair-prescriptions.md`), not a vague "make it
+(see [mode-coherence](./mode-coherence.md) and the review skills' [repair-prescriptions](../../ui-design-review/references/repair-prescriptions.md)), not a vague "make it
 consistent."

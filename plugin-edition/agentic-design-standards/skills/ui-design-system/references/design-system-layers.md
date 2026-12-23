@@ -1,7 +1,7 @@
-# The four-layer DESIGN.md, evidence authority, and the promotion gate
+# The four-layer DESIGN, evidence authority, and the promotion gate
 
-SKILL.md points here for the structure every mode reads, writes, or verifies. The canonical template
-is `ui-design-principles/references/design-system-template.md` (one canonical template; do not copy
+[ui-design-system](../SKILL.md) points here for the structure every mode reads, writes, or verifies. The canonical template
+is [design-system-template](../../ui-design-principles/references/design-system-template.md) (one canonical template; do not copy
 it).
 
 ## The four layers
@@ -25,7 +25,7 @@ it can't see.
 Judge both authority and current fitness:
 
 1. Applicable accessibility/correctness requirements and demonstrated functional defects
-2. Current, explicitly approved project contract (`DESIGN.md`, brand guidance, accepted override)
+2. Current, explicitly approved project contract (`DESIGN`, brand guidance, accepted override)
 3. Authoritative shared components as rendered across representative contexts
 4. Approved reference screens and clearly repeated product patterns
 5. Relevant platform conventions
@@ -38,7 +38,7 @@ source instead of silently following a one-off implementation or a generic defau
 
 ## System-promotion gate — local evidence before global rules
 
-Do not promote a review recommendation into tokens, DESIGN.md, components, or a client guideline
+Do not promote a review recommendation into tokens, DESIGN, components, or a client guideline
 until its blast radius is known:
 
 1. Inventory all representative instances and states of the affected component or token.

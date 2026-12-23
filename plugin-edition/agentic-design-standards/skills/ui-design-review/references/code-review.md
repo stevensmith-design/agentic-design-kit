@@ -2,18 +2,18 @@
 
 ## Scanner
 
-Run `scripts/scan.sh` on the requested files/diff. It detects known risky patterns including
+Read the requested files or diff and check for known risky patterns including
 interactive gradients, oversized untokenized radii, ghost cards, warm/gradient canvases, generic
 display fonts, bounce easing, layout-animation risk, glow/coloured shadows, translucent/glass
 content surfaces, high literal z-index, inaccessible click targets, missing icon labels, emoji
 chrome, placeholder images, and invalid override citations.
 
 Treat scanner output by its emitted tier. A hit is evidence to adjudicate, not automatic proof that
-the UI is bad. Read the corresponding section in `../ui-design-principles/references/rules.md` when contested.
+the UI is bad. Read the corresponding section in [rules](../../ui-design-principles/references/rules.md) when contested.
 
 ## Override citations — check pre-dating, not just resolution
 
-A green scan can be bought with paperwork. An `scan-exceptions.conf` id that resolves to a DESIGN.md
+A green scan can be bought with paperwork. An `scan-exceptions.conf` id that resolves to a DESIGN
 override entry only clears the gate if that decision **pre-dates** the use it authorizes. When the
 diff under review *adds* both the gated pattern (e.g. an interactive gradient) and the override
 entry that authorizes it in the *same* change, the authorization is self-authored — the author wrote
@@ -31,7 +31,7 @@ After the scanner:
 - flag off-scale or near-duplicate values and repeated literals that should be semantic tokens;
 - inspect dynamic/template-built styles and inline JSX style objects the scanner may miss;
 - compare each shared state across representative tabs, tiles, rows, and controls;
-- verify absolute claims in DESIGN.md against implementation;
+- verify absolute claims in DESIGN against implementation;
 - separate visible component geometry from the hit area;
 - inspect representative rendered siblings before recommending a shared change.
 

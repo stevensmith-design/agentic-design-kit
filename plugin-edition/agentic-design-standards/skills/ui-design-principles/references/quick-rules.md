@@ -1,12 +1,12 @@
 # Quick Rules — index card
 
-One line per rule. **rules.md is canonical** — this file is an index and never overrides it. Work
-from this card; open the named rules.md section at each decision point (routing table at the end).
-New rules are promoted into rules.md sections first, then get one pointer line here.
+One line per rule. **[rules](./rules.md) is canonical** — this file is an index and never overrides it. Work
+from this card; open the named [rules](./rules.md) section at each decision point (routing table at the end).
+New rules are promoted into [rules](./rules.md) sections first, then get one pointer line here.
 
 **Three tiers (→ Decision tiers and the override process):** Tier 1 Quality requirements =
 non-negotiable · Tier 2 Design decision gates = earn their place via the six gate questions +
-DESIGN.md log; the reviewer assesses the *reasoning*, not the pattern · Tier 3 AI-tell risk
+DESIGN log; the reviewer assesses the *reasoning*, not the pattern · Tier 3 AI-tell risk
 indicators = co-occurrence scrutiny, not per-item failure.
 
 - Study-proof approval uses the dated human answer, not production defaults (→ Study-proof authority).
@@ -15,7 +15,7 @@ indicators = co-occurrence scrutiny, not per-item failure.
 read as sanctioned vocabulary and quietly revive retired treatments; changing or removing a token
 requires an impact audit of its consumers first (→ `ui-design-system` Drift mode). Relationships
 *between* tokens (contrast pairs incl. CTA-label, selection ≠ action, value step, ramp hue, scale
-ratios) are checked by `validate-tokens.py`, not by eye — run it after defining tokens and before
+ratios) are checked by `validate-tokens`, not by eye — run it after defining tokens and before
 the first component; a `FAIL` blocks. Whole-system work (create / extract / coherence audit / drift)
 is the `ui-design-system` skill, not this card.
 
@@ -25,7 +25,7 @@ measure and pace, *few* actions, never dashboard density) · **Experience** (exp
 design *recedes*). A product needs several and that is not incoherence: tokens hold across
 registers, density/motion/type-sizing/decoration differ by register.
 
-**Direction gate (→ design-directions.md):** classify visual language separately from layout,
+**Direction gate (→ [design-directions](./design-directions.md)):** classify visual language separately from layout,
 content primitive, theme/mode, effect, and responsive/accessibility requirements. Commit one
 dominant language plus an exclusion sentence.
 
@@ -39,16 +39,16 @@ dominant language plus an exclusion sentence.
 - Semantic/index ramp (the meaning-carrying palette) never used for decoration — that leak corrupts the signal and is never waivable (→ Quality requirements → Semantic-palette leak)
 - No deceptive patterns: no hidden costs or auto-renewal, pre-ticked opt-ins, confirmshaming, nagging, forced sign-up or fake urgency; leaving is as easy as joining (→ Quality requirements → Deceptive patterns)
 
-## Design decision gates (Tier 2 — the tells; each earns its place via DESIGN.md log)
+## Design decision gates (Tier 2 — the tells; each earns its place via DESIGN log)
 
-**A `DESIGN.md` the model wrote this session is a proposal, not an authority** — only an entry
+**A `DESIGN` the model wrote this session is a proposal, not an authority** — only an entry
 the user approved clears a gate; one the model wrote (any session) is self-authored justification, and a `detect-ignore` comment silences nothing. A system can be coherent,
 documented, consistently applied and still made of unexamined defaults; when a defect traces to a
-value in `DESIGN.md`, the finding is against the system (→ Authoring resolution).
+value in `DESIGN`, the finding is against the system (→ Authoring resolution).
 
 Each line is a *gate*, not a ban: the pattern is available to a design that clears Purpose ·
 Direction-fit · Systematic · Still-communicates-without-it · No a11y/hierarchy cost · Legible,
-logged in DESIGN.md. Write "lacks a defined role," never "failure: found." Recurring five with
+logged in DESIGN. Write "lacks a defined role," never "failure: found." Recurring five with
 explicit gates: gradient, shadow, glass, oversized radius, dark theme (→ Design decision gates →
 Decision gates for the recurring five).
 
@@ -60,10 +60,10 @@ Decision gates for the recurring five).
 - Shadows neutral, positive y-offset (no `0 0` glows), ≤16px blur; never brand tints; blur may run 3–4× offset
 - No icon-tile feature-card template; one card primitive with varied prominence; no 4+ card treatments per screen
 - Homogeneous lists = plain rows + dividers, never per-item cards; preferences = one section card
-- No eyebrow-on-every-section — **and none above the hero H1 even as the page's one permitted kicker**: it occupies the same slot as the banned badge-above-H1 and does the same job, so it is presumed decorative whether or not it repeats (Tier-2 gate + `DESIGN.md` purpose; "it labels the section" is not one when the H1 names it). No 01/02/03 markers, no long all-caps → headings name their sections; a real sequence gets an ordered list or step indicator
+- No eyebrow-on-every-section — **and none above the hero H1 even as the page's one permitted kicker**: it occupies the same slot as the banned badge-above-H1 and does the same job, so it is presumed decorative whether or not it repeats (Tier-2 gate + `DESIGN` purpose; "it labels the section" is not one when the H1 names it). No 01/02/03 markers, no long all-caps → headings name their sections; a real sequence gets an ordered list or step indicator
 - No emoji as chrome (documented JP content-emoji system (JP consumer apps) is fine; chrome stays distinct from content)
 - No sketchy SVG scenes, glow orbs/aurora, neon multi-accent dark, decorative status dots, rainbow accents → a real screenshot or photo, or let type lead; one flat surface; one saturated accent; dots only for real status
-- No oversized italic serif hero; display font is a considered choice (not Inter/Roboto/Arial/Geist) — **and naming it in `DESIGN.md` does not make it chosen**: ask whether someone could guess the type stack from the product category alone; no purple-gradient-on-white, no violet default accent → accent from the brand hue, or from the subject when there is no brand
+- No oversized italic serif hero; display font is a considered choice (not Inter/Roboto/Arial/Geist) — **and naming it in `DESIGN` does not make it chosen**: ask whether someone could guess the type stack from the product category alone; no purple-gradient-on-white, no violet default accent → accent from the brand hue, or from the subject when there is no brand
 - No badge-above-hero-H1, stat banner rows, unmotivated permanent dark theme, centered-hero assembly → the message in the headline or subhead; each number in the sentence it proves; break the assembly (asymmetry, product-first, real screenshot)
 - No image scale/rotate on hover; no bounce/elastic easing → imagery sits still (overlay or caption reveal for feedback); ease-out curves
 - No stock imagery passed off as the client's own; no drawn look-alike of a real logo → real assets, stand-ins named as stand-ins in the handoff; no logo → the name set in type (→ Design decision gates)
@@ -116,7 +116,7 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 - A content container's height comes from its **content**; a void inside a box proves it didn't. Two causes, and the void is their combination: a forced height (`aspect-ratio` — media slots only · `height:100%` · `min-height` as a dimension rather than a floor · a grid's default `align-items:stretch` making a visual column match the prose beside it) **plus** `justify-content: space-between` pooling the slack into one middle gap. Fix the height first — reduce it, or give it content that earns it — never redistribute or decorate the surplus (→ Spacing system; Imagery and avatars)
 - White space is an element: don't distribute it evenly (nothing groups) and don't fill every gap with a card or divider (→ Spacing system; Separation toolkit)
 - Section-head alignment coheres with its body — the common accident is a narrow head with `margin-inline:auto` + a `ch` cap sitting centred over left-flush content; it is on-grid, so the axis audit misses it (→ Optical alignment)
-- Declared padding ≠ rendered padding, on **all four sides**: `margin-block-start:auto` (or `justify-content:space-between`) in a **fixed-height** flex column eats the padding box's slack and pins the last child flush to the edge — token-correct in CSS, ~2px at render, invisible at page zoom and it never overflows. Measure `container.bottom − lastChild.bottom` against computed padding (±2px) for pinned actions/footers/meta rows, and re-check narrow (→ Optical alignment)
+- Declared padding ≠ rendered padding, on **all four sides**: `margin-block-start:auto` (or `justify-content:space-between`) in a **fixed-height** flex column eats the padding box's slack and pins the last child flush to the edge — token-correct in CSS, ~2px at render, invisible at page zoom and it never overflows. Measure the rendered distance from the last child’s bottom edge to the container’s bottom edge against computed padding (±2px) for pinned actions/footers/meta rows, and re-check narrow (→ Optical alignment)
 - Hero headline: **≤7 words / ≤50 chars** when you write it yourself; cap by measured length (≤20 full display · 21–50 full display · 51–90 step down one rung · >90 rewrite or drop two). ≤5 type sizes per page (→ Typography)
 - Hero fit — **verify rendered at 1280×800**: headline, lede and primary CTA all visible without scrolling; headline on **2–3 lines**; hero display leading **1.0–1.1** (never <1.0 — caps collide on wrap); lede ≤2 lines / ~60ch. Causes in order: oversized display `clamp()` max, loose display leading, 3-line lede, bloated hero `padding-block`. A hero that already fits passes untouched (→ Typography)
 - Type: heading ratios ≥ 1.25× target at display levels (validator hard floor 1.15×; dense-UI adjacents may use weight/colour); body ≥ 14/16px; LH by size — body 1.5–1.7 (JP 1.6–1.9), display 1.1–1.25; single family OK for product UI, pairing for brand UI; tabular-nums on data; display size follows actual measure, language, wrap, and hierarchy—not a word-count formula (→ Typography)
@@ -136,7 +136,7 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 - Tap targets: iOS 44pt, Android 48dp; web WCAG AA 24×24 CSS px including its spacing exception, with ~44px preferred for touch-heavy controls; preserve visible geometry via expanded hit areas; native controls clear safe areas (→ Tap targets)
 - Forms — structure: visible label **above** the field (placeholder = format hint only, never the label); input height ≥40px web / 44pt iOS / 48dp Android; field width matches the expected input length; related fields grouped by proximity + a light divider; mark only the minority required-or-optional, never both (→ Form and input rules)
 - Forms — asks: preset the value most people would pick (never an opt-in); a required field whose reason isn't obvious says why at the field, or becomes optional (→ Form and input rules)
-- Forms — validation: on blur for the first pass, then **every keystroke** once a field is in error; live-from-the-start only where feedback is the feature (password strength, username availability); errors inline **below the field**, never a toast; name what's wrong *and* the fix ("Enter a valid email address, e.g. name@example.com", not "Invalid email"); colour + icon + text, never colour alone; keep submit **enabled** and jump focus to the first error rather than a disabled dead end; several errors → a linked summary at the top that takes focus (→ Form and input rules)
+- Forms — validation: on blur for the first pass, then **every keystroke** once a field is in error; live-from-the-start only where feedback is the feature (password strength, username availability); errors inline **below the field**, never a toast; name what's wrong *and* the fix ("Enter a valid email address, including the at sign and domain", not "Invalid email"); colour + icon + text, never colour alone; keep submit **enabled** and jump focus to the first error rather than a disabled dead end; several errors → a linked summary at the top that takes focus (→ Form and input rules)
 - Forms — behaviour under failure: entered data survives a failed submit, a back navigation, a session expiry and a refresh — never hand back an empty form; save/autosave/draft state is visible ("Saved", "Draft saved 2 min ago") and leaving dirty warns rather than discards; flows of 3+ steps show position ("Step 2 of 4"); character counts, upload size/type limits and item maximums are shown **at the input before they're reached**, not in the rejection (→ Form and input rules)
 - Control type is a promise about behaviour (→ Behaviour, states and recovery — Control-type semantics): radio = exactly one from a visible set · checkbox = independent selections · switch = **takes effect immediately** (a switch needing a Save button is the wrong control) · segmented = peer views · dropdown = a set too long to show inline, never 2–3 options. A button is never dressed as a tag/tab/checkbox; a tag is not tappable unless it filters (→ Color — semantic roles)
 - Selection model picks the second channel: multi-select = each item independently identifiable via the smallest established channel (border/shape/weight/label/scale/mark — a check is *not* mandatory); single-select = the active item reads differently from its siblings via fill + border + weight + position, no per-item check; selection never reads as the CTA (→ Color — semantic roles)
@@ -152,13 +152,13 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 - Motion is designed **with** the layout, not added at the end — the added-at-the-end version is what generated UI produces. Budget: **≤3 distinct animation primitives per screen**, nothing over 2s except a deliberate continuous loop. `transform-origin` is considered, not defaulted (a menu scales from its trigger corner). Stagger *within* one list is fine; the same entrance on every section is AI grammar (→ Motion)
 - Never by default, any register: body text revealing on scroll · background gradient shifts · cursor followers · section-by-section fade-up-stagger · tab content sliding sideways · scroll-linked motion below ~40rem · parallax on text · scroll-jacking (→ Motion)
 - **CSS is the default and the default has moved** — scroll-driven animations (`animation-timeline: scroll()/view()`), `@starting-style` + `allow-discrete`, the View Transitions API and `linear()` easing cover most of what a library used to be needed for. A JS library (GSAP, WAAPI, Framer Motion, Motion One) is justified for five things only — coordinated timelines · scroll-linked *progress* · SVG/path · interruptible or reversible sequences · multi-element cross-component transitions — and then carries all seven of the implementation points, of which **cleanup-on-unmount, an explicit reduced-motion branch, and complete teardown are correctness, not taste** (→ Motion)
-- Building an actual interaction? Open `motion-recipes.md` — trigger · change · duration · easing · a11y line, for the ~16 interactions that recur in every product (→ `motion-recipes.md`)
+- Building an actual interaction? Open [motion-recipes](./motion-recipes.md) — trigger · change · duration · easing · a11y line, for the ~16 interactions that recur in every product (→ [motion-recipes](./motion-recipes.md))
 - States — every reachable one designed, by kind: **loading** (skeleton for content, spinner for action feedback; delay ~300ms, hold ≥500ms, skeleton = exact content size) · **empty** (first-use / user-cleared / no-results are three different screens, not one template) · **error** (network / data / permission each get their own copy and recovery action) · **partial data** (1 item, 100 items, a very long name) · **partially loaded** (some arrived, some pending — render what resolved, mark what didn't; never a page spinner over data you have) · **offline** (what stays usable, how queued actions show, what happens on reconnect) · **expired session** (re-auth in place, never bounce a half-filled form to login and back empty) · **role/permission variants** for every screen more than one role sees (→ Behaviour, states and recovery)
 - States — the runtime must not destroy work: browser back / refresh / open-in-new-tab, native backgrounding, interruption and reconnection all preserve in-progress input; optimistic updates carry a **visible** rollback + retry and are never used for payments or destructive actions (→ Behaviour, states and recovery)
 - States — design for **return**, not just first use and steady use: what changed since they left, where they were, recovery from a stale cache or expired token; onboarding doesn't replay (→ Behaviour, states and recovery)
 - Prototype hygiene: no demo/reviewer/dev controls on the product surface; non-persisted demo state carries a visible "won't be saved" cue (→ Behaviour, states and recovery)
 - Copy: parses one way; gentle register for sensitive states; truncation decided per slot, survives JP↔EN (→ Copy hygiene)
-- Nav (web) — **the archetype is a decision recorded in `DESIGN.md`**, not a default: wordmark-left + 3–5 inline links + CTA-right + full-width + sticky + white + hairline is *the* nav fingerprint and is genre-blind (identical on a bakery and a B2B dashboard). Floating pill, masthead, side rail, edge-aligned, command-palette, banner+retract are equally standard. A dense 4–6-link marketing bar is legitimate; the unexamined reflex is not (→ Platform notes → Page navigation (web))
+- Nav (web) — **the archetype is a decision recorded in `DESIGN`**, not a default: wordmark-left + 3–5 inline links + CTA-right + full-width + sticky + white + hairline is *the* nav fingerprint and is genre-blind (identical on a bakery and a B2B dashboard). Floating pill, masthead, side rail, edge-aligned, command-palette, banner+retract are equally standard. A dense 4–6-link marketing bar is legitimate; the unexamined reflex is not (→ Platform notes → Page navigation (web))
 - Nav collapse is a **pair**: hiding the desktop row obliges a toggle at the same breakpoint (sheet/drawer/disclosure). Hide-only makes every hidden destination unreachable — functional defect, not styling. Fix order: shorten labels → `nowrap` → `hidden=until-found` → collapse. Nav links and CTAs never wrap to two lines (→ Platform notes)
 - Nav: tab bar 3–5 labelled items, unambiguous active state; back = chevron, never ×; Android back is the system's — support predictive back, intercept only to guard unsaved work (→ Platform notes)
 - Software keyboard (mobile): never hides the focused field, its error, or the submit action; `inputmode`/keyboard type matches the input; dismissible; **test at the smallest supported device height with the keyboard open** (→ Platform notes)
@@ -181,11 +181,11 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
   distinguish intentional indentation from accidental 2–8px gutter drift; perception beats geometry
   only for documented ±1–2px nudges (→ Optical alignment)
 - Commit: build grayscale-first; clear the first-order AND second-order reflex checks (→ Design commitment check)
-- Docs integrity: DESIGN.md absolute claims (zero/no/never/all) are checked against inline styles, not just tokens; a code comment citing an override must resolve to a real override-log entry (scan.sh #25) (→ Documentation integrity)
+- Docs integrity: DESIGN absolute claims (zero/no/never/all) are checked against inline styles, not just tokens; a code comment citing an override must resolve to a real override-log entry (code scan #25) (→ Documentation integrity)
 
 ## Decision-point routing
 
-| Building… | Open rules.md section |
+| Building… | Open [rules](./rules.md) section |
 |---|---|
 | Screen canvas / surfaces / shadows | Choosing the canvas; Surface and elevation; Shadows |
 | First card or list | Border radius scale; List and card patterns |
@@ -198,20 +198,20 @@ Already stated above, by check id: `gradient-text` `side-tab` `border-accent-on-
 | Horizontal rail / carousel / media scroller | Horizontal rails and carousels; Accessible semantics and keyboard; Platform notes |
 | Forms | Form and input rules |
 | Modal / sheet | Modal and sheet weight |
-| Motion / animation / a microinteraction | Motion; then `motion-recipes.md` for the concrete recipe |
+| Motion / animation / a microinteraction | Motion; then [motion-recipes](./motion-recipes.md) for the concrete recipe |
 | Microcopy | Copy hygiene |
 | Any gradient | Gradients — when and how |
 | **Behaviour over time: states, failure, interruption, recovery** | **Behaviour, states and recovery** — the single owner for state kinds, runtime hazards, control-type semantics and form behaviour under failure |
 | States / density / preferences pages | Behaviour, states and recovery; Cognitive load; Page-level visual hierarchy; Button rules |
 | Data table | Data tables |
 | Web layout / breakpoints | Responsive and adaptive layout |
-| Named/unclear/mixed visual style | `design-directions.md` → selection, composition, and review |
-| External reference / screenshot / component library / found DESIGN.md | `reference-intake.md` → record provenance, extract principles, adopt nothing as authority |
-| Material / Android / Material-token project | `material-3.md` → adoption boundary, system layers, components, adaptive layout |
+| Named/unclear/mixed visual style | [design-directions](./design-directions.md) → selection, composition, and review |
+| External reference / screenshot / component library / found DESIGN | [reference-intake](./reference-intake.md) → record provenance, extract principles, adopt nothing as authority |
+| Material / Android / Material-token project | [material-3](./material-3.md) → adoption boundary, system layers, components, adaptive layout |
 | **AI or agentic product** (model output, assistant, AI assistant acting for the user) | AI and agentic interfaces — *conditional section, skip for non-AI products* |
 | Web/SaaS structure: large collections, current location, URLs, back/refresh/deep links, title↔nav↔breadcrumb agreement | `ia-review` → Web and SaaS structure (the persistence half stays here: Behaviour, states and recovery → Runtime hazards) |
 | Accessibility semantics | Accessible semantics and keyboard |
-| Whole design system / tokens.json | ui-design-system skill (Create/Extract/Coherence audit/Drift) + `validate-tokens.py` gate |
-| A refinement verb (polish, bolder, harden …), or an ambiguous "improve this" request | `design-refine` — read-only lane by default, edits only on a go-ahead; DESIGN.md and tokens.json stay owned by ui-design-system |
-| **AI or agentic feature** — a model or AI assistant at the centre of the interaction | `ai-agentic-build.md` — the does-AI-add-value gate and the autonomy spectrum, then rules.md → AI and agentic interfaces |
-| DESIGN.md claims / override citations | Documentation integrity |
+| Whole design system / tokens.json | ui-design-system skill (Create/Extract/Coherence audit/Drift) + `validate-tokens` gate |
+| A refinement verb (polish, bolder, harden …), or an ambiguous "improve this" request | `design-refine` — read-only lane by default, edits only on a go-ahead; DESIGN and tokens.json stay owned by ui-design-system |
+| **AI or agentic feature** — a model or AI assistant at the centre of the interaction | [ai-agentic-build](./ai-agentic-build.md) — the does-AI-add-value gate and the autonomy spectrum, then [rules](./rules.md) → AI and agentic interfaces |
+| DESIGN claims / override citations | Documentation integrity |

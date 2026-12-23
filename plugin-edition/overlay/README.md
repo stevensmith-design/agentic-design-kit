@@ -38,8 +38,8 @@ these skills do the same check by reading the code or in the browser, and say so
 A check that couldn't run is reported as unverified, never as a pass.
 
 The full kit also runs the design process itself: direction studies with rendered proofs,
-building from a chosen direction, starter directions, brand to system, and IA review. It's free
-on GitHub: https://github.com/stevensmith-design/agentic-design-kit. It is also available as its own
+building from a chosen direction, starter directions, brand to system, and IA review. It’s free
+[on GitHub](https://github.com/stevensmith-design/agentic-design-kit). It is also available as its own
 plugin, `agentic-design-kit`, and both can be used together.
 
 ## Troubleshooting
@@ -49,6 +49,6 @@ plugin, `agentic-design-kit`, and both can be used together.
 
 - **Checks are unverified.** Connect a browser tool that can run JavaScript in the page and take
   screenshots, then ask again.
-- **Something else:** https://github.com/stevensmith-design/agentic-design-kit/issues
+- **Something else?** [Report an issue](https://github.com/stevensmith-design/agentic-design-kit/issues).
 
 Made by Steven Smith. MIT licence.

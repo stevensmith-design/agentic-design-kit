@@ -2,7 +2,7 @@
   "meta": {
     "name": "[Project Name] Design Tokens",
     "version": "1.0.0",
-    "notes": "Source of truth for all design values. Schema mirrors design-system-template.md one-to-one — the same semantic roles, radius scale, font roles, elevation ramp, and motion tokens. Keep the two files aligned; when a value changes, change it in both."
+    "notes": "Source of truth for all design values. Schema mirrors the design system template one-to-one — the same semantic roles, radius scale, font roles, elevation ramp, and motion tokens. Keep the two files aligned; when a value changes, change it in both."
   },
   "color": {
     "semantic": {

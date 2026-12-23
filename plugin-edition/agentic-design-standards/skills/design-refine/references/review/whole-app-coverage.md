@@ -36,12 +36,12 @@ Items 1–10 apply to every whole-app review; item 11 is conditional on the prod
    every screen it appears. A component that differs across routes is a finding **even if each
    instance is internally fine**.
 9. **Integrated repair backlog** — collate findings as repair prescriptions (per the review skills'
-   `repair-prescriptions.md`), deduped and prioritized — coherence fixes are usually few and
+   [repair-prescriptions](../../../ui-design-review/references/repair-prescriptions.md)), deduped and prioritized — coherence fixes are usually few and
    structural.
 10. **Missing-evidence reporting** — one combined verdict that explicitly names every domain, width,
     and state **not** assessed.
 11. **AI/agentic readiness** — *conditional; applies only when the product's core interaction is a
-    model or an AI assistant.* Run `ai-agentic-readiness.md`'s required coverage — the six model-failure
+    model or an AI assistant.* Run [ai-agentic-readiness](./ai-agentic-readiness.md)'s required coverage — the six model-failure
     families, interruption and partial effects, mid-run failure, quota/rate limits, concurrency and
     staleness, permission scope, provenance retention, reviewability at production scale, streaming
     a11y, and designed degradation. For any other product, record it as **not applicable** rather
@@ -79,56 +79,52 @@ mistakes a partial review for a whole-app pass.
 
 ## 5. Output — the shape a whole-app review actually takes
 
-**The score comes from `evaluate.md`, not from here.** That file owns the critique rubric — ten
+**The score comes from [evaluate](./evaluate.md), not from here.** That file owns the critique rubric — ten
 heuristics 0–4, `n/a` and `unassessed` left out of the maximum, bands by percentage — and a
 second scale in this file would drift from it. Run that rubric and report that total. What this
 file adds is the coverage record, which is what stops a number from being read as a sign-off.
 
 Report in this order:
 
-```markdown
-## Whole-app review — <product> (read-only)
-
-**Verdict:** PASS / CONDITIONAL / FAIL   ·   **Critique:** <total>/<max> (<percent>%, <band>)
-**Confidence:** high / medium / low — <the evidence class that sets the ceiling>
-
-### Coverage
-| # | Required domain | Assessed | Evidence |
-|---|---|---|---|
-(items 1–10, plus 11 when the product is AI/agentic — every row filled, `[Not assessable]` where it is)
-
-### Cross-screen findings
-(each one a finding only a whole-app pass can see, with source lens and severity preserved)
-
-### Adjudicated flags
-(CONFIRMED SLOP / JUSTIFIED / NEEDS INTENT, in the finding format from `adjudication.md`)
-
-### Not assessed, and the next step for each
-### If this were run for real: the dry-run plans
-```
+> ## Whole-app review — <product> (read-only)
+>
+> **Verdict:** PASS / CONDITIONAL / FAIL   ·   **Critique:** <total>/<max> (<percent>%, <band>)
+> **Confidence:** high / medium / low — <the evidence class that sets the ceiling>
+>
+> ### Coverage
+> | # | Required domain | Assessed | Evidence |
+> |---|---|---|---|
+> (items 1–10, plus 11 when the product is AI/agentic — every row filled, `[Not assessable]` where it is)
+>
+> ### Cross-screen findings
+> (each one a finding only a whole-app pass can see, with source lens and severity preserved)
+>
+> ### Adjudicated flags
+> (CONFIRMED SLOP / JUSTIFIED / NEEDS INTENT, in the finding format from [adjudication](./adjudication.md))
+>
+> ### Not assessed, and the next step for each
+> ### If this were run for real: the dry-run plans
 
 **Filled example — the head of a real report:**
 
-```markdown
-## Whole-app review — Northwind admin console (read-only)
-
-**Verdict:** CONDITIONAL   ·   **Critique:** 27/36 (75%, solid — help and documentation n/a)
-**Confidence:** medium — static code plus 6 of 41 routes rendered at two widths; no live data states.
-
-### Coverage
-| # | Required domain | Assessed | Evidence |
-|---|---|---|---|
-| 1 | Route & screen inventory | Yes | 41 routes from the router; 6 sampled |
-| 3 | Shared component-family inventory | Yes | Button, Table, Dialog listed with their routes |
-| 6 | Per-screen visual review | **[Not assessable]** | No keyboard or screen-reader pass — needs the harness |
-| 7 | Widths, themes & interaction states | Partial | Empty states seen; error states never reached without live data |
-| 8 | Cross-screen component comparison | Yes | The three families compared across the 6 routes |
-
-### Cross-screen findings
-**[Major · cross-screen] Two dismissal models for the same Dialog.** Billing dismisses on backdrop
-click, Preferences does not; same component, opposite contracts. Invisible to a per-screen pass —
-each screen is internally consistent. Source lens: design-refine (whole-product).
-```
+> ## Whole-app review — Northwind admin console (read-only)
+>
+> **Verdict:** CONDITIONAL   ·   **Critique:** 27/36 (75%, solid — help and documentation n/a)
+> **Confidence:** medium — static code plus 6 of 41 routes rendered at two widths; no live data states.
+>
+> ### Coverage
+> | # | Required domain | Assessed | Evidence |
+> |---|---|---|---|
+> | 1 | Route & screen inventory | Yes | 41 routes from the router; 6 sampled |
+> | 3 | Shared component-family inventory | Yes | Button, Table, Dialog listed with their routes |
+> | 6 | Per-screen visual review | **[Not assessable]** | No keyboard or screen-reader pass — needs the harness |
+> | 7 | Widths, themes & interaction states | Partial | Empty states seen; error states never reached without live data |
+> | 8 | Cross-screen component comparison | Yes | The three families compared across the 6 routes |
+>
+> ### Cross-screen findings
+> **[Major · cross-screen] Two dismissal models for the same Dialog.** Billing dismisses on backdrop
+> click, Preferences does not; same component, opposite contracts. Invisible to a per-screen pass —
+> each screen is internally consistent. Source lens: design-refine (whole-product).
 
 **Two rules the example is showing.** Every coverage row is filled — a domain that was not assessed
 says so rather than being left out, because an absent row reads as a pass. And the verdict cannot

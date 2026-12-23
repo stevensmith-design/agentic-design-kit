@@ -1,6 +1,6 @@
 ---
 name: full-kit
-description: "Use when someone asks for work that only the full Agentic Design Kit does: design directions, concepts or alternatives to choose from (a direction study), building a page or app from a chosen direction, starter directions, turning a machine-readable brand file into a design system, or an information-architecture review. Says what that workflow does and where to get it; does not run it. Also read by this plugin's other skills for plugin-mode.md."
+description: "Use when someone asks for work that only the full Agentic Design Kit does: design directions, concepts or alternatives to choose from (a direction study), building a page or app from a chosen direction, starter directions, turning a machine-readable brand file into a design system, or an information-architecture review. Says what that workflow does and where to get it; does not run it. Also read by this plugin's other skills for plugin mode instructions."
 metadata:
   version: 1.0.0
 ---
@@ -11,7 +11,7 @@ This plugin is the directory edition of Agentic Design Kit: its design standards
 The full kit, on GitHub, also runs the design process itself, with scripts this edition can't
 carry. This skill points to it. It never runs those workflows by hand or imitates them.
 
-Other skills here read `plugin-mode.md` in this folder: how script steps are done without scripts.
+Other skills here read [plugin-mode](./plugin-mode.md) in this folder: how script steps are done without scripts.
 
 ## When asked for one of these
 

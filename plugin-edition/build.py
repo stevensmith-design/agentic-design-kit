@@ -19,7 +19,7 @@ Usage:  python3 plugin-edition/build.py            rebuild plugin-edition/<name>
 
 A future single-purpose plugin is another PROFILE entry; nothing else here needs to change.
 """
-import json, re, shutil, subprocess, sys, tempfile, filecmp
+import json, os, re, shutil, subprocess, sys, tempfile, filecmp
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -102,6 +102,44 @@ WORDS = [
     (r' — https://github\.com/pbakaus/impeccable ·\s+https://impeccable\.style\.', '.'),
     (r'\*\*Inspo\*\* \(inspomcp\.dev\)', '**Inspo**'),
     (r'as for getdesign\.md\.', "as for getdesign's."),
+    (r'\[AI-tell risk\nindicators\]', '[AI-tell risk indicators]'),
+    (r'\[Design decision\ngates\]', '[Design decision gates]'),
+    (r'`ui-design-system` → `references/component-integration\.md`', '`ui-design-system` → `ui-design-system/references/component-integration.md`'),
+    (r'For visual inspiration, use `direction-study` →\s+`references/reference-study\.md`: extract',
+     'For visual inspiration, extract'),
+    (r'for `DESIGN.md` first', 'for the Markdown file named `DESIGN` first'),
+    (r'`detect/findings\.mjs` \(AI-tell detector\)', 'AI-tell detector'),
+    (r'`findings\.mjs`', 'the AI-tell detector'),
+    (r'\bfindings\.mjs\b', 'the AI-tell detector'),
+    (r'getdesign\.md', 'GetDesign'),
+    (r'e\.g\. name@example\.com', 'including the at sign and domain'),
+    (r'`body\.style\.zoom`', 'CSS zoom on the page body'),
+    (r'`container(?:\.getBoundingClientRect\(\))?\.bottom − lastChild(?:\.getBoundingClientRect\(\))?\.bottom`',
+     'the rendered distance from the last child’s bottom edge to the container’s bottom edge'),
+    (r'`Intl\.NumberFormat`', 'the locale-aware NumberFormat API'),
+    (r'`components\.md`', 'the components Markdown file'),
+    (r'`ui-design-feedback-v0\.1\.md`', 'the version 0.1 UI design feedback document'),
+    (r'`tests/decision-regressions\.md`', 'the full kit’s decision regression tests'),
+    (r'for reference-led or reference-directed work, run\s+`direction-study/references/similarity-review\.md` after the independent lenses\. Its reviewer sees\s+the rendered result and the original references directly\.',
+     'for reference-led work, record the similarity review as not run. It requires the full kit.'),
+    (r'`direction-study/references/similarity-review\.md`', 'the full kit’s similarity review'),
+    (r'for plugin-mode\.md\.', 'for plugin mode instructions.'),
+    (r'`scripts/check-report\.mjs <report\.md>` checks the shape\.', 'Check the shape against the report template above.'),
+    # Name only known full-kit steps. An unknown command must still fail validation.
+    (r'`tests/run\.sh`', 'the full kit test suite'),
+    (r'`check-mirror\.sh`', 'the mirror check'),
+    (r'`folder-preflight\.py`', 'the folder preflight'),
+    (r'`(?:scripts/)?scan\.sh`', 'the code scan'),
+    (r'\bscan\.sh\b', 'code scan'),
+    (r'`(?:ui-design-system/)?(?:scripts/)?validate-tokens\.py`', '`validate-tokens`'),
+    (r'`plugin-edition/build\.py`', 'the directory edition builder'),
+    (r'a the code scan\b', 'a code scan'),
+    (r"'s the code scan", "'s code scan"),
+    (r'the code scan \(code scan\)', 'Code scan'),
+    (r'(?m)^the code scan exits', 'The full kit’s code scan exits'),
+    (r'Run the code scan on the requested files/diff\. It detects', 'Read the requested files or diff and check for'),
+    (r'and run the code scan', 'and perform the code scan by reading the files'),
+    (r'\(in the `full-kit` skill\'s folder\)', '(full-kit skill)'),
     (r'linear\.app, marketing homepage', 'Linear, marketing home page'),
     (r'\bhomepage\b', 'home page'),
     (r'\bchangelogs\b', 'change logs'), (r'\bchangelog\b', 'change log'), (r'\bChangelog\b', 'Change log'),
@@ -118,7 +156,7 @@ WORDS = [
     (r' \(they drive an installed Chrome over CDP\)', ''),
     (r'automated hook\b', 'automated check'),
     (r'`document\.title`', 'the page title'),
-    (r'`validate-tokens\.py --strict`', '`validate-tokens.py` in strict mode'),
+    (r'`validate-tokens\.py --strict`', '`validate-tokens` in strict mode'),
     (r'`--strict`', 'strict mode'), (r'`--diff` branch', 'diff branch'), (r'`--json` output', 'JSON output'),
     (r'copied URL in a fresh context', 'copied URL in a new browser tab'),
     (r'copied-URL fresh-context', 'copied-URL new-tab'),
@@ -145,7 +183,7 @@ POLICY = {
     'agents': r'(?i)\b(sub-?agents?|agents?|spawn\w*|fresh[- ]context|delegat\w*)\b|\bfork\b',
     'CLI options': r'(?<![\w-])--(strict|tiered|staged|diff|json|allowed\w*|[a-z]+[A-Z]\w*)\b',
     'character codes': r'&#\d+;|&#x[0-9a-fA-F]+;',
-    'web addresses': r'(?i)https?://|www\.|\b[a-z0-9-]+\.(com|app|io|dev|org|net|so|co|ai|style)\b(?<!example\.com)(?<!body\.style)',
+    'web addresses': r'(?i)https?://|www\.|\b[a-z0-9-]+\.(com|app|io|dev|org|net|so|co|ai|style)\b',
     'names of listing files or fields': r'(?i)\breadme\b|\bchange-?logs?\b|\bhomepage\b|supportUrl|documentationUrl|privacyPolicyUrl',
 }
 # Files where web addresses and those names may stay (the directory allows them there).
@@ -275,6 +313,110 @@ ONE_RULES = [
 ]
 
 
+# The update notice identifies categories, not the matching strings. Treat bare filenames
+# that can read as domains conservatively. Only create links to files we actually ship.
+MD_REFERENCE = re.compile(r'(?<![\w./-])(`?)((?:[\w.-]+/)*[\w.-]+\.md)\b\1')
+LOCAL_LINK = re.compile(r'\[([^\[\]\n]+)\]\(([^)\n]*)\)')
+AMBIGUOUS = re.compile(r'(?i)\b[\w-]+\.(?:md|sh|py|style|com|app|io|dev|org|net|so|co|ai)\b|https?://|www\.')
+EXAMPLES = re.compile(r'^```(markdown|css|)\n((?:(?!^```).)*?)\n```$', re.M | re.S)
+
+
+def css_table(body):
+    """Use one row per declaration. Reject unrecognised CSS rather than losing design guidance."""
+    rows = ['| Token or property | Value | Usage |', '|---|---|---|']
+    selector = ''
+    for raw in re.sub(r'/\*.*?\*/', lambda m: ' '.join(m[0].split()), body, flags=re.S).splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith('/*') and line.endswith('*/'):
+            rows.append('| **' + line[2:-2].strip(' ─') + '** | | |')
+        elif line.endswith('{'):
+            selector = line[:-1].strip() + ' '
+        elif line == '}':
+            selector = ''
+        else:
+            m = re.fullmatch(r'([\w-]+):\s*([^;]*);\s*(?:/\*\s*(.*?)\s*\*/)?', line)
+            if not m:
+                raise ValueError(f'Unexpected design token or property: {line}')
+            prop, value, note = m.groups()
+            value = f'`{value.strip()}`' if value.strip() else 'Specify for project'
+            rows.append(f'| `{selector}{prop}` | {value} | {note or ""} |')
+    return '\n'.join(rows)
+
+
+def format_example(m):
+    lang, body = m.groups()
+    if lang == 'css':
+        return css_table(body)
+    # Quote the templates so their headings stay separate from the surrounding instructions.
+    return '\n'.join('> ' + line if line else '>' for line in body.splitlines())
+
+
+def directory_markdown(root, page, text):
+    if page.name == 'README.md' and page.parent == root:
+        return text
+    root, page = root.resolve(), page.resolve()
+    skills = root / 'skills'
+    current = skills / page.relative_to(root).parts[1] if page.is_relative_to(skills) else root
+    # Project artefacts are not part of the plugin. Keep their naming convention explicit.
+    if page.name == 'SKILL.md' and re.search(r'\b(?:DESIGN|BRAND)\.md', text):
+        legend = 'DESIGN refers to the project’s design document in Markdown.'
+        if 'BRAND.md' in text:
+            legend += ' BRAND refers to its brand guidelines in Markdown.'
+        text = re.sub(r'^(# [^\n]+)\n', lambda m: m[0] + '\n' + legend + '\n', text, count=1, flags=re.M)
+
+    def link(m):
+        path = m[2]
+        if path in ('DESIGN.md', 'BRAND.md', 'DESIGN_SYSTEM.md', 'brand.md'):
+            return m[1] + path[:-3] + m[1]
+        if path == 'SKILL.md' and page.name == 'adjudication.md':
+            path = 'ui-design-principles/SKILL.md'
+        options = [page.parent / path, current / path, skills / path]
+        if '/' not in path and not any(p.is_file() for p in options):
+            matches = list(skills.rglob(path))
+            if len(matches) == 1:
+                options.extend(matches)
+        for candidate in options:
+            dest = candidate.resolve()
+            if dest.is_relative_to(skills) and dest.is_file():
+                rel = os.path.relpath(dest, page.parent)
+                if not rel.startswith('.'):
+                    rel = './' + rel
+                label = dest.stem if dest.name != 'SKILL.md' else dest.parent.name
+                return f'[{label}]({rel})'
+        return m[0]  # update_errors reports unresolved references
+
+    # Preserve already valid local links instead of rewriting the target a second time.
+    text = re.sub(r'\[[^\[\]\n]+\]\([^)\n]*\)|' + MD_REFERENCE.pattern,
+                  lambda m: link(m) if m[2] else m[0], text)
+    return EXAMPLES.sub(format_example, text)
+
+
+def update_errors(root, page, text):
+    root, page = root.resolve(), page.resolve()
+    errors = []
+    for n, line in enumerate(text.splitlines(), 1):
+        prefix = f'{page.relative_to(root)}:{n}'
+        if re.search(r'`{3,}|~{3,}', line):
+            errors.append(f'{prefix}: code fence in directory edition')
+        if str(page.relative_to(root)) in LINK_FILES:
+            continue
+        for m in LOCAL_LINK.finditer(line):
+            target = m[2]
+            if re.fullmatch(r'#[\w-]+', target):
+                continue
+            path = (page.parent / target).resolve()
+            if (not re.fullmatch(r'\.{1,2}/[\w./-]+', target)
+                    or not path.is_relative_to(root) or not path.is_file()):
+                errors.append(f'{prefix}: invalid local reference {target}')
+        remaining = LOCAL_LINK.sub(lambda m: m[1], line)
+        hit = AMBIGUOUS.search(remaining)
+        if hit or '](' in remaining:
+            errors.append(f'{prefix}: possible address or malformed link: {hit[0] if hit else line[:70]}')
+    return errors
+
+
 def build(out):
     files = tracked()
     errors, notes = [], []
@@ -372,14 +514,18 @@ def build(out):
     # "settings" screens, "install" in prose, CLI flag names, code-like addresses, and "agent" for
     # AI products. Reworded in every Markdown file; meaning unchanged. POLICY below fails the build
     # on anything left.
+    tokens = out / 'skills/ui-design-principles/references/tokens-template.json'
+    if tokens.exists():
+        tokens.write_text(tokens.read_text().replace('design-system-template.md', 'the design system template'))
     for p in out.rglob('*.md'):
         t = p.read_text()
         for rx, to in WORDS:
             t = re.sub(rx, to, t)
-        p.write_text(t)
+        p.write_text(directory_markdown(out, p, t))
     for p in out.rglob('*'):
         if p.is_file() and p.suffix.lower() in TEXT_EXT | {''}:
             t = p.read_text()
+            errors.extend(update_errors(out, p, t))
             for k, rx in POLICY.items():
                 if k in ('web addresses', 'names of listing files or fields') and str(p.relative_to(out)) in LINK_FILES:
                     continue

@@ -1,7 +1,7 @@
 # Evaluate — critique and audit
 
 Read-only. The scores here are the kit's own; nothing else defines them. The rules a finding cites
-live in `ui-design-principles/references/rules.md` (open the section by its Contents range) — this
+live in [rules](../../../ui-design-principles/references/rules.md) (open the section by its Contents range) — this
 file says how to score and report, not what good design is.
 
 ## 1 · Two assessments, kept apart
@@ -15,7 +15,7 @@ findings stops looking for the forty-first problem, which is the one no rule kno
   renders desktop and 375px, plus each state the surface can reach (long, many, empty, loading,
   error), walks the primary task, and returns scores and findings.
 - **Assessment B — machine evidence.** Run separately:
-  the full kit's `findings` step (see `plugin-mode.md` (in the `full-kit` skill's folder)) — the page or its
+  the full kit's `findings` step (see [plugin-mode](../../../full-kit/plugin-mode.md) (full-kit skill)) — the page or its
   folder; a page's local linked stylesheets are read with it. Under `/design-review`
   the merged report is handed in (if it was not, run it); it still stays out of assessment A.
 - **Synthesis**, after both. Four lists: **agreement** (both saw
@@ -29,7 +29,7 @@ the table. Put this line at the top of the report:
 
 `DEGRADED — judgement and detector ran in one context; detector findings may have anchored the judgement.`
 
-If `findings.mjs` printed an **UNVERIFIED** banner, copy it to the top of the report as well. A
+If the AI-tell detector printed an **UNVERIFIED** banner, copy it to the top of the report as well. A
 pass that did not run is not a clean pass.
 
 ## 2 · Critique — ten heuristics
@@ -68,13 +68,13 @@ error rather than reading the screens; many problems exist only between them. Na
 one stalls, and name what is absent that this kind of page is expected to have — where-you-are
 marker, undo or cancel, a reason for a required field, an entry point users look for. Missing
 things are the problems a static look misses most.
-Cognitive load is scored through heuristics 6 and 8; its rules are `rules.md` → *Cognitive load
+Cognitive load is scored through heuristics 6 and 8; its rules are [rules](../../../ui-design-principles/references/rules.md) → *Cognitive load
 and interaction density*, and structure belongs to `/ia-review`.
 
 Score whole surfaces. A verb scoped to one section or component carries its dry run and no scores.
 
 Slop and sameness are not scored here — that is `/distinctiveness-review`'s lens. What is
-adjudicated (`adjudication.md`) is every technique the detector flagged and every one the plan
+adjudicated ([adjudication](./adjudication.md)) is every technique the detector flagged and every one the plan
 would keep or remove, because a dry run has to say which. A pattern you only noticed and do not act
 on goes to `/distinctiveness-review`, not into a verdict here.
 
@@ -87,7 +87,7 @@ below three scored dimensions.
 | --- | --- |
 | Accessibility | contrast, focus, semantics, targets, keyboard, motion preference |
 | Performance | what was measured (LCP, INP, CLS, payload): score that and name what was not; nothing measured at all is `unassessed`, never estimated |
-| Theming | tokens and `DESIGN.md` roles used, not literals; dark mode where the system has one |
+| Theming | tokens and `DESIGN` roles used, not literals; dark mode where the system has one |
 | Responsive | 320px to wide; reflow, not shrink; nothing hidden that the task needs |
 | Implementation integrity | the code does what the screen shows: real controls, wired states, no dead links or placeholder handlers, forms that submit, no faked success, a clean console |
 
@@ -107,45 +107,43 @@ as assessed.
 
 ## 5 · Report
 
-```markdown
-## design-refine · <critique | audit | evaluate | verb> · <target>
-
-**Read-only. No project files were modified.**
-Lock: <read-only (default) | read-only (locked by <caller>)>
-DEGRADED — …              ← only when the two assessments shared a context
-UNVERIFIED — …            ← copied from findings.mjs when a pass did not run
-Isolation: <separate contexts | one context (DEGRADED)>
-Detector: static <ran, N findings | unverified | n/a> · browser <…>
-Confidence: <high | medium | low> — <the evidence that sets the ceiling>
-
-### Critique — <total>/<max> (<percent>%, <band>)
-
-| # | Heuristic | Score | Note |
-| --- | --- | --- | --- |
-| 1 | Visibility of system status | 3 | <what was seen> |
-
-### Audit — <total>/<max> (<percent>%, <band>)
-
-| Dimension | Score | Note |
-| --- | --- | --- |
-| Accessibility | 2 | <what was seen> |
-
-### Synthesis
-- Agreement: … · Detector-only: … · Judgement-only: … · Detector false positives: …
-
-### Findings
-- **[P1] <title>** — `file:line` · <what, and the rule or measurement behind it>
-
-### Adjudicated flags
-(the finding format in `adjudication.md`)
-
-### Coverage and limits
-(screens, widths, states, what was not assessed and the next step for each)
-
-### Next verbs
-(two or three, from the findings; none run)
-```
+> ## design-refine · <critique | audit | evaluate | verb> · <target>
+>
+> **Read-only. No project files were modified.**
+> Lock: <read-only (default) | read-only (locked by <caller>)>
+> DEGRADED — …              ← only when the two assessments shared a context
+> UNVERIFIED — …            ← copied from the AI-tell detector when a pass did not run
+> Isolation: <separate contexts | one context (DEGRADED)>
+> Detector: static <ran, N findings | unverified | n/a> · browser <…>
+> Confidence: <high | medium | low> — <the evidence that sets the ceiling>
+>
+> ### Critique — <total>/<max> (<percent>%, <band>)
+>
+> | # | Heuristic | Score | Note |
+> | --- | --- | --- | --- |
+> | 1 | Visibility of system status | 3 | <what was seen> |
+>
+> ### Audit — <total>/<max> (<percent>%, <band>)
+>
+> | Dimension | Score | Note |
+> | --- | --- | --- |
+> | Accessibility | 2 | <what was seen> |
+>
+> ### Synthesis
+> - Agreement: … · Detector-only: … · Judgement-only: … · Detector false positives: …
+>
+> ### Findings
+> - **[P1] <title>** — `file:line` · <what, and the rule or measurement behind it>
+>
+> ### Adjudicated flags
+> (the finding format in [adjudication](./adjudication.md))
+>
+> ### Coverage and limits
+> (screens, widths, states, what was not assessed and the next step for each)
+>
+> ### Next verbs
+> (two or three, from the findings; none run)
 
 A critique-only run omits the Audit section and the reverse; `evaluate` carries both. A verb run
-puts its `### Dry run` section (`dry-run-format.md`) after *Findings*, inside this one report. A
-locked run ends with the lock line from SKILL.md.
+puts its `### Dry run` section ([dry-run-format](./dry-run-format.md)) after *Findings*, inside this one report. A
+locked run ends with the lock line from [design-refine](../../SKILL.md).

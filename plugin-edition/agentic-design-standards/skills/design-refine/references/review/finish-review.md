@@ -11,7 +11,7 @@ may render the targets itself as further evidence; it still validates what it wa
 
 The approved plan (in the edit report or at the top of the diff — say where); the diff; and the
 captures — before and after, each labelled with target, path,
-viewport width, theme, state and the time it was taken. Plus the `findings.mjs` and `scan.sh`
+viewport width, theme, state and the time it was taken. Plus the the AI-tell detector and the code scan
 output from after the last edit, and the before/after source manifests that bind all evidence to the
 same artifact bytes. No summary of how the edit went: that is a claim, not evidence.
 
@@ -65,11 +65,9 @@ ends when no item is `fix` or `recapture`. `ship` ends the edit pass. It is not 
 
 ## Report
 
-```markdown
-## design-refine · finish review · <target>
-
-Evidence: <valid | invalid — capture, reason>
-Disposition: <ship | fix | rebuild | recapture>
-
-- <item> — <file:line or capture>     ← one per fix item, recapture item or rebuild reason
-```
+> ## design-refine · finish review · <target>
+>
+> Evidence: <valid | invalid — capture, reason>
+> Disposition: <ship | fix | rebuild | recapture>
+>
+> - <item> — <file:line or capture>     ← one per fix item, recapture item or rebuild reason

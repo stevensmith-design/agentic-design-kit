@@ -15,26 +15,28 @@ description: >
 
 # UI Design Principles
 
+DESIGN refers to the project’s design document in Markdown.
+
 Guardrail skill for UI creation. Loads before design decisions are made — not after.
 
 **Dependencies:** `ui-design-system` owns system creation/extraction and its token validator;
 `ui-design-review` owns post-build sign-off. If either sibling is unavailable, do not silently
 reimplement it here—state the limitation and keep this skill to build-time guardrails.
-This skill's `references/rules.md` is canonical; the review skill reads it from here (`../ui-design-principles/references/rules.md`).
+This skill's [rules](./references/rules.md) is canonical; the review skill reads it from here ([rules](./references/rules.md)).
 
 ## Study-proof mode (`args: "study-proof"`)
 
 When invoked by `/direction-study`, use this bounded mode instead of production Steps 1 and 1.5.
 Consume the provisional direction contract already formed after exploration; do not restart direction
-selection, create/revise `DESIGN.md` or production tokens, extract a system, or require a full page.
+selection, create/revise `DESIGN` or production tokens, extract a system, or require a full page.
 Proof-local values are provisional implementation choices, not promoted production rules. Consume
 linked per-source visual guides alongside originals: preserve colour roles/coverage, type character,
 component treatments and imagery while adapting composition to content. Label project-driven
 departures honestly; do not silently recolour the canvas to satisfy a metric or replace an agreed
 image medium when a tool fails. Resolve material conflicts through the study workflow.
 
-Keep the actual assigned reference images directly visible. Open `references/quick-rules.md` as an
-index, then read the relevant detailed `references/rules.md` sections at each visual decision:
+Keep the actual assigned reference images directly visible. Open [quick-rules](./references/quick-rules.md) as an
+index, then read the relevant detailed [rules](./references/rules.md) sections at each visual decision:
 typography, colour, canvas, layout, cards, navigation, imagery and responsive behaviour where used.
 Record decision → named section in the proof notes. An index-only read does not complete this skill.
 Apply contextual craft/accessibility guidance to the narrow proof; heuristic defaults and AI-tell
@@ -42,7 +44,7 @@ combinations do not choose its aesthetic or displace the supplied references. No
 before creativity. The post-render reviewer adjudicates the made design independently.
 
 For approved Tier-2 traits, use the dated human reference-intake answer as authority under
-`rules.md` → **Study-proof authority**. Link it from the proof contract; no production DESIGN file
+[rules](./references/rules.md) → **Study-proof authority**. Link it from the proof contract; no production DESIGN file
 or token/exception registration is needed. Do not apply production flat/default substitution or
 canvas, accent, radius and type heuristics against that approved intent. Evaluate their actual
 craft and accessibility in the rendered proof.
@@ -80,7 +82,7 @@ committed structure.
 **Platform** — Web, iOS, Android, or cross-platform? Platform determines navigation conventions, tap target sizing, font choices, and which native components to use.
 
 **Register** — What is the user here to *do*? Four registers, and the answer scopes which rules apply
-and how bold to go (full table: `references/rules.md` → **Design intent — the four registers**):
+and how bold to go (full table: [rules](./references/rules.md) → **Design intent — the four registers**):
 
 - **Persuade** — decide and act. Landing pages, campaigns, pricing. Design carries the message.
 - **Operate** — complete a task. Dashboards, editors, tools. Design serves the task.
@@ -110,18 +112,18 @@ while density, motion budget, type sizing and decorative allowance are expected 
 - "Dense and utilitarian — information-first, tight spacing, no decoration"
 
 When the user names a style, the direction is unresolved, multiple styles are being mixed, or an
-external style recommender is available, read `references/design-directions.md`. Classify visual
+external style recommender is available, read [design-directions](./references/design-directions.md). Classify visual
 language separately from layout strategy, content primitive, theme/mode, effect, and requirements;
 then write both a direction sentence and an exclusion sentence. Do not turn a style list into a
 sampler.
 
 When the user supplies or names an **external source** — a live site, a screenshot, a component
-library, a design-system file (e.g. a found `DESIGN.md`), or a style recommender — read
-`references/reference-intake.md` first. Record the source's role and provenance and treat it as
+library, a design-system file (e.g. a found `DESIGN`), or a style recommender — read
+[reference-intake](./references/reference-intake.md) first. Record the source's role and provenance and treat it as
 evidence, not authority; project evidence and these rules adjudicate what it suggests.
 
 When the user explicitly requests Material Design, the target is Android, or the codebase already
-uses Material 3 components/tokens, also read `references/material-3.md`. Decide whether the product
+uses Material 3 components/tokens, also read [material-3](./references/material-3.md). Decide whether the product
 is Material-native, Material-adapted, or merely Material-compatible before selecting components.
 
 **Differentiation** — What will make this screen feel considered rather than generated? One specific choice that signals a human made a decision here (a font pairing, a color, a layout move, a motion detail).
@@ -150,26 +152,26 @@ irreversible, anything that reaches a third party, anything that spends money, a
 would be held accountable for belongs on this list by default. This answer binds: a later
 convenience must not quietly take one of these away.
 
-Carry all three into `DESIGN.md` alongside the aesthetic commitment. They are the contract the
+Carry all three into `DESIGN` alongside the aesthetic commitment. They are the contract the
 build is measured against — and, unlike the aesthetic, they are the part a reviewer can check
 without taste entering into it.
 
 ### If the feature is AI or agentic
 
 When the feature's **core interaction** is a model producing output or an AI assistant acting for the user,
-read `references/ai-agentic-build.md` before designing the flow: the **does-AI-add-value gate** (run
+read [ai-agentic-build](./references/ai-agentic-build.md) before designing the flow: the **does-AI-add-value gate** (run
 it per feature, and prefer deterministic or manual where predictability, transparency or direct
 control matter more) and **autonomy as a six-level spectrum** rather than a manual/automatic switch,
 with consequence and reversibility deciding the ceiling. Skip both for a product that merely has AI
 somewhere inside it — say so in one clause and move on.
 
-Then also read `references/rules.md` → **AI and agentic interfaces**, and run `ia-review` Mode 3
+Then also read [rules](./references/rules.md) → **AI and agentic interfaces**, and run `ia-review` Mode 3
 step 2.5 for the structural half — actors, responsibility, persistent objects, handoffs, re-entry and
 provenance.
 
 ### Evidence and authority — what can justify a change
 
-The full authority and adjudication model is `references/rules.md` → **Decision tiers and the
+The full authority and adjudication model is [rules](./references/rules.md) → **Decision tiers and the
 override process** (accessibility/correctness first; then current project contract and authoritative
 components; then platform conventions and named principles; generic heuristics last — a shipped
 one-off can be drift, an override records intent but cannot waive accessibility). Every change states
@@ -188,13 +190,13 @@ one.
 
 **Scope gate — match the ceremony to the change.** Not every task needs a full system bootstrap:
 
-- **Small change** (adjust a button, a spacing value, one component in an existing app): use the project's authoritative existing components and tokens as-is. Document only a *genuinely new* decision. Do not create a `DESIGN.md` to move one button.
+- **Small change** (adjust a button, a spacing value, one component in an existing app): use the project's authoritative existing components and tokens as-is. Document only a *genuinely new* decision. Do not create a `DESIGN` to move one button.
 - **Substantial new UI** (a new screen, flow, or feature): write a lightweight design contract (Step 1) and confirm the tokens it needs already exist or add them.
-- **Missing or incoherent system** (no `DESIGN.md`, or the tokens don't cohere): invoke the `ui-design-system` skill (Create or Extract mode) — that skill *owns* establishing the system; this skill *consumes* it. Do not reverse-engineer the whole system inline here.
+- **Missing or incoherent system** (no `DESIGN`, or the tokens don't cohere): invoke the `ui-design-system` skill (Create or Extract mode) — that skill *owns* establishing the system; this skill *consumes* it. Do not reverse-engineer the whole system inline here.
 
 The bootstrap steps below apply to the substantial-new-UI and (via `ui-design-system`) the missing-system cases — not to a small change against a system that already exists.
 
-Before writing any code, locate the project's design document. Look for `DESIGN.md` first; if not found, check for `design-guidelines.*`, `DESIGN_SYSTEM.md`, `brand.md`, or similar. Also look for a `tokens.json` alongside it.
+Before writing any code, locate the project's design document. Look for the Markdown file named `DESIGN` first; if not found, check for `design-guidelines.*`, `DESIGN_SYSTEM`, `brand`, or similar. Also look for a `tokens.json` alongside it.
 
 ### If a design doc exists (under any name):
 Read it. Treat current, approved decisions as the project contract, while checking that the
@@ -205,7 +207,7 @@ rewriting the design contract.
 
 ### If nothing exists (missing system → hand off to `ui-design-system`, don't build it here):
 
-Per the scope gate, a missing or incoherent system is established by the **`ui-design-system`** skill, not by this one. Invoke it (**Create mode** → `ui-design-system/references/mode-create.md`) to settle spacing scale, radius scale, colour tokens, typography, and surface/elevation and produce `DESIGN.md` + `tokens.json` from `references/design-system-template.md` and `references/tokens-template.json`, then return here to build screens against the result. Do the deciding there — do not reproduce or reinvent those token decisions inline here. Carry the **aesthetic commitment** from Step 1 into the file.
+Per the scope gate, a missing or incoherent system is established by the **`ui-design-system`** skill, not by this one. Invoke it (**Create mode** → [mode-create](../ui-design-system/references/mode-create.md)) to settle spacing scale, radius scale, colour tokens, typography, and surface/elevation and produce `DESIGN` + `tokens.json` from [design-system-template](./references/design-system-template.md) and `references/tokens-template.json`, then return here to build screens against the result. Do the deciding there — do not reproduce or reinvent those token decisions inline here. Carry the **aesthetic commitment** from Step 1 into the file.
 
 > **Gotcha — never synthesize a gradient or glow canvas, even if you believe a design doc committed one.** Verify the actual canvas token in the project's tokens file (tokens.json / theme) before styling the canvas. A half-remembered "documented gradient canvas" is almost always wrong; the only legitimate gradient surfaces are committed immersive screens, registered in the project's `scan-exceptions.conf`.
 
@@ -213,11 +215,11 @@ Per the scope gate, a missing or incoherent system is established by the **`ui-d
 
 Once the tokens are defined (whether newly created or read from an existing file), run the
 token-graph validator **as a gate**, before building any component. In this edition its checks
-are done by hand, strict mode included, as `plugin-mode.md` (in the `full-kit` skill's folder) describes:
+are done by hand, strict mode included, as [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill) describes:
 
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
 
-**Validator absent (degraded mode).** If no `validate-tokens.py` can be discovered, do **not** claim
+**Validator absent (degraded mode).** If no `validate-tokens` can be discovered, do **not** claim
 a `PASS` and do **not** silently skip the gate. Report the token relationships as **UNVERIFIED**,
 name which relationships could not be computed (contrast pairs, value steps, ramp hue, type-scale,
 elevation monotonicity), assess what you can by hand, and state the exact next step (point to `ui-design-system`) needed to lift the gate. Building may proceed only with this caveat recorded — an
@@ -226,7 +228,7 @@ unverified system is never reported as a cleared gate.
 strict mode requires the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) to
 actually be assessed — an unresolved required role becomes a `FAIL`, not a silent `SKIP`. It computes
 the between-token relationships no per-component rule can see (full catalog in
-`ui-design-system/references/validator-checks.md`). **Resolve every `FAIL` before writing the first
+[validator-checks](../ui-design-system/references/validator-checks.md)). **Resolve every `FAIL` before writing the first
 component** — a broken relationship baked into the tokens propagates into every screen. A `PASS` is
 the floor, not sign-off; it does not judge layout or taste. For full system work (Create / Extract /
 Coherence audit / Drift), use the `ui-design-system` skill.
@@ -240,9 +242,9 @@ This is the most important principle: **when the AI introduces a new element typ
 - First input → define height, border, label position → apply to all form inputs
 - First modal → decide sheet vs. full modal, decide the radius, decide the backdrop → document it
 
-The goal is that **every design decision is made once and then applied consistently** — not reinvented per component. A component that introduces a new spacing or radius value not in `DESIGN.md` is a sign that the design system wasn't followed.
+The goal is that **every design decision is made once and then applied consistently** — not reinvented per component. A component that introduces a new spacing or radius value not in `DESIGN` is a sign that the design system wasn't followed.
 
-If the project already has styles but no written system (existing app), that is the missing/incoherent-system case: use **`ui-design-system` (Extract mode)** to reverse-engineer the implicit decisions into `DESIGN.md` before adding new UI — don't extract ad hoc here. This makes inconsistencies visible and defines what to align to going forward.
+If the project already has styles but no written system (existing app), that is the missing/incoherent-system case: use **`ui-design-system` (Extract mode)** to reverse-engineer the implicit decisions into `DESIGN` before adding new UI — don't extract ad hoc here. This makes inconsistencies visible and defines what to align to going forward.
 
 ---
 
@@ -252,27 +254,27 @@ Changing a built screen — polish, bolder, quieter, distill, harden, and the re
 `/design-refine`'s, and its **read-only lane is the default**: a question, a review, or any scope
 you are still inferring gets a file-and-line dry-run plan, not an edit, and you say which lane you
 chose. It edits only on an explicit go-ahead, and an approval to *review* never carries mutation
-authority into a later run. `DESIGN.md` and `tokens.json` stay owned by `ui-design-system`.
+authority into a later run. `DESIGN` and `tokens.json` stay owned by `ui-design-system`.
 
 ## Step 2: Apply the rules
 
-Read `references/quick-rules.md` now — the complete rule index, one line per rule. Do **not** read all of `references/rules.md` up front. Instead, open the named rules.md section at each decision point (the routing table at the end of quick-rules.md maps decisions → sections): choosing the canvas → "Choosing the canvas"; first card → "Border radius scale" + "List and card patterns"; first button → "Button rules"; and so on. rules.md remains canonical — when the index and the full text seem to differ, the full text wins.
+Read [quick-rules](./references/quick-rules.md) now — the complete rule index, one line per rule. Do **not** read all of [rules](./references/rules.md) up front. Instead, open the named [rules](./references/rules.md) section at each decision point (the routing table at the end of [quick-rules](./references/quick-rules.md) maps decisions → sections): choosing the canvas → "Choosing the canvas"; first card → "Border radius scale" + "List and card patterns"; first button → "Button rules"; and so on. [rules](./references/rules.md) remains canonical — when the index and the full text seem to differ, the full text wins.
 
 **Build in grayscale first.** Establish layout, spacing, and hierarchy using the neutral ramp only. Then add colour in this order: (1) the one brand accent per the colour strategy; (2) semantic state colours; (3) nothing else. If the screen doesn't work in grayscale, colour won't fix it — and colour added last is colour with purpose. This is the cheapest mechanical defence against colour sprawl.
 
-Before polishing, run the page-level hierarchy inventory in `rules.md` → **Page-level visual
+Before polishing, run the page-level hierarchy inventory in [rules](./references/rules.md) → **Page-level visual
 hierarchy**. This is required for preferences pages, dashboards, toolbars, and any screen with repeated
 actions: repeated components share a family but receive prominence according to role, frequency,
 and consequence. Finish with the squint test and a second grayscale check; token consistency alone
 does not prove that the page has a clear reading order.
 
-Rules sort into **three tiers** — the full definitions and the override process live in `references/rules.md` → **Decision tiers**. In brief (nothing outside Tier 1 is banned absolutely):
+Rules sort into **three tiers** — the full definitions and the override process live in [rules](./references/rules.md) → **Decision tiers**. In brief (nothing outside Tier 1 is banned absolutely):
 
 - **Tier 1 — Quality requirements**, never overridable when applicable (placeholder text in production, missing reachable/error states, colour-only meaning, controls without an accessible name; performance only when it causes demonstrated harm at real scale).
 - **Tier 2 — Design decision gates**: available to a design that clears the **six gate questions** (Purpose · Direction-fit · Systematic · Still-communicates-without-it · No a11y/hierarchy cost · Legible) and logs the decision. Reach deliberately and record why; an unexplained one reads as AI.
 - **Tier 3 — AI-tell risk indicators**: assemblies to avoid stacking (centered-hero, icon-tile grid, badge-above-H1, stat banner…). Any one may be fine; several together signal "assembled, not designed."
 
-The rule index in quick-rules.md is the working reference throughout — every gate and every craft number appears there with its rules.md section named.
+The rule index in [quick-rules](./references/quick-rules.md) is the working reference throughout — every gate and every craft number appears there with its [rules](./references/rules.md) section named.
 
 ---
 
@@ -281,17 +283,17 @@ The rule index in quick-rules.md is the working reference throughout — every g
 Check against the design system and rules at each decision point.
 
 When introducing or changing an element type:
-1. Check if the element type is defined in `DESIGN.md`
+1. Check if the element type is defined in `DESIGN`
 2. Inventory its existing instances and states before changing the shared rule
 3. If undefined — propose the rule, implement the smallest local proof, and validate representative siblings
 4. If defined — use the tokens exactly unless evidence shows the contract is stale or defective
 5. Persist a new or revised rule only with authorization and cross-context validation
 
-**"Propose" for a Tier-2 gated pattern — ship the default, surface the pattern.** Do not implement a gated pattern and write its authorizing `DESIGN.md` entry in the same change (self-authored justification is not legibility). Ship the default/flat/neutral form now and surface the gated pattern as a labeled proposal carrying its six-gate justification, for a human to ratify or a pre-existing override to authorize. Full doctrine: `references/rules.md` → **Authoring resolution — ship the default, propose the pattern**.
+**"Propose" for a Tier-2 gated pattern — ship the default, surface the pattern.** Do not implement a gated pattern and write its authorizing `DESIGN` entry in the same change (self-authored justification is not legibility). Ship the default/flat/neutral form now and surface the gated pattern as a labeled proposal carrying its six-gate justification, for a human to ratify or a pre-existing override to authorize. Full doctrine: [rules](./references/rules.md) → **Authoring resolution — ship the default, propose the pattern**.
 
 > **Before / after — the hero CTA on a new onboarding screen.**
-> - ✗ *Ship-the-gated-form (wrong):* implement `bg-gradient-to-b from-indigo-400 to-indigo-600` on the CTA **and** add a DESIGN.md override in the same commit. That is self-authorization — the gate never had a human.
-> - ✓ *Ship-the-default, propose:* ship the CTA as the flat `--color-primary` solid now. Alongside, surface: *"Proposal: same-hue ≤5% vertical gradient on the primary as a light-source cue — Purpose: depth on the immersive hero; Direction-fit: matches the committed 'warm, tactile' onboarding; Systematic: applied to every primary; Communicates-without: hierarchy already holds in grayscale; No a11y cost: label contrast unchanged; Legible: pending your ratification → DESIGN.md Override Log."* The gradient ships only after a human says yes.
+> - ✗ *Ship-the-gated-form (wrong):* implement `bg-gradient-to-b from-indigo-400 to-indigo-600` on the CTA **and** add a DESIGN override in the same commit. That is self-authorization — the gate never had a human.
+> - ✓ *Ship-the-default, propose:* ship the CTA as the flat `--color-primary` solid now. Alongside, surface: *"Proposal: same-hue ≤5% vertical gradient on the primary as a light-source cue — Purpose: depth on the immersive hero; Direction-fit: matches the committed 'warm, tactile' onboarding; Systematic: applied to every primary; Communicates-without: hierarchy already holds in grayscale; No a11y cost: label contrast unchanged; Legible: pending your ratification → DESIGN Override Log."* The gradient ships only after a human says yes.
 
 Flag any deviation: state which rule is affected, why the deviation is justified, and log it in the Override Log if proceeding.
 
@@ -306,7 +308,7 @@ none of them existed when the gate passed.
 So: **when a new element type introduces a token, re-run the validator before the next element
 type.**
 
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
 
 It is cheap and it fails early, while one component depends on the new value instead of twelve. A
 `PASS` recorded at bootstrap is evidence about the system you had then, not the one you are

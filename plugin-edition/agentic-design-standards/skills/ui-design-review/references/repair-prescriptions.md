@@ -48,38 +48,32 @@ edit, and name the **owning layer**: fix the call-site when only one use is wron
 token when every sibling consumes it. Do not patch one instance when siblings share the token; do not
 rewrite a global token to correct a single call-site.
 
-```
-Replace (src/preferences/Row.tsx:88, :141, :194):
-  <Button variant="primary">          →  Save: keep variant="primary"
-                                          Notify: <Switch …>  (existing component)
-                                          Details: variant="ghost" + trailing chevron
-                                          Disconnect: variant="outline"
-Do NOT edit the global --button-primary token: Save is already correct.
-```
+> Replace (src/preferences/Row.tsx:88, :141, :194):
+>   <Button variant="primary">          →  Save: keep variant="primary"
+>                                           Notify: <Switch …>  (existing component)
+>                                           Details: variant="ghost" + trailing chevron
+>                                           Disconnect: variant="outline"
+> Do NOT edit the global --button-primary token: Save is already correct.
 
 **Screenshot only → relational prescription + bounded candidates.** You cannot see tokens or files,
 so **never invent hex values, contrast ratios, file paths, or token names.** Prescribe the
 relationship and give two bounded candidates plus the rule that chooses between them.
 
-```
-The selected tile needs one persistent non-colour channel.
-  Candidate A: keep the current fill, add the established 1px selected border.
-  Candidate B: deepen the fill by one existing neutral/brand ramp step and raise the
-               label from regular to medium.
-Choose A if borders already carry selection elsewhere in the product; otherwise B.
-Do NOT add a checkmark unless the tile must stay identifiable outside its group.
-```
+> The selected tile needs one persistent non-colour channel.
+>   Candidate A: keep the current fill, add the established 1px selected border.
+>   Candidate B: deepen the fill by one existing neutral/brand ramp step and raise the
+>                label from regular to medium.
+> Choose A if borders already carry selection elsewhere in the product; otherwise B.
+> Do NOT add a checkmark unless the tile must stay identifiable outside its group.
 
 **No design system exists → an explicit provisional draft.** Propose the missing rule as a clearly
 *provisional* draft awaiting validation; the model may propose but may not present the proposal as an
 approved system.
 
-```
-Proposed action hierarchy (PROVISIONAL — validate against content/platform before DESIGN.md):
-  Primary: filled brand, one per decision region · Secondary: neutral outline ·
-  Tertiary: text/ghost · Destructive: danger text/outline, spatially separated.
-  Draft heights 44/36/36 · radii 8 controls / 12 containers · x-padding 16 primary / 12 compact.
-```
+> Proposed action hierarchy (PROVISIONAL — validate against content/platform before DESIGN):
+>   Primary: filled brand, one per decision region · Secondary: neutral outline ·
+>   Tertiary: text/ghost · Destructive: danger text/outline, spatially separated.
+>   Draft heights 44/36/36 · radii 8 controls / 12 containers · x-padding 16 primary / 12 compact.
 
 ## Verb handoff
 
@@ -102,7 +96,7 @@ satisfy a material finding.
 
 ## Portability and promotion
 
-No field assumes a `DESIGN.md` or `tokens.json` exists — the "no design system" evidence tier is the
+No field assumes a `DESIGN` or `tokens.json` exists — the "no design system" evidence tier is the
 portable path when none is present. A prescription is a *proposed* change: do not promote it to
-`DESIGN.md`, tokens, shared components, or a client guideline before cross-context validation and
+`DESIGN`, tokens, shared components, or a client guideline before cross-context validation and
 explicit authorization. Specifying the repair is in scope for any review; persisting it is not.

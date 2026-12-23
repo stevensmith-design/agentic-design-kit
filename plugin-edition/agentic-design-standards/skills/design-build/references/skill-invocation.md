@@ -8,7 +8,7 @@ else. Everything a skill needs is in this plugin; nothing is loaded from elsewhe
 - **Reading is not running.** Reading a skill's file only loads it. A lens counts as invoked when
   its workflow ran and produced its report.
 - **One session.** Lenses run one after another in this session, each writing its judgement
-  before reading another lens's report (see `plugin-mode.md` in the `full-kit` skill's folder).
+  before reading another lens's report (see [plugin-mode](../../full-kit/plugin-mode.md) in the `full-kit` skill's folder).
   Never claim a lens was independent when it ran in the same session.
 - **Missing work stays missing.** A lens that could not run is reported as not invoked; a check that
   could not run is UNVERIFIED. Neither supports a positive recommendation.
