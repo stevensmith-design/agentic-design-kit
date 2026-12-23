@@ -12,7 +12,7 @@ description: >
 
 # UI Design Review
 
-DESIGN refers to the project’s design document in Markdown.
+File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension. DESIGN refers to the project’s design document in Markdown.
 
 Read-only quality gate for completed UI. A request to review does not authorize edits, design-doc
 updates, snapshots, candidate logs, or exception entries — this holds even when the user asks you,
@@ -26,13 +26,13 @@ override, if made, is legible rather than self-granted.
 
 ## Required dependencies
 
-- [rules](../ui-design-principles/references/rules.md) is the canonical rulebook. In this edition this
+- `ui-design-principles/references/rules` is the canonical rulebook. In this edition this
   skill reads it there (paths are from this skill's folder) and carries no copy of its own.
 - `validate-tokens` owns deterministic token-relationship checks.
 - If a dependency is unavailable, continue with the evidence available and mark the affected
   checks **[Not assessable]**; do not invent a substitute rule.
 
-**Paths.** This edition has no script paths to resolve: script steps follow [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill). Mark a
+**Paths.** This edition has no script paths to resolve: script steps follow `full-kit/plugin-mode` (full-kit skill). Mark a
 check that could not run `[Not assessable]`; never substitute a rule.
 
 ## Review model
@@ -52,10 +52,10 @@ Every adverse finding states:
 - **Evidence:** `[Verified]`, `[Inferred]`, or `[Not assessable]`
 - **Basis:** the **basis class**, one of six — standard/correctness · project contract ·
   established principle · **platform convention** · heuristic/taste · UX/product hypothesis. This
-  list is canonical in [repair-prescriptions](./references/repair-prescriptions.md) field 5; quote it, do not paraphrase it.
+  list is canonical in `ui-design-review/references/repair-prescriptions` field 5; quote it, do not paraphrase it.
 - **Scope checked:** local instance, shared component, and representative siblings
 - **Repair prescription:** the smallest compatible change, specified implementation-ready per
-  [repair-prescriptions](./references/repair-prescriptions.md). The contract is **eight fields — Cause · Preserve · Change ·
+  `ui-design-review/references/repair-prescriptions`. The contract is **eight fields — Cause · Preserve · Change ·
   Scope · Why · How · Proof · Uncertainty** — and those are the names to use verbatim ("Proof", not
   "acceptance criteria"). Scale to severity per that file's tiers: the full eight for a P0/P1 or
   material failure, a compact cause · change · acceptance check for a minor bounded defect, one line
@@ -72,12 +72,12 @@ UX/product hypotheses are handed off, not presented as UI defects.
 ## Mode routing
 
 - **Visual review:** screenshots, rendered app/HTML, Figma, “review this screen”, sign-off.
-  **Read [visual-checklist](./references/visual-checklist.md) before reviewing.** This is mandatory even for a single
+  **Read `ui-design-review/references/visual-checklist` before reviewing.** This is mandatory even for a single
   screenshot; do not rely on memory or the scanner.
 - **Code review:** PR, diff, component files, automated check. **Read
-  [code-review](./references/code-review.md) and perform the code scan by reading the files.**
+  `ui-design-review/references/code-review` and perform the code scan by reading the files.**
 - **Both available:** run both, reconcile evidence, and issue one verdict.
-- **Either mode:** check against the AI-tell list in [quick-rules](../ui-design-principles/references/quick-rules.md);
+- **Either mode:** check against the AI-tell list in `ui-design-principles/references/quick-rules`;
   a tell stays a finding unless the user allowed it (a `detect-ignore` comment or a note by the model does not).
 - **System-level:** create/extract/audit coherence/drift across the product → `ui-design-system`.
 - **Structural findings:** when the issue is navigation, grouping, labels, information scent, or
@@ -90,11 +90,11 @@ UX/product hypotheses are handed off, not presented as UI defects.
    be rendered, open with a **DEGRADED** banner. Use faithful project fonts; otherwise mark type
    judgments `[Not assessable]`. A face the page itself never loads is not a reviewer's gap but the
    page's defect (`font-not-loaded`): judge the fallback that ships.
-2. Read and execute every required audit in [visual-checklist](./references/visual-checklist.md), beginning with the
+2. Read and execute every required audit in `ui-design-review/references/visual-checklist`, beginning with the
    compact-control geometry audit. A token-validator PASS or scanner PASS is never visual sign-off.
 3. When `tokens.json` exists, run:
 
-   > **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+   > **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
    Fold FAILs into Layer 2. The validator checks the pairs the system *declares*; it cannot see
    the pairs the page *composes*, which is where real failures hide — see the rendered checks
@@ -102,7 +102,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
 4. **Run the rendered checks.** These measure what a stylesheet cannot express and a screenshot
    reliably hides. Both are dependency-free:
 
-   > **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+   > **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
    - *padding* — for any container with a bottom-anchored child (pinned actions, a footer row, a
      meta line pushed down by `margin-block-start: auto`). At page zoom 2px and 30px of bottom
@@ -111,29 +111,29 @@ UX/product hypotheses are handed off, not presented as UI defects.
      label over imagery. Composites to the first opaque layer and reports the worst gradient stop.
 
    For the detector's full static and rendered rule set, run
-   the full kit's `findings` step (see [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill)) — one merged report.
+   the full kit's `findings` step (see `full-kit/plugin-mode` (full-kit skill)) — one merged report.
 
    Exit 1 is a finding. **Exit 2 means no browser was found — that is UNVERIFIED, not a pass.**
-   Say so in the report rather than recording a clean result (see [visual-checklist](./references/visual-checklist.md)
-   §2–3, [rules](../ui-design-principles/references/rules.md) → Optical alignment and Color contrast).
+   Say so in the report rather than recording a clean result (see `ui-design-review/references/visual-checklist`
+   §2–3, `ui-design-principles/references/rules` → Optical alignment and Color contrast).
 5. Inspect relevant states and representative siblings. Never fix one tab, pill, tile, or row in
    isolation without checking the equivalent components around it.
-6. Use the report and verdict rules in [report-and-verdict](./references/report-and-verdict.md).
+6. Use the report and verdict rules in `ui-design-review/references/report-and-verdict`.
 
 ### Non-negotiable visual judgments
 
 The five non-negotiables — hit-target-vs-visible-size, compact-action subordination, ordinary button
 text at 4.5:1 (large-text exception only when size/weight proves it), minimum-sufficient state
-signal, and accessibility-is-not-an-override — lead [visual-checklist](./references/visual-checklist.md) as **section 0
+signal, and accessibility-is-not-an-override — lead `ui-design-review/references/visual-checklist` as **section 0
 (read first)**. A green scanner/validator is never visual sign-off.
 
 ## Code-review procedure
 
-Read [code-review](./references/code-review.md). Run the scanner on the requested scope, then perform its manual
+Read `ui-design-review/references/code-review`. Run the scanner on the requested scope, then perform its manual
 consistency sweep because regex cannot judge dynamic styles, token drift, shared-state divergence,
 visible geometry, or aesthetic coherence.
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 **Exit codes: 0 = pass · 1 = violations · 2 = could not scan.** A `2` means the target is not a git
 repository, or the diff branch does not resolve — the scanner refuses rather than reporting a
@@ -151,7 +151,7 @@ exception to a human to ratify. Tier-2 overrides cannot waive Tier-1 accessibili
 
 ## Verdict rules
 
-Read [report-and-verdict](./references/report-and-verdict.md) and rate Correctness, Consistency, Contextual fitness, and
+Read `ui-design-review/references/report-and-verdict` and rate Correctness, Consistency, Contextual fitness, and
 Craft.
 
 - **SHIP IT:** no material failures; optional notes only.
@@ -222,7 +222,7 @@ When the user says the findings are addressed:
 4. **A fix that introduces a new finding is reported as both**, not netted off. "Resolved, and
    introduced X" is the honest shape; "resolved" alone hides the trade.
 
-Per-finding `Proof` ([repair-prescriptions](./references/repair-prescriptions.md) field 7) covers whether one fix worked.
+Per-finding `Proof` (`ui-design-review/references/repair-prescriptions` field 7) covers whether one fix worked.
 This step covers whether the *screen* is now shippable, which is a different question and the one
 the verdict answers.
 
@@ -259,7 +259,7 @@ diverge when reviewing.
 
 ## Closing step
 
-Read [promote-findings](./references/promote-findings.md) and classify lessons, but keep the review read-only. Propose
+Read `ui-design-review/references/promote-findings` and classify lessons, but keep the review read-only. Propose
 project decisions or generalizable candidates; persist them only with explicit authorization.
 Never self-edit shared rules based on a single review.
 
@@ -267,7 +267,7 @@ Never self-edit shared rules based on a single review.
 
 Any scanner change requires a failing fixture before code and the complete suite:
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 The qualitative cases in the full kit’s decision regression tests must also remain satisfied. The
-rulebook is [rules](../ui-design-principles/references/rules.md), shared with the principles skill.
+rulebook is `ui-design-principles/references/rules`, shared with the principles skill.

@@ -66,7 +66,7 @@ and is itself a finding.
 > by
   > `ui-design-principles` — its six questions are **Purpose · Direction-fit · Systematic ·
   > Still-communicates-without-it · No a11y/hierarchy cost · Legible** (see `ui-design-principles`
-  > [ui-design-principles](../../../ui-design-principles/SKILL.md), "Tier-2 Design decision gates" / [rules](../../../ui-design-principles/references/rules.md) gate question 6). Adjudication uses two
+  > `ui-design-principles`, "Tier-2 Design decision gates" / `ui-design-principles/references/rules` gate question 6). Adjudication uses two
   > gates; authoring a Tier-2 pattern must clear all six. They are complementary, not the same count
   > stated twice.
 - **Review** (the pattern already exists in the target): resolve by **surfacing it to the human** —

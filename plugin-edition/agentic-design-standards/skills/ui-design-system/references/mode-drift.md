@@ -10,9 +10,9 @@ A system exists; verify the code still obeys it.
    the validator diffs the *implementation's* resolved values against `tokens.json` and raises
    `drift/theme-vs-tokens` when the CSS silently disagrees with the tokens — the "green as false
    comfort" case where `tokens.json` validates but the shipped CSS carries different values (see
-   [validator-rationale](./validator-rationale.md)):
+   `ui-design-system/references/validator-rationale`):
 
-   > **Script step, not in this edition:** use the substitution in [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill).
+   > **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
    Without `--theme`, this specific implementation-vs-tokens check is SKIPPED, not passed — say so in
    the report rather than implying the code was checked.
 2. Compare the codebase against the documented tokens:

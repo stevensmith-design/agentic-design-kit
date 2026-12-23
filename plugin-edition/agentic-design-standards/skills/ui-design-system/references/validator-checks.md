@@ -1,6 +1,6 @@
 # Validator computed-relationship catalog
 
-The full list of relationships `validate-tokens` computes. [ui-design-system](../SKILL.md) keeps the invocation
+The full list of relationships `validate-tokens` computes. `ui-design-system` keeps the invocation
 and the one-line caveat; this file is the detail it points at. The validator is **frozen** — its
 behaviour is locked by the full kit test suite; a change lands as a new `pass/` + `fail/`
 fixture pair first, then the code.
@@ -37,11 +37,11 @@ relationships were assessed vs skipped, not just the count.
 It is **project-agnostic** — it flattens whatever schema the project's `tokens.json` uses and reports
 SKIP for any role it cannot resolve rather than guessing. It is deterministic and CI-gradeable, so
 the math costs no prompt load. It **requires only Python 3.x and the standard library** — no
-a full-kit command (see [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill)), no external packages.
+a full-kit command (see `full-kit/plugin-mode` (full-kit skill)), no external packages.
 
 ## What it is not
 
 A PASS means the token *relationships* cohere — it is not visual sign-off. It cannot see layout,
 rhythm, imagery, or whether the aesthetic is any good. It is the floor, not the ceiling; the
-five-question coherence test ([mode-coherence](./mode-coherence.md)) and `ui-design-review` are the judgment
+five-question coherence test (`ui-design-system/references/mode-coherence`) and `ui-design-review` are the judgment
 on top.

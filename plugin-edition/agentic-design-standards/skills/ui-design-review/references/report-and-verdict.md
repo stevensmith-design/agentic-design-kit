@@ -15,9 +15,9 @@
 >
 > ### Failures
 > - **[Rule]:** [Verified/Inferred] observation. **Basis:** class + source. **Scope checked:** ...
->   **Repair:** an implementation-ready prescription per [repair-prescriptions](./repair-prescriptions.md) — Cause,
+>   **Repair:** an implementation-ready prescription per `ui-design-review/references/repair-prescriptions` — Cause,
 >   Preserve, Change, Scope, Why, How, Proof, Uncertainty (the field names in
->   [repair-prescriptions](./repair-prescriptions.md), used verbatim). Scale it to
+>   `ui-design-review/references/repair-prescriptions`, used verbatim). Scale it to
 >   severity (full contract for material failures; compact cause · change · acceptance check for minor;
 >   one line for warnings) and to evidence (exact edits when source exists; bounded candidates + a
 >   selection rule when screenshot-only; a provisional draft when no design system exists).
@@ -35,7 +35,7 @@
 Report all three system layers: rule existence, rule quality, and application. Include measured
 contrast pairs when source colours are known. Do not manufacture exact ratios from compressed
 screenshots. A material failure without a repair prescription at its severity tier is incomplete
-(see [repair-prescriptions](./repair-prescriptions.md)).
+(see `ui-design-review/references/repair-prescriptions`).
 
 ## Verdict calibration
 

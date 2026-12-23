@@ -15,7 +15,7 @@ metadata:
 
 # Design refine
 
-DESIGN refers to the project’s design document in Markdown.
+File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension. DESIGN refers to the project’s design document in Markdown.
 
 One skill, two lanes. The **review lane** is the default and changes nothing. The **edit lane**
 runs only on an explicit go-ahead, in a run nobody locked. Load only what the chosen lane and
@@ -46,35 +46,35 @@ Writes nothing: no source, tokens, `DESIGN`, context files, snapshots, logs or e
 Reading, rendering, temporary screenshots, trying a candidate in a live browser page and
 running the detectors are inspection.
 
-1. **Evaluate** — [evaluate](./references/review/evaluate.md): critique and audit scores from two isolated
+1. **Evaluate** — `design-refine/references/review/evaluate`: critique and audit scores from two isolated
    assessments, design judgement apart from the AI-tell detector.
-2. **Plan a verb** — [verbs](./references/review/verbs.md) for what the verb looks for, then
-   [dry-run-format](./references/review/dry-run-format.md). Every action cites `file:line`.
+2. **Plan a verb** — `design-refine/references/review/verbs` for what the verb looks for, then
+   `design-refine/references/review/dry-run-format`. Every action cites `file:line`.
 3. **Adjudicate** what the detector flagged and what the plan would keep or remove —
-   [adjudication](./references/review/adjudication.md). A pattern you only noticed goes to
+   `design-refine/references/review/adjudication`. A pattern you only noticed goes to
    `/distinctiveness-review`.
-4. **Whole app or several screens** — [whole-app-coverage](./references/review/whole-app-coverage.md); when the core
-   interaction is a model or an AI assistant, [ai-agentic-readiness](./references/review/ai-agentic-readiness.md) as well.
+4. **Whole app or several screens** — `design-refine/references/review/whole-app-coverage`; when the core
+   interaction is a model or an AI assistant, `design-refine/references/review/ai-agentic-readiness` as well.
 
-Then check the report's shape: the full kit's `check-report` step (see [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill)).
+Then check the report's shape: the full kit's `check-report` step (see `full-kit/plugin-mode` (full-kit skill)).
 No product context or no browser: lower the confidence, name what was not assessed, and carry
 on. In this edition judgement and the machine checks run in one session: judgement first, then the
-checks, under the DEGRADED banner ([evaluate](./references/review/evaluate.md)).
+checks, under the DEGRADED banner (`design-refine/references/review/evaluate`).
 Never run a setup step that writes files to fill the gap.
 
 ## Edit lane
 
 First: is this run locked? Then the edit lane is closed — report the plan and stop. Otherwise
-confirm the approved plan (or the explicit request and its scope), read [apply](./references/edit/apply.md),
+confirm the approved plan (or the explicit request and its scope), read `design-refine/references/edit/apply`,
 then the one family file for the verb:
 
 | Family | Verbs | Reference |
 | --- | --- | --- |
-| refine | polish, bolder, quieter, distill, clarify, colorize, typeset, layout, animate, delight, onboard, overdrive | [refine](./references/edit/refine.md) |
-| resilience | harden, adapt, optimize | [harden-adapt-optimize](./references/edit/harden-adapt-optimize.md) |
-| extract | extract | [extract](./references/edit/extract.md) |
+| refine | polish, bolder, quieter, distill, clarify, colorize, typeset, layout, animate, delight, onboard, overdrive | `design-refine/references/edit/refine` |
+| resilience | harden, adapt, optimize | `design-refine/references/edit/harden-adapt-optimize` |
+| extract | extract | `design-refine/references/edit/extract` |
 
-Every edit pass ends with the finish review, [finish-review](./references/review/finish-review.md).
+Every edit pass ends with the finish review, `design-refine/references/review/finish-review`.
 Its `ship` ends the edit pass; it is not a readiness state — only `/design-review` declares READY.
 
 ## Verbs

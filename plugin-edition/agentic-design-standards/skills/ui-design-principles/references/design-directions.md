@@ -5,7 +5,7 @@ styles are being mixed, or an external style recommender is used. It is a select
 a gallery of presets.
 
 For any external *source* supplied as input — a site, screenshot, component library, or found
-design-system file, not only a named style — run [reference-intake](./reference-intake.md) first to record its role and
+design-system file, not only a named style — run `ui-design-principles/references/reference-intake` first to record its role and
 provenance; this reference then classifies and disciplines the style it suggests.
 
 ## Contents
@@ -73,7 +73,7 @@ These are starting hypotheses. A family never overrides product evidence or plat
 
 Treat glass, neumorphic relief, parallax, fullscreen media, and dark mode as effects/modes rather
 than complete directions. Each needs a purpose, fallback, accessibility check, and a documented
-surface or transition role. Read [rules](./rules.md) → **Design decision gates** before using them.
+surface or transition role. Read `ui-design-principles/references/rules` → **Design decision gates** before using them.
 
 ## 4. Composition rules
 

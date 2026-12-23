@@ -1,14 +1,14 @@
 # Motion recipes
 
-Open this at the moment you are building an interaction, the way you open a [rules](./rules.md) section at a
-decision point. [rules](./rules.md) → **Motion** decides *whether* and *how much*; this file is *how*, for the
+Open this at the moment you are building an interaction, the way you open a `ui-design-principles/references/rules` section at a
+decision point. `ui-design-principles/references/rules` → **Motion** decides *whether* and *how much*; this file is *how*, for the
 interactions that recur in every product.
 
 **These are product-UI recipes.** Delight moments, signature motion and brand-voice motion are a
 build decision for the direction in hand (`design-build`), not defaults here.
 
 Every recipe is: **trigger · what changes · duration · easing · the accessibility line**. If a
-recipe is missing, derive it from [rules](./rules.md) → Motion rather than inventing a new timing.
+recipe is missing, derive it from `ui-design-principles/references/rules` → Motion rather than inventing a new timing.
 
 ---
 
@@ -129,7 +129,7 @@ on the callback firing.
 Show the first token as soon as it exists rather than delaying an indicator, and never reserve a
 skeleton sized to a length you cannot predict. Design the reflow so arriving text does not shift what
 is already being read. A two-second response and a forty-second one must both look deliberate.
-(Full rules: [rules](./rules.md) → **AI and agentic interfaces**.)
+(Full rules: `ui-design-principles/references/rules` → **AI and agentic interfaces**.)
 
 ---
 
@@ -147,7 +147,7 @@ Treat any of these as a finding, not a preference:
 - **A celebratory toast for an action whose effect is already visible.**
 - **A cursor follower**, an ambient background gradient shift, or body text revealing on scroll —
   motion with no state behind it.
-- **A library timeline for something a `transition` expresses.** See [rules](./rules.md) → Motion for the
+- **A library timeline for something a `transition` expresses.** See `ui-design-principles/references/rules` → Motion for the
   five cases that actually justify a library, the seven-point implementation contract, and the
   modern-CSS routes (`animation-timeline`, `@starting-style`, View Transitions) that remove the need
   for one.

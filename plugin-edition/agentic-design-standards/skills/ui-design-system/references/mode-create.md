@@ -1,7 +1,7 @@
 # Mode 1 — Create (intent → principles → tokens → relationships)
 
 Greenfield. Build the system in the same order as the four layers (see
-[design-system-layers](./design-system-layers.md)), and do not skip down to token values before the layer above is
+`ui-design-system/references/design-system-layers`), and do not skip down to token values before the layer above is
 decided.
 
 **Direction precedence.** When a human-approved or reference-led direction exists, create the system
@@ -28,9 +28,9 @@ visual direction; then encode and validate its system.
    Define a coherent neutral strategy from the direction and brand. A tinted ramp is one option, not a
    default. Confirm that action colours meet required contrast with their labels.
 4. **Relationships (Layer 4).** Write down why the values cohere, then prove it with the validator
-   (invocation in [ui-design-system](../SKILL.md) — greenfield uses strict mode):
+   (invocation in `ui-design-system` — greenfield uses strict mode):
 
-   > **Script step, not in this edition:** use the substitution in [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill).
+   > **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
    strict mode: the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) must be
    *assessed*, not SKIPped — an unresolved required role FAILs, so a half-populated token file can't

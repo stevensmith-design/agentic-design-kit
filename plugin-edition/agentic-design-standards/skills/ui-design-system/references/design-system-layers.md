@@ -1,7 +1,7 @@
 # The four-layer DESIGN, evidence authority, and the promotion gate
 
-[ui-design-system](../SKILL.md) points here for the structure every mode reads, writes, or verifies. The canonical template
-is [design-system-template](../../ui-design-principles/references/design-system-template.md) (one canonical template; do not copy
+`ui-design-system` points here for the structure every mode reads, writes, or verifies. The canonical template
+is `ui-design-principles/references/design-system-template` (one canonical template; do not copy
 it).
 
 ## The four layers

@@ -7,11 +7,13 @@ metadata:
 
 # full-kit
 
+File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension.
+
 This plugin is the directory edition of Agentic Design Kit: its design standards and reviews.
 The full kit, on GitHub, also runs the design process itself, with scripts this edition can't
 carry. This skill points to it. It never runs those workflows by hand or imitates them.
 
-Other skills here read [plugin-mode](./plugin-mode.md) in this folder: how script steps are done without scripts.
+Other skills here read `full-kit/plugin-mode` in this folder: how script steps are done without scripts.
 
 ## When asked for one of these
 

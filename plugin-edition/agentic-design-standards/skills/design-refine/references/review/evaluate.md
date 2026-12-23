@@ -1,7 +1,7 @@
 # Evaluate — critique and audit
 
 Read-only. The scores here are the kit's own; nothing else defines them. The rules a finding cites
-live in [rules](../../../ui-design-principles/references/rules.md) (open the section by its Contents range) — this
+live in `ui-design-principles/references/rules` (open the section by its Contents range) — this
 file says how to score and report, not what good design is.
 
 ## 1 · Two assessments, kept apart
@@ -15,7 +15,7 @@ findings stops looking for the forty-first problem, which is the one no rule kno
   renders desktop and 375px, plus each state the surface can reach (long, many, empty, loading,
   error), walks the primary task, and returns scores and findings.
 - **Assessment B — machine evidence.** Run separately:
-  the full kit's `findings` step (see [plugin-mode](../../../full-kit/plugin-mode.md) (full-kit skill)) — the page or its
+  the full kit's `findings` step (see `full-kit/plugin-mode` (full-kit skill)) — the page or its
   folder; a page's local linked stylesheets are read with it. Under `/design-review`
   the merged report is handed in (if it was not, run it); it still stays out of assessment A.
 - **Synthesis**, after both. Four lists: **agreement** (both saw
@@ -68,13 +68,13 @@ error rather than reading the screens; many problems exist only between them. Na
 one stalls, and name what is absent that this kind of page is expected to have — where-you-are
 marker, undo or cancel, a reason for a required field, an entry point users look for. Missing
 things are the problems a static look misses most.
-Cognitive load is scored through heuristics 6 and 8; its rules are [rules](../../../ui-design-principles/references/rules.md) → *Cognitive load
+Cognitive load is scored through heuristics 6 and 8; its rules are `ui-design-principles/references/rules` → *Cognitive load
 and interaction density*, and structure belongs to `/ia-review`.
 
 Score whole surfaces. A verb scoped to one section or component carries its dry run and no scores.
 
 Slop and sameness are not scored here — that is `/distinctiveness-review`'s lens. What is
-adjudicated ([adjudication](./adjudication.md)) is every technique the detector flagged and every one the plan
+adjudicated (`design-refine/references/review/adjudication`) is every technique the detector flagged and every one the plan
 would keep or remove, because a dry run has to say which. A pattern you only noticed and do not act
 on goes to `/distinctiveness-review`, not into a verdict here.
 
@@ -136,7 +136,7 @@ as assessed.
 > - **[P1] <title>** — `file:line` · <what, and the rule or measurement behind it>
 >
 > ### Adjudicated flags
-> (the finding format in [adjudication](./adjudication.md))
+> (the finding format in `design-refine/references/review/adjudication`)
 >
 > ### Coverage and limits
 > (screens, widths, states, what was not assessed and the next step for each)
@@ -145,5 +145,5 @@ as assessed.
 > (two or three, from the findings; none run)
 
 A critique-only run omits the Audit section and the reverse; `evaluate` carries both. A verb run
-puts its `### Dry run` section ([dry-run-format](./dry-run-format.md)) after *Findings*, inside this one report. A
-locked run ends with the lock line from [design-refine](../../SKILL.md).
+puts its `### Dry run` section (`design-refine/references/review/dry-run-format`) after *Findings*, inside this one report. A
+locked run ends with the lock line from `design-refine`.

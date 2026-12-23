@@ -47,7 +47,7 @@ evidence accumulates, but it starts lower, moves one level at a time, and the mo
 user rather than a silent change in behaviour. A single control that flips a whole product between
 "off" and "autonomous" is the anti-pattern this replaces.
 
-If the product's core interaction is a model or an AI assistant, also read [rules](./rules.md) →
+If the product's core interaction is a model or an AI assistant, also read `ui-design-principles/references/rules` →
 **AI and agentic interfaces** before designing the flow, and run `ia-review` Mode 3 step 2.5 for the
 structural half — actors, responsibility, persistent objects, handoffs, re-entry and provenance.
 

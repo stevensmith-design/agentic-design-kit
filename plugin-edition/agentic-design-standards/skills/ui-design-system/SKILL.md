@@ -4,7 +4,7 @@ description: >
   Create visual brand/style guidelines, or create, extract, audit and verify a project's design
   system as a whole. Use for a brand guide from a brief or selected direction, greenfield
   DESIGN/tokens, extracting implicit rules from an existing app, diagnosing cross-screen
-  incoherence, checking token relationships, or finding drift from DESIGN/tokens.json.
+  incoherence, checking token relationships, or finding drift from DESIGN and tokens.json.
   Triggers on “set up/extract/audit the design system”, “why does nothing look consistent?”,
   “check for drift”, or a missing system that must be established before substantial UI work.
   System modes run the token validator. Use ui-design-principles to build a screen and
@@ -13,7 +13,7 @@ description: >
 
 # UI Design System
 
-DESIGN refers to the project’s design document in Markdown.
+File references such as `ui-design-principles/references/rules` name a Markdown file under the plugin’s skills folder, without its extension. DESIGN refers to the project’s design document in Markdown.
 
 The system-level skill. `ui-design-principles` guards the making of a screen; `ui-design-review`
 audits a finished screen; **this skill owns the design system the other two depend on** — the
@@ -43,15 +43,15 @@ present), resolves references, classifies colours into roles by name, and comput
 that live *between* tokens — contrast pairs (including the recurring **CTA-label-on-CTA** miss),
 selection ≠ action distance, semantic-colour distinctness, the neutral ramp's hue, the
 background↔card value step, type-scale ratios, elevation monotonicity. The **full computed-check
-catalog, exit codes, and coverage semantics are in [validator-checks](./references/validator-checks.md)**; dated
-per-check provenance is in [validator-rationale](./references/validator-rationale.md).
+catalog, exit codes, and coverage semantics are in `ui-design-system/references/validator-checks`**; dated
+per-check provenance is in `ui-design-system/references/validator-rationale`.
 
-> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
+> **Script step, not in this edition:** use the substitution in `full-kit/plugin-mode` (full-kit skill).
 
 **Caveat.** Preserve the validator's exact verdict: exit 0 may be **PASS WITH WARNINGS**, not clean.
 Name every WARN and SKIP; never reduce the final status to “PASS” from an earlier run. Token
 relationships are not visual sign-off, so run the five-question coherence test
-([mode-coherence](./references/mode-coherence.md)) and `ui-design-review` on top. If it cannot run, report
+(`ui-design-system/references/mode-coherence`) and `ui-design-review` on top. If it cannot run, report
 relationships **UNVERIFIED** — never claim PASS.
 
 ---
@@ -62,24 +62,24 @@ A design system is not a token dump. It is four layers — **Intent · System pr
 component rules · Relationships & rationale** — and the fourth (why the values cohere) is the one that
 usually goes missing, which is why systems drift and feel assembled. Every mode reads, writes, or
 verifies this structure. The full layer table, the **evidence-and-authority order**, and the
-**system-promotion gate** are in **[design-system-layers](./references/design-system-layers.md)**. The canonical template is
-[design-system-template](../ui-design-principles/references/design-system-template.md) (do not copy it).
+**system-promotion gate** are in **`ui-design-system/references/design-system-layers`**. The canonical template is
+`ui-design-principles/references/design-system-template` (do not copy it).
 
 ---
 
 ## Mode detection
 
 Asked to create **visual brand guidelines, a brand style guide or design guidelines** from a brief
-or selected direction? Use [brand-guidelines](./references/brand-guidelines.md). It authors reusable guidance, then
+or selected direction? Use `ui-design-system/references/brand-guidelines`. It authors reusable guidance, then
 uses Create/Extract below when a corresponding implementation system is requested. An existing
 approved brand remains the source; an audit does not authorize rewriting it.
 
 | Mode | Use when | Produces | Steps |
 |------|----------|----------|-------|
-| **Create** | Greenfield. No system yet; establishing one before real UI is built. | A four-layer `DESIGN` + `tokens.json`, validator-green | [mode-create](./references/mode-create.md) |
-| **Extract** | An existing codebase with implicit rules and no (or stale) `DESIGN`. | A `DESIGN` reverse-engineered from real usage + a drift list | [mode-extract](./references/mode-extract.md) |
-| **Coherence audit** | Elements each look fine but the screens feel incoherent, generic, or "assembled." | A coherence verdict across eleven axes + the five-question test | [mode-coherence](./references/mode-coherence.md) |
-| **Drift** | A `DESIGN`/`tokens.json` exists; checking whether shipped UI still matches it. | A drift report: token expected vs value found | [mode-drift](./references/mode-drift.md) |
+| **Create** | Greenfield. No system yet; establishing one before real UI is built. | A four-layer `DESIGN` + `tokens.json`, validator-green | `ui-design-system/references/mode-create` |
+| **Extract** | An existing codebase with implicit rules and no (or stale) `DESIGN`. | A `DESIGN` reverse-engineered from real usage + a drift list | `ui-design-system/references/mode-extract` |
+| **Coherence audit** | Elements each look fine but the screens feel incoherent, generic, or "assembled." | A coherence verdict across eleven axes + the five-question test | `ui-design-system/references/mode-coherence` |
+| **Drift** | A `DESIGN`/`tokens.json` exists; checking whether shipped UI still matches it. | A drift report: token expected vs value found | `ui-design-system/references/mode-drift` |
 
 If unsure between Extract and Coherence audit: Extract when there is no written system to compare
 against (you are *establishing* the baseline); Coherence audit when a system exists (or you just
@@ -90,17 +90,17 @@ extracted one) and the question is whether it *hangs together*.
 grouping, labels) → `ia-review`.
 
 **Adopting an external or newly created component** into the shared system →
-[component-integration](./references/component-integration.md) (tiered A/B/C). A candidate that introduces a second idiom, a
+`ui-design-system/references/component-integration` (tiered A/B/C). A candidate that introduces a second idiom, a
 parallel token system, or a conflicting state model must not be promoted until reconciled.
 
 **Specifying a reusable or consequential component** →
-[component-spec-template](./references/component-spec-template.md). Use it when variants, states, adaptive behaviour, content
+`ui-design-system/references/component-spec-template`. Use it when variants, states, adaptive behaviour, content
 or accessibility need a durable cross-team contract. Keep simple wrappers in code and keep the
 project's component index compact; the specification exists to prevent divergent interpretation,
 not to document every prop twice.
 
 For system work, load only the mode reference the request needs; run the validator and read
-[design-system-layers](./references/design-system-layers.md). A visual-guide-only task does not require invented tokens.
+`ui-design-system/references/design-system-layers`. A visual-guide-only task does not require invented tokens.
 
 ---
 
@@ -114,10 +114,10 @@ unreviewed edit there spreads a mistake everywhere — **log candidates, never s
 Applying that rule:
 
 - **Project decisions** (a token, a DESIGN rule, a scan-exception) → propose the exact change, run
-  the system-promotion gate ([design-system-layers](./references/design-system-layers.md)), and apply only when the task
+  the system-promotion gate (`ui-design-system/references/design-system-layers`), and apply only when the task
   authorizes system updates or the user approves it. Record a change log only when persistence is
   authorized.
-- **A generalizable rule** for shared [rules](../ui-design-principles/references/rules.md), **or** a new mechanical check for the code scan /
+- **A generalizable rule** for shared `ui-design-principles/references/rules`, **or** a new mechanical check for the code scan /
   `validate-tokens` → propose a candidate for the project's configured review candidate log (if
   one exists). Do not assume a `docs/` path or persist during an audit without authorization. A
   validator check is promoted only after its `pass/` + `fail/` fixtures pass, exactly like a code scan

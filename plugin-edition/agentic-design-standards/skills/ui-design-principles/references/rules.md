@@ -2,7 +2,7 @@
 
 Shared reference for `ui-design-principles` and `ui-design-review`. In this edition it holds the
 three decision tiers (quality requirements, design decision gates, AI-tell risk indicators); the
-design standards are indexed in [quick-rules](./quick-rules.md). Nothing here is banned absolutely except the Tier-1 quality requirements;
+design standards are indexed in `ui-design-principles/references/quick-rules`. Nothing here is banned absolutely except the Tier-1 quality requirements;
 everything else earns its place through legible, systematic reasoning. Both skills load this file.
 
 <!-- In this edition this is the only copy: ui-design-review reads it here, from its sibling skill. -->
@@ -19,7 +19,7 @@ In this edition the file is short enough to read whole.
 - [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable
 - [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning
 - [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur
-- [Design standards](#design-standards): not in this edition; indexed in [quick-rules](./quick-rules.md)
+- [Design standards](#design-standards): not in this edition; indexed in `ui-design-principles/references/quick-rules`
 
 ---
 
@@ -111,7 +111,7 @@ it is the finding, not a reason to wait for proof of failure.** An unexplained i
 to remove-or-justify; a justified, documented, systematic one is a design decision. Consistency
 alone does not clear the gate — a repeated decorative gesture is systematic *decoration* (see the
 "What does NOT count as justification" list under *Decision tiers and the override process* → this
-file's adjudication guidance, mirrored in [adjudication](../../design-refine/references/review/adjudication.md)).
+file's adjudication guidance, mirrored in `design-refine/references/review/adjudication`).
 (Formerly "default bans.")
 
 **Reviewer stance — assess the reasoning, both directions:**
@@ -179,7 +179,7 @@ of a prior decision resolves as "no": ship the default, keep the pattern as a pr
 restores the hard-ban's friction at the point of *shipping* while keeping the escape hatch at the
 point of *proposing* — good design surfaces as a reviewable proposal instead of being silently
 dropped, and the model cannot self-authorize the pattern into the code. (The review-side mirror of
-this resolution is in [adjudication](../../design-refine/references/review/adjudication.md) → NEEDS INTENT.)
+this resolution is in `design-refine/references/review/adjudication` → NEEDS INTENT.)
 
 ### Decision gates for the recurring five
 
@@ -330,6 +330,6 @@ on a sales page are not tells.
 Not in this edition: the plugin directory limits how much text a plugin can carry. Every
 standard (the four registers, surfaces and elevation, colour, typography, contrast, tap targets,
 buttons, forms, spacing, behaviour and recovery, AI and agentic interfaces, copy, motion, platform
-notes and the rest) is indexed rule by rule, with its numbers, in [quick-rules](./quick-rules.md). Where a skill
-names one of those sections here, the lines for it in [quick-rules](./quick-rules.md) are the rule. The full text
+notes and the rest) is indexed rule by rule, with its numbers, in `ui-design-principles/references/quick-rules`. Where a skill
+names one of those sections here, the lines for it in `ui-design-principles/references/quick-rules` are the rule. The full text
 is part of the full kit (see the `full-kit` skill).

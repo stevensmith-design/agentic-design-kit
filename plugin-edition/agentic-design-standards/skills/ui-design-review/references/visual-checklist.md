@@ -1,6 +1,6 @@
 # Visual review checklist
 
-Read this file for every visual review, including a single screenshot. [rules](../../ui-design-principles/references/rules.md) is canonical;
+Read this file for every visual review, including a single screenshot. `ui-design-principles/references/rules` is canonical;
 open only the named sections needed to adjudicate a finding. **A token-validator PASS or scanner
 PASS is never visual sign-off — a green scan is not approval.**
 
@@ -59,7 +59,7 @@ design verdict.
 - Visual ranking matches importance; one dominant action per decision context.
 - Repeated secondary actions remain subordinate; low-frequency/destructive actions are not louder
   than the content they operate on.
-- Run the page-level hierarchy inventory from [rules](../../ui-design-principles/references/rules.md): rank action/content roles, verify the
+- Run the page-level hierarchy inventory from `ui-design-principles/references/rules`: rank action/content roles, verify the
   first reading path with a squint/blur check, and re-check in grayscale. Component consistency
   means family resemblance plus role distinction, not equal prominence.
 - Audit alignment lines and gutters at every nesting level: page edge, section heading, card/list
@@ -86,7 +86,7 @@ design verdict.
   blind to the pairs the page **composes**. Measure composited contrast on the render as well —
   ink on an accent card, translucent text over a gradient, any label over imagery. Composite to
   the first opaque layer and take the **worst gradient stop**:
-  the full kit's `measure-contrast` step (see [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill)). Exit 2 is
+  the full kit's `measure-contrast` step (see `full-kit/plugin-mode` (full-kit skill)). Exit 2 is
   UNVERIFIED, not a pass.
 - Audit palette permission: every non-neutral hue must serve brand/action, brand-derived support,
   semantic state, or data/category distinction. A tokenized colour is not automatically coherent;
@@ -144,13 +144,13 @@ systematic, communicates without the effect, preserves accessibility/hierarchy, 
 documented. A Tier-2 pattern is **presumed a defect** — the design carries the burden of a
 documented, functional reason; "I couldn't find a reason to keep it" resolves to *remove*, not
 *leave*. Consistency/polish/positional-only meaning do **not** clear the gate (see
-[adjudication](../../design-refine/references/review/adjudication.md) → "What does NOT count as justification"). Multiple
+`design-refine/references/review/adjudication` → "What does NOT count as justification"). Multiple
 unrelated generic patterns can form an “assembled, not designed” finding; one isolated pattern is
 still presumed-defect until the design justifies it, though a single tell is usually only a prompt
 to inspect the rest.
 
 When a named visual style or Material system is claimed, read the applicable
-[design-directions](../../ui-design-principles/references/design-directions.md) or [material-3](../../ui-design-principles/references/material-3.md) reference. Verify the
+`ui-design-principles/references/design-directions` or `ui-design-principles/references/material-3` reference. Verify the
 claim as a system: type, shape, surface, icon, imagery, motion, component behavior, and non-default
 states. Do not approve a Material claim from rounded shapes/elevation alone, or a named style from a
 hero while mundane product screens speak a different language.
@@ -159,7 +159,7 @@ hero while mundane product screens speak a different language.
 
 **Run this only when the product's core interaction is a model producing output or an AI assistant acting
 for the user.** Skip it entirely otherwise and say so in the coverage record. The rules live in
-[rules](../../ui-design-principles/references/rules.md) → **AI and agentic interfaces**; what follows is this skill's own lens on them —
+`ui-design-principles/references/rules` → **AI and agentic interfaces**; what follows is this skill's own lens on them —
 *rendered evidence*, not a restatement of the rules. The other reviewers examine the same domain
 through theirs, and their findings are expected to differ rather than agree.
 

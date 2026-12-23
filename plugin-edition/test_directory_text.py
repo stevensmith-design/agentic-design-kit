@@ -26,7 +26,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_local_reference(self):
         text = build.directory_markdown(self.root, self.page, 'Read `apply.md` first.')
-        self.assertEqual(text, 'Read [apply](./apply.md) first.')
+        self.assertEqual(text, 'Read `design-refine/references/edit/apply` first.')
         self.assertFalse(build.update_errors(self.root, self.page, text))
 
     def test_design_values(self):
