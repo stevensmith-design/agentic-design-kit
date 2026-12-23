@@ -14,6 +14,8 @@ metadata:
 
 # Distinctiveness review
 
+DESIGN refers to the project’s design document in Markdown.
+
 A read-only lens with one question: **was this page made for its brief, or could it be anyone's?**
 It judges slop and sameness. Correctness on the rendered screen is `/ui-design-review`'s;
 whole-product resilience is `/design-refine`'s.
@@ -22,7 +24,7 @@ whole-product resilience is `/design-refine`'s.
 
 Also invoked by `/direction-study` for every rendered proof in a completed comparison, independently
 of reference-similarity review. Early previews carry no recommendation or completed-review claim.
-Verify sources and execution via `../design-build/references/skill-invocation.md`. Receive the
+Verify sources and execution via [skill-invocation](../design-build/references/skill-invocation.md). Receive the
 original brief, actual references, provisional contract and render. Do not receive builder preference or
 another reviewer's conclusions. In this edition it runs in the same session: write the first-pass
 judgement before reading any other lens's report, and label the pass as degraded isolation. Dated human study approval authorizes traits without a production system.
@@ -43,13 +45,13 @@ not have is NOT ASSESSABLE, never CLEAR.
 After that first-pass judgement, take the machine findings from `/design-review` if available or run
 them (`<ui-design-review-path>` resolves as in that skill):
 
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
 
 - A rule owned by `detect`, `browser`, `scan` or `tokens` in `scripts/detect/registry.tsv` is
   **not re-judged** here; its slop findings are evidence for the sameness read. Check the render
-  against every id in the AI-tell list (`ui-design-principles/references/quick-rules.md`): one you
+  against every id in the AI-tell list ([quick-rules](../ui-design-principles/references/quick-rules.md)): one you
   can see that no rule caught goes under evidence as `missed: <rule>`, a detector gap, not a verdict.
-- If `findings.mjs` printed an **UNVERIFIED** banner, put it at the top of your report. A pass
+- If the AI-tell detector printed an **UNVERIFIED** banner, put it at the top of your report. A pass
   that did not run is not a clean pass.
 - Detector output can confirm, challenge or add to the first-pass judgement. It does not define the
   page's intended aesthetic and does not replace visual inspection.
@@ -69,7 +71,7 @@ evidence, not direction. Name each surface's visitor mode: Persuade, Operate or 
 
 ## 3 · Adjudicate every judgement gate
 
-The gates and the verdict rules are in `references/gates.md`. Every gate gets a row, CLEAR and
+The gates and the verdict rules are in [gates](./references/gates.md). Every gate gets a row, CLEAR and
 NOT ASSESSABLE included: a gate with no row did not run. The AI-product gates apply only when the
 product's core interaction is a model or an AI assistant.
 
@@ -85,9 +87,9 @@ finding that outranks every row. Do not propose a look.
 
 ## 5 · Report
 
-Use the format at the end of `references/gates.md`, then check its shape:
+Use the format at the end of [gates](./references/gates.md), then check its shape:
 
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
 
 It catches skipped gates, verdicts that owe a reason or a question, and an unverified pass
 reported as clean. It cannot tell whether a verdict is right.
@@ -100,5 +102,5 @@ disagreements go to a person, and the three reports are never merged into one li
 
 ## What this is not
 
-Not a fix: read-only, no edits, no `DESIGN.md` exceptions written to clear a finding. Not a
+Not a fix: read-only, no edits, no `DESIGN` exceptions written to clear a finding. Not a
 direction source: it asks whether the page has a point of view, and never supplies one.

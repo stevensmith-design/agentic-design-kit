@@ -1,7 +1,7 @@
 # Judgement gates
 
 The gates no script can decide. Each id matches a row with owner `judgement` in
-`ui-design-review/scripts/detect/registry.tsv`, one to one (`tests/run.sh` enforces it). A row
+`ui-design-review/scripts/detect/registry.tsv`, one to one (the full kit test suite enforces it). A row
 owned by `detect`, `browser`, `scan` or `tokens` is machine evidence: read it, never re-judge it
 here.
 
@@ -101,30 +101,28 @@ avoid it, not the licence to reuse it.
 
 ## Report
 
-```markdown
-## distinctiveness-review · <target>
-
-UNVERIFIED — …            ← copied verbatim from findings.mjs when a pass did not run; else omit
-Direction source: <brief | supplied direction | approved system | none> — <one line>
-Surfaces: <surface → Persuade | Operate | Read>
-AI product: <yes | no>
-Machine evidence: static <ran, N findings | unverified | n/a> · browser <…> · scan.sh <…>
-- <rule> ×N — <file:line, …>        ← slop-type machine findings, listed, not re-judged
-
-### Judgement gates
-
-| Gate | Verdict | Where | Reason |
-| --- | --- | --- | --- |
-| `generic-page-shape` | CONFIRMED SLOP | index.html:14–212 | <what was seen; the brief line it ignores> |
-| `centred-hero` | CLEAR | — | — |
-
-### Sameness read
-
-<Could this page be swapped for the default page of its category without anyone noticing? Name
-the one thing that belongs only to this brief, or say there is none. No proposed look.>
-```
+> ## distinctiveness-review · <target>
+>
+> UNVERIFIED — …            ← copied verbatim from the AI-tell detector when a pass did not run; else omit
+> Direction source: <brief | supplied direction | approved system | none> — <one line>
+> Surfaces: <surface → Persuade | Operate | Read>
+> AI product: <yes | no>
+> Machine evidence: static <ran, N findings | unverified | n/a> · browser <…> · code scan <…>
+> - <rule> ×N — <file:line, …>        ← slop-type machine findings, listed, not re-judged
+>
+> ### Judgement gates
+>
+> | Gate | Verdict | Where | Reason |
+> | --- | --- | --- | --- |
+> | `generic-page-shape` | CONFIRMED SLOP | index.html:14–212 | <what was seen; the brief line it ignores> |
+> | `centred-hero` | CLEAR | — | — |
+>
+> ### Sameness read
+>
+> <Could this page be swapped for the default page of its category without anyone noticing? Name
+> the one thing that belongs only to this brief, or say there is none. No proposed look.>
 
 Every gate gets a row, the AI-product gates only when `AI product: yes`. `Where` is a file and
 line range or a rendered region; it may be `—` only for CLEAR. A fix, where one is offered, names
 the defect and the brief or contract line it breaks — never a theme, starter, palette, structure
-family or signature look. `scripts/check-report.mjs <report.md>` checks the shape.
+family or signature look. Check the shape against the report template above.

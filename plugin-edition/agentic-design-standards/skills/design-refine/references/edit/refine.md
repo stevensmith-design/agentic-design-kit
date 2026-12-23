@@ -1,8 +1,8 @@
 # Refine verbs — applying an approved plan
 
 **Precondition: an unlocked run and an approved plan.** A locked run never opens this file; if it
-has, stop and report the plan instead. `apply.md` comes first; this file adds what each verb must
-watch while it edits. The rules themselves stay in `ui-design-principles/references/rules.md`.
+has, stop and report the plan instead. [apply](./apply.md) comes first; this file adds what each verb must
+watch while it edits. The rules themselves stay in [rules](../../../ui-design-principles/references/rules.md).
 
 ## polish
 
@@ -42,7 +42,7 @@ scale; after the edit, run the squint test again on the render.
 ## animate, delight
 
 Every motion gets its reduced-motion form in the same edit. Durations and easing come from the
-system's motion tokens (or `rules.md` → *Motion* when there are none). **delight:** only the
+system's motion tokens (or [rules](../../../ui-design-principles/references/rules.md) → *Motion* when there are none). **delight:** only the
 moments the plan named; nothing added on the critical path.
 
 ## onboard

@@ -1,14 +1,14 @@
 # Motion recipes
 
-Open this at the moment you are building an interaction, the way you open a `rules.md` section at a
-decision point. `rules.md` → **Motion** decides *whether* and *how much*; this file is *how*, for the
+Open this at the moment you are building an interaction, the way you open a [rules](./rules.md) section at a
+decision point. [rules](./rules.md) → **Motion** decides *whether* and *how much*; this file is *how*, for the
 interactions that recur in every product.
 
 **These are product-UI recipes.** Delight moments, signature motion and brand-voice motion are a
 build decision for the direction in hand (`design-build`), not defaults here.
 
 Every recipe is: **trigger · what changes · duration · easing · the accessibility line**. If a
-recipe is missing, derive it from `rules.md` → Motion rather than inventing a new timing.
+recipe is missing, derive it from [rules](./rules.md) → Motion rather than inventing a new timing.
 
 ---
 
@@ -87,7 +87,7 @@ sideways (tabs are peer views, not places).
 
 ### Number tick
 Trigger: data resolved. Count 0 → value over 400ms with easing applied to the **value**, not the
-element. Format with `Intl.NumberFormat`. **A11y:** announce the final value once via `aria-live`,
+element. Format with the locale-aware NumberFormat API. **A11y:** announce the final value once via `aria-live`,
 never every tick. Reduced motion: show the final value immediately.
 
 ### Copy to clipboard
@@ -129,7 +129,7 @@ on the callback firing.
 Show the first token as soon as it exists rather than delaying an indicator, and never reserve a
 skeleton sized to a length you cannot predict. Design the reflow so arriving text does not shift what
 is already being read. A two-second response and a forty-second one must both look deliberate.
-(Full rules: `rules.md` → **AI and agentic interfaces**.)
+(Full rules: [rules](./rules.md) → **AI and agentic interfaces**.)
 
 ---
 
@@ -147,7 +147,7 @@ Treat any of these as a finding, not a preference:
 - **A celebratory toast for an action whose effect is already visible.**
 - **A cursor follower**, an ambient background gradient shift, or body text revealing on scroll —
   motion with no state behind it.
-- **A library timeline for something a `transition` expresses.** See `rules.md` → Motion for the
+- **A library timeline for something a `transition` expresses.** See [rules](./rules.md) → Motion for the
   five cases that actually justify a library, the seven-point implementation contract, and the
   modern-CSS routes (`animation-timeline`, `@starting-style`, View Transitions) that remove the need
   for one.

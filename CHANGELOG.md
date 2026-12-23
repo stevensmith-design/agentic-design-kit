@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Plugin edition 2.1.7: no code blocks (CSS examples become tables, report templates are
+  quoted), bundled file references become checked relative links, and file names that can read
+  as web addresses are reworded. The build fails on a code block or an unresolved reference.
 - AI-tell coverage: new checks for hard offset shadows, tilted sticker labels, hover that shifts
   layout, cramped padding, values outside `tokens.json`, and one-word stragglers and stub heading
   lines (rendered); missed variants and Tailwind/JSX forms of existing checks now caught, each with

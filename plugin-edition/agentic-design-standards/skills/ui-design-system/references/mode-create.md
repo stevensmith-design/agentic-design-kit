@@ -1,7 +1,7 @@
 # Mode 1 — Create (intent → principles → tokens → relationships)
 
 Greenfield. Build the system in the same order as the four layers (see
-`references/design-system-layers.md`), and do not skip down to token values before the layer above is
+[design-system-layers](./design-system-layers.md)), and do not skip down to token values before the layer above is
 decided.
 
 **Direction precedence.** When a human-approved or reference-led direction exists, create the system
@@ -23,14 +23,14 @@ visual direction; then encode and validate its system.
    translucency or light),
    elevation-by-role, and motion character. These are the rules the tokens will instantiate.
 3. **Tokens (Layer 3).** Fill `tokens.json` from `ui-design-principles/references/tokens-template.json`
-   (its key names are the ones `validate-tokens.py` resolves) and the DESIGN.md token sections from
+   (its key names are the ones `validate-tokens` resolves) and the DESIGN token sections from
    the template.
    Define a coherent neutral strategy from the direction and brand. A tinted ramp is one option, not a
    default. Confirm that action colours meet required contrast with their labels.
 4. **Relationships (Layer 4).** Write down why the values cohere, then prove it with the validator
-   (invocation in SKILL.md — greenfield uses strict mode):
+   (invocation in [ui-design-system](../SKILL.md) — greenfield uses strict mode):
 
-   > **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+   > **Script step, not in this edition:** use the substitution in [plugin-mode](../../full-kit/plugin-mode.md) (full-kit skill).
 
    strict mode: the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) must be
    *assessed*, not SKIPped — an unresolved required role FAILs, so a half-populated token file can't
@@ -44,16 +44,16 @@ visual direction; then encode and validate its system.
 
 ## Required output sections
 
-A Create run outputs: (1) the four-layer `DESIGN.md`, (2) `tokens.json` mirroring Layer 3 1:1,
+A Create run outputs: (1) the four-layer `DESIGN`, (2) `tokens.json` mirroring Layer 3 1:1,
 (3) the **final** validator summary with its exact PASS / PASS WITH WARNINGS / FAIL verdict, counts,
 WARNs and SKIPs, and (4) the Layer-4 relationship record (which pairs were checked and why they
 hold). A greenfield Create run with an unresolved WARN, a missing Layer-4 record, or no final
 strict mode run is incomplete.
 
 **Page-scoped Create.** With no existing system, a single page or post gets a short page-scoped
-`DESIGN.md` + `tokens.json`. It fills the four layers briefly: intent, colour/type/spacing
+`DESIGN` + `tokens.json`. It fills the four layers briefly: intent, colour/type/spacing
 principles, the tokens used, and the key relationships (contrast pairs, signature device). Skip
-component sections the page doesn't have. Aim for under about 100 lines of DESIGN.md. The required
+component sections the page doesn't have. Aim for under about 100 lines of DESIGN. The required
 outputs and the final strict mode run above still apply.
 
 ### Worked example — a filled Layer-4 entry
@@ -61,16 +61,14 @@ outputs and the final strict mode run above still apply.
 Illustrative verification only; its palette, separation and ramp choices are not defaults for another
 project.
 
-```
-## Layer 4 — Relationships & rationale
-
-- Body-on-canvas: ink #1A2422 on canvas #F7F9F8 = 13.1:1 (AA/AAA). Checked.
-- CTA-label-on-CTA: white #FFFFFF on primary #0E7C66 = 4.9:1 (AA for normal text). Checked —
-  this is the pair that most often fails; primary was chosen for this ratio before anything else.
-- Value step: card #FFFFFF vs canvas #F7F9F8 = 1.06 (within 1.05–1.12). Separation is by value
-  step, not shadow — matches the "calm, flat" intent.
-- Selection ≠ action: selected fill #E3EFEC vs primary #0E7C66 — deltaE 41 plus a 2px inset ring,
-  so selection never reads as the CTA even in grayscale.
-- Neutral ramp: derived from brand hue 168° at 4% chroma — tinted, not dead-gray, not off-hue.
-- Override log: none yet. (Any Tier-2 pattern added later lands here with its six-gate reasoning.)
-```
+> ## Layer 4 — Relationships & rationale
+>
+> - Body-on-canvas: ink #1A2422 on canvas #F7F9F8 = 13.1:1 (AA/AAA). Checked.
+> - CTA-label-on-CTA: white #FFFFFF on primary #0E7C66 = 4.9:1 (AA for normal text). Checked —
+>   this is the pair that most often fails; primary was chosen for this ratio before anything else.
+> - Value step: card #FFFFFF vs canvas #F7F9F8 = 1.06 (within 1.05–1.12). Separation is by value
+>   step, not shadow — matches the "calm, flat" intent.
+> - Selection ≠ action: selected fill #E3EFEC vs primary #0E7C66 — deltaE 41 plus a 2px inset ring,
+>   so selection never reads as the CTA even in grayscale.
+> - Neutral ramp: derived from brand hue 168° at 4% chroma — tinted, not dead-gray, not off-hue.
+> - Override log: none yet. (Any Tier-2 pattern added later lands here with its six-gate reasoning.)

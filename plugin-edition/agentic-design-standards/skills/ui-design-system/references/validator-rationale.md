@@ -1,7 +1,7 @@
 # Validator provenance & rationale
 
 Calibration rationale for individual validator checks. The authoritative inline copies remain as comments
-in `scripts/validate-tokens.py` next to the code they explain (that is where a maintainer editing the
+in `validate-tokens` next to the code they explain (that is where a maintainer editing the
 check will see them); this file collects them in one place so the reasoning is legible without
 reading the script. When a check's rationale changes, update both.
 

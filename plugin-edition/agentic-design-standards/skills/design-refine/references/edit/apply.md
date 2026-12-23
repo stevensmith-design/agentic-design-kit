@@ -12,7 +12,7 @@ stylesheet or component) is in scope only when the plan names it.
 
 ## 2 · System first
 
-Read `DESIGN.md`, the tokens and the components in use before the first edit. Reuse what exists;
+Read `DESIGN`, the tokens and the components in use before the first edit. Reuse what exists;
 a second implementation of an existing component is the defect this kit cares most about. **Never
 edit the contract:** a needed token or rule change is a stop, recorded for the person, not a
 workaround with a literal.
@@ -31,7 +31,7 @@ family file for the verb says what to watch for while editing.
 ## 5 · Verify — you have not finished until you have looked
 
 Render what changed: desktop and 375px, light and dark where the system has both, and every state
-the plan touched. Then re-run the floor on the changed files — `findings.mjs`, `scan.sh`, and the
+the plan touched. Then re-run the floor on the changed files — the AI-tell detector, the code scan, and the
 token validator when tokens are involved. **The floor that counts is the one after the last
 edit;** an earlier run describes a file that no longer exists.
 
@@ -51,7 +51,7 @@ Verification fails closed. Do not ignore browser/protocol exceptions or call an 
 it exists and changed state. Back/Forward evidence must leave the state and restore it through a
 supported browser-history operation; URL re-entry must prove refresh, copied URL in a new browser tab
 and new-tab restoration. For 200% zoom/reflow use browser-native zoom or a documented half-width
-CSS-viewport equivalent—never `body.style.zoom`—and record the method. Measure rendered contrast
+CSS-viewport equivalent—never CSS zoom on the page body—and record the method. Measure rendered contrast
 or preserve UNVERIFIED. Target receipts measure visible controls at the critical widths and zoom,
 and explicitly exclude hidden controls rather than recording unexplained `0×0` targets.
 
@@ -61,14 +61,14 @@ is not a heading selector, and a record-title check names its selector. Pass the
 to token drift validation so drift cannot become SKIP merely because implementation was omitted.
 
 Finish with a contract-drift sweep. When a repair changes an implementation choice described by an
-artifact-local `DESIGN.md`, token or component spec, update that in-scope local document in the same
+artifact-local `DESIGN`, token or component spec, update that in-scope local document in the same
 pass or revert the implementation. Compare all three to the frozen direction as well; repair may not
 silently replace a committed duration or behavior. A shared contract still requires separate authorization.
 
 ## 6 · Finish review
 
 Run the finish review on the plan, the diff, the labelled captures, matching source manifest and
-floor output, following `../review/finish-review.md`. Then:
+floor output, following [finish-review](../review/finish-review.md). Then:
 
 - **ship** — the pass ends; report.
 - **fix** — one more pass on the listed items only, re-verify, one more finish review. Still not

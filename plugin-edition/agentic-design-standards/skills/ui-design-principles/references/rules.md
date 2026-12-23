@@ -2,7 +2,7 @@
 
 Shared reference for `ui-design-principles` and `ui-design-review`. In this edition it holds the
 three decision tiers (quality requirements, design decision gates, AI-tell risk indicators); the
-design standards are indexed in `quick-rules.md`. Nothing here is banned absolutely except the Tier-1 quality requirements;
+design standards are indexed in [quick-rules](./quick-rules.md). Nothing here is banned absolutely except the Tier-1 quality requirements;
 everything else earns its place through legible, systematic reasoning. Both skills load this file.
 
 <!-- In this edition this is the only copy: ui-design-review reads it here, from its sibling skill. -->
@@ -19,7 +19,7 @@ In this edition the file is short enough to read whole.
 - [Quality requirements](#quality-requirements) — correctness and completeness, non-negotiable
 - [Design decision gates](#design-decision-gates) — patterns that must earn their place with legible, systematic reasoning
 - [AI-tell risk indicators](#ai-tell-risk-indicators) — scrutiny triggers, not automatic failures; weight rises when several co-occur
-- [Design standards](#design-standards): not in this edition; indexed in `quick-rules.md`
+- [Design standards](#design-standards): not in this edition; indexed in [quick-rules](./quick-rules.md)
 
 ---
 
@@ -57,7 +57,7 @@ they're forbidden, but because their unexplained use signals no decision was mad
    grayscale / removal).
 5. **No accessibility or hierarchy cost** — it doesn't break contrast, tap targets, or the reading
    order.
-6. **Legible** — the reasoning is written where a reviewer can find it (`DESIGN.md` override log),
+6. **Legible** — the reasoning is written where a reviewer can find it (`DESIGN` override log),
    not carried in the author's head, and applied where an existing brand/product language already
    points. Legibility requires the decision to **pre-date** the use: an override entry created in
    the *same* change that introduces the pattern is self-justification, not legibility — and is
@@ -67,19 +67,18 @@ they're forbidden, but because their unexplained use signals no decision was mad
 understand why this button has a gradient" is a failed review regardless of the gradient's quality.
 Some treatments also carry a cultural tax: guilt-by-association from AI-era overuse, so the intent
 must be strong enough to outweigh the association *and* legible enough that the design itself
-communicates it. A pattern that clears the six questions and is logged in `DESIGN.md` is a design
+communicates it. A pattern that clears the six questions and is logged in `DESIGN` is a design
 decision; the same pattern dropped in unexplained is a tell.
 
 - **Legitimate:** a brand whose identity IS a warm cream palette uses a warm canvas, logged in
-  `DESIGN.md`. Purpose, direction-fit, systematic, legible — it clears the gate.
+  `DESIGN`. Purpose, direction-fit, systematic, legible — it clears the gate.
 - **Illegitimate:** the model self-decides a gradient button "looks better here." No purpose, no
   system, nothing written — the gate exists for exactly this.
 
 **Tier 3 — AI-tell risk indicators.** Assemblies and co-occurrences that are *scrutiny triggers, not
 failures on their own* (centered-hero assembly, icon-tile feature-card grids, badge-above-H1, stat
 banner rows). One in isolation may be fine; several together is strong evidence the screen was
-assembled from defaults rather than designed. Raise scrutiny as they stack — see the [AI-tell risk
-indicators](#ai-tell-risk-indicators) tier.
+assembled from defaults rather than designed. Raise scrutiny as they stack — see the [AI-tell risk indicators](#ai-tell-risk-indicators) tier.
 
 ---
 
@@ -107,19 +106,19 @@ row below names a pattern and its usual failure. Read it as a **gate, not a ban 
 default is closed**: the pattern is *presumed a defect*, and becomes available only to a design that
 actively runs it through the six gate questions (Purpose · Direction-fit · Systematic ·
 Still-communicates-without-it · No a11y/hierarchy cost · Legible) *and logs the decision in*
-`DESIGN.md`. The reviewer assesses whether that documented reasoning exists and holds; **absence of
+`DESIGN`. The reviewer assesses whether that documented reasoning exists and holds; **absence of
 it is the finding, not a reason to wait for proof of failure.** An unexplained instance is a defect
 to remove-or-justify; a justified, documented, systematic one is a design decision. Consistency
 alone does not clear the gate — a repeated decorative gesture is systematic *decoration* (see the
 "What does NOT count as justification" list under *Decision tiers and the override process* → this
-file's adjudication guidance, mirrored in `design-refine/references/review/adjudication.md`).
+file's adjudication guidance, mirrored in [adjudication](../../design-refine/references/review/adjudication.md)).
 (Formerly "default bans.")
 
 **Reviewer stance — assess the reasoning, both directions:**
 
-- ✗ *"Gradient on the primary button. No entry in DESIGN.md, used on one button only, no stated
+- ✗ *"Gradient on the primary button. No entry in DESIGN, used on one button only, no stated
   purpose — the gate isn't cleared. Finding: reads as decoration/AI-default."*
-- ✓ *"Gradient on the onboarding hero. DESIGN.md logs it: brand palette, immersive surface, 2 stops
+- ✓ *"Gradient on the onboarding hero. DESIGN logs it: brand palette, immersive surface, 2 stops
   within 40° hue, one direction system-wide, hierarchy survives grayscale. Gate cleared — no
   issue."*
 
@@ -130,7 +129,7 @@ never "failure: gradient found."
 
 For `/direction-study` proofs, the dated human reference-intake answer is the authority for
 approved Tier-2 traits. Record the trait, scope, purpose and answer in the study brief and link it
-from the provisional contract; no production `DESIGN.md`, tokens or scan exception is required.
+from the provisional contract; no production `DESIGN`, tokens or scan exception is required.
 The human may approve in the current session before proof-building. This is not model-authored
 self-authorization. Pending or declined traits are not silently implemented or silently removed;
 settle the conflict with the person before proposing the affected direction.
@@ -147,7 +146,7 @@ absence of a named pattern establishes quality. Production authoring below resum
 
 When *authoring* a Tier-2 gated pattern (the recurring five — gradient, elevation shadow,
 glass/blur, oversized radius, dark theme — plus colored side-stripe borders and tinted shadows),
-"propose" does **not** mean "implement the gated form and write its authorizing `DESIGN.md` entry in
+"propose" does **not** mean "implement the gated form and write its authorizing `DESIGN` entry in
 the same change." That is self-authored justification, and self-authored justification is not
 legibility (gate question 6). Instead:
 
@@ -156,7 +155,7 @@ legibility (gate question 6). Instead:
   · Direction-fit · Systematic · Still-communicates-without-it · No a11y/hierarchy cost · Legible),
   for a human to ratify.
 
-**A `DESIGN.md` the model wrote is a proposal, not an authority.** The gate asks whether a decision
+**A `DESIGN` the model wrote is a proposal, not an authority.** The gate asks whether a decision
 was made and logged; it cannot distinguish a human's decision from the model's own output written
 down in the same session. When the system file was authored (or materially extended) by the model in
 this session, it does not carry authority over that session's own gated choices — citing it is the
@@ -168,19 +167,19 @@ consequences:
 - **The system itself is reviewable.** A design system can be internally coherent, cleanly
   documented, consistently applied — and made of unexamined defaults. Coherence checks measure
   agreement between tokens; they say nothing about whether the tokens were chosen. When a defect
-  traces back to a value in `DESIGN.md`, the finding is against the *system*, not just the screen,
+  traces back to a value in `DESIGN`, the finding is against the *system*, not just the screen,
   and "the system says so" is the thing being questioned rather than the answer.
 
 This generalises beyond the recurring five to any gated choice the model both made and documented —
 type stack, display scale, spacing rhythm, canvas colour.
 
 The gated form ships only after **(a)** a human ratifies the proposal, or **(b)** a **pre-existing**
-`DESIGN.md` override entry (resolved through `scan-exceptions.conf`) already authorizes it. Absence
+`DESIGN` override entry (resolved through `scan-exceptions.conf`) already authorizes it. Absence
 of a prior decision resolves as "no": ship the default, keep the pattern as a proposal. This
 restores the hard-ban's friction at the point of *shipping* while keeping the escape hatch at the
 point of *proposing* — good design surfaces as a reviewable proposal instead of being silently
 dropped, and the model cannot self-authorize the pattern into the code. (The review-side mirror of
-this resolution is in `design-refine/references/review/adjudication.md` → NEEDS INTENT.)
+this resolution is in [adjudication](../../design-refine/references/review/adjudication.md) → NEEDS INTENT.)
 
 ### Decision gates for the recurring five
 
@@ -189,24 +188,24 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 
 | Pattern | Passes the gate when… | Fails when… |
 |---------|----------------------|-------------|
-| **Gradient** (button/surface) | Documented in DESIGN.md: named surfaces, 2–3 stops within ~90° hue (or single-hue), one direction system-wide, hierarchy survives grayscale, no contrast interference. The one button gradient is the same-hue ≤5% lightness light-cue applied to *every* primary. | No DESIGN.md entry; per-element; two distant hues through gray; hierarchy leans on it; on chrome/text. |
+| **Gradient** (button/surface) | Documented in DESIGN: named surfaces, 2–3 stops within ~90° hue (or single-hue), one direction system-wide, hierarchy survives grayscale, no contrast interference. The one button gradient is the same-hue ≤5% lightness light-cue applied to *every* primary. | No DESIGN entry; per-element; two distant hues through gray; hierarchy leans on it; on chrome/text. |
 | **Shadow** for elevation | Neutral (near-black), role-based from the `--elev` ramp, positive y-offset, spent only where the element floats/is tappable (elevation-by-role). | Brand-tinted or glow; offsetless `0 0`; on a static data card; eye-tuned per element. |
 | **Glass / blur** | On native chrome that overlays *scrolling* content (nav/tab bar, sheet) — one place, justified by the overlay relationship. | On resting content cards/panels as a default surface treatment; more than the one justified instance. |
 | **Oversized radius** (>16px) | A committed soft/playful **mobile** direction sets 20–24px as one named token, and every nested radius derives concentrically (inner = outer − gap). | Ad-hoc large radius; mixed radii; nesting that ignores the concentric rule. |
-| **Dark theme** | A system feature paired with light, or a committed aesthetic direction in DESIGN.md; contrast re-checked on the dark surface; accents desaturated. | Dark-by-default "because it looks premium"; medium-grey body text failing AA; no light pair. |
+| **Dark theme** | A system feature paired with light, or a committed aesthetic direction in DESIGN; contrast re-checked on the dark surface; accents desaturated. | Dark-by-default "because it looks premium"; medium-grey body text failing AA; no light pair. |
 
 ### Visual
 
 | Default-off pattern | Why | Fix (or the gate it must clear) |
 |-----|-----|-----|
-| **Gradient buttons / interactive elements** | Single most recognizable AI-design tell. Adds false depth with no meaning. | Flat solid color from the semantic color system. Exception: a same-hue vertical gradient of ≤ ~5% lightness on a primary button is a light-source cue (top lighter — see Shadows), not decoration. Commit it in DESIGN.md and apply it to every primary. |
+| **Gradient buttons / interactive elements** | Single most recognizable AI-design tell. Adds false depth with no meaning. | Flat solid color from the semantic color system. Exception: a same-hue vertical gradient of ≤ ~5% lightness on a primary button is a light-source cue (top lighter — see Shadows), not decoration. Commit it in DESIGN and apply it to every primary. |
 | **Gradient text** | `background-clip: text` + gradient. Decorative, never meaningful. | Solid color — emphasize with weight or size instead |
 | **Colored side-stripe borders** | `border-left/right` as a colored accent on cards, lists, callouts. Always a shortcut. | Full border, background tint, leading icon, or nothing |
 | **Decorative accent border / stripe / top-bar** | A coloured top-bar, side-stripe, or accent border on a card or section that **encodes no data** — presumed decorative by default. Hierarchy and order are carried by structure, weight, or surface, not an applied accent. "The three phases each get a coloured bar" does **not** justify it: consistency is systematic decoration, and encoding only *position* (leftmost = phase 1) is not encoding meaning. Clears the gate only when the colour maps to a **real documented status/category** (not mere order) and is logged. If the colour comes from the semantic/index ramp, it is a Tier-1 semantic-palette leak, not this gate. | Carry order/hierarchy with structure, weight, spacing, or surface; drop the accent, or map it to a real status and log it |
 | **Ghost-card pattern** | `border: 1px solid` AND `box-shadow` with blur ≥ 16px on the same element. Looks unresolved. | Pick one: solid border, OR shadow ≤ 8px blur |
-| **Border radius ≥ 24px on cards / containers** | Ad-hoc oversized radius reads as AI default. The deeper tell is incoherence: mixed radii, or nesting that ignores geometry. | Cards top out at 16px by default. A soft/playful **mobile** aesthetic commitment may set 20–24px as the system value — one named token, committed in DESIGN.md (Habee-class apps do this). Every nested radius then follows the concentric-radius rule (see Border radius scale). |
-| **Warm/cream/sand backgrounds as unmotivated default** | Token names like `--paper`, `--cream`, `--sand`, `--bone`, `--linen` are tells in themselves. The ban is on warm tints unrelated to the brand — not on warmth. | Derive the canvas from the brand hue at 2–5% saturation (see Choosing the canvas). A warm canvas is legitimate exactly when the brand is warm (Habee: yellow brand → warm neutral canvas) and it's committed in DESIGN.md. Saturation above ~8% reads as "cream paper" regardless of motivation. |
-| **Purple gradient on white / violet as the default accent** | The single most clichéd AI color scheme. Violet, indigo or lavender is what the model reaches for when no brand colour is given. | Take the accent from the brand hue. With no brand colour, take it from the subject (its materials, place or product) and log the reason in DESIGN.md. Violet only when the brand is violet |
+| **Border radius ≥ 24px on cards / containers** | Ad-hoc oversized radius reads as AI default. The deeper tell is incoherence: mixed radii, or nesting that ignores geometry. | Cards top out at 16px by default. A soft/playful **mobile** aesthetic commitment may set 20–24px as the system value — one named token, committed in DESIGN (Habee-class apps do this). Every nested radius then follows the concentric-radius rule (see Border radius scale). |
+| **Warm/cream/sand backgrounds as unmotivated default** | Token names like `--paper`, `--cream`, `--sand`, `--bone`, `--linen` are tells in themselves. The ban is on warm tints unrelated to the brand — not on warmth. | Derive the canvas from the brand hue at 2–5% saturation (see Choosing the canvas). A warm canvas is legitimate exactly when the brand is warm (Habee: yellow brand → warm neutral canvas) and it's committed in DESIGN. Saturation above ~8% reads as "cream paper" regardless of motivation. |
+| **Purple gradient on white / violet as the default accent** | The single most clichéd AI color scheme. Violet, indigo or lavender is what the model reaches for when no brand colour is given. | Take the accent from the brand hue. With no brand colour, take it from the subject (its materials, place or product) and log the reason in DESIGN. Violet only when the brand is violet |
 | **Glassmorphism as decoration** | Blurs and glass cards as default surface treatment. | Purposeful only — one element maximum, justified by context |
 | **Generic feature-card template** | The icon-tile + heading + blurb card, ×3–6, is the universal AI template. The tell is the template — and screens mixing 4+ card treatments — not repetition itself. | Design one strong card primitive and repeat it consistently (repetition of a considered primitive is a signature, not a tell), or use a non-card pattern. Never the icon/heading/blurb template; never 4+ different card treatments on one screen. |
 | **Nested cards** | Cards inside cards. No cost function for visual weight. | Flatten with spacing, typography, and dividers |
@@ -219,7 +218,7 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 | **Decorative stripe / grid backgrounds** | Diagonal stripes or CSS grid overlays as texture. | Plain surface, product structure, or real assets |
 | **Radial glow orbs / dark aurora background** | Radial gradients behind hero content. Learned as "premium dark mode" without purpose. | Plain dark surface, or a purposeful background image |
 | **Neon / high-chroma palette on dark surface** | 5+ high-chroma accent colors on a dark background. Dribbble "modern SaaS" by reflex. | One saturated accent maximum; all others from the semantic role system |
-| **Emoji as system / chrome icons** | Core UI elements (buttons, nav, notifications) use emoji. Chrome must stay visually distinct from content — when the content itself is emoji or emoji-labelled categories, emoji chrome destroys the distinction entirely. | SVG icon set throughout system chrome. Emoji in content and section labels is a legitimate JP consumer-app convention when it's a documented system (one emoji per category, logged in DESIGN.md) — never in buttons, nav, or notifications. |
+| **Emoji as system / chrome icons** | Core UI elements (buttons, nav, notifications) use emoji. Chrome must stay visually distinct from content — when the content itself is emoji or emoji-labelled categories, emoji chrome destroys the distinction entirely. | SVG icon set throughout system chrome. Emoji in content and section labels is a legitimate JP consumer-app convention when it's a documented system (one emoji per category, logged in DESIGN) — never in buttons, nav, or notifications. |
 | **Status dots on every item** | Colored dots on every list item with no semantic system. | Dots only where real status exists; use a label if the state isn't obvious from color |
 | **Rainbow side tabs / multicolored card accents** | Multiple competing accent colors on adjacent card borders. No color budget. | One brand accent; semantic colors only (success/warning/error); never decorative |
 | **Oversized italic serif hero headline** | A frequently repeated generic landing-page treatment when unrelated to the brand or content. | Set it roman, choose a product-specific display treatment, or document why it fits |
@@ -231,10 +230,10 @@ questions below are how the reviewer (and the author) tell a decision from a ref
 | **Gradient or glow layer as the page/app background** | A `linear/radial-gradient` body background, or fixed "ambient" glow blobs behind content, is the light-mode twin of the banned dark-aurora orbs. Behind a card it destroys the value step. | One flat solid canvas colour. Separation comes from the surface system, not the background. |
 | **Brand-tinted or coloured shadows for elevation** | Teal/purple-tinted `box-shadow`, or `glow` tokens used to lift elements, reads as decoration not depth — and at low opacity it's invisible, so nothing separates. | Neutral near-black shadow (`rgba(17,24,22,…)`). Glows are never an elevation tool. |
 | **Pill badge directly above the hero H1** | The "✨ Now with AI" chip stacked over a centered headline — a near-universal slop marker. | Cut it, or fold the message into the headline or subhead |
-| **Eyebrow / kicker / mono-cap label directly above the hero H1** | The *text* twin of the badge above — same slot, same job, and it survives every other rule in this file because they are all scoped to **repetition**. "Eyebrow on *every* section" and the Tier-3 co-occurrence count both permit a single instance, and the hero is where that allowance invariably gets spent. Scoped here to the hero specifically: an eyebrow above the hero H1 is **presumed decorative regardless of whether it repeats**. | Fold the message into the headline or the subhead, or cut it. It clears the gate only through Tier 2 with a stated purpose logged in `DESIGN.md` — and *"it labels the section"* is not a purpose when the H1 directly below already names it. A named brand system that uses kickers deliberately and systematically can still clear this; what changes is that the hero instance is no longer the free one. Where a kicker does clear the gate, it stacks vertically above the heading — never tag-left / heading-right. |
+| **Eyebrow / kicker / mono-cap label directly above the hero H1** | The *text* twin of the badge above — same slot, same job, and it survives every other rule in this file because they are all scoped to **repetition**. "Eyebrow on *every* section" and the Tier-3 co-occurrence count both permit a single instance, and the hero is where that allowance invariably gets spent. Scoped here to the hero specifically: an eyebrow above the hero H1 is **presumed decorative regardless of whether it repeats**. | Fold the message into the headline or the subhead, or cut it. It clears the gate only through Tier 2 with a stated purpose logged in `DESIGN` — and *"it labels the section"* is not a purpose when the H1 directly below already names it. A named brand system that uses kickers deliberately and systematically can still clear this; what changes is that the hero instance is no longer the free one. Where a kicker does clear the gate, it stacks vertically above the heading — never tag-left / heading-right. |
 | **Stat banner row** | 3–4 big numbers with labels in a horizontal band, used as decorative scaffold. | Put each number in the sentence it proves. A row only of plain facts the brief gives (a price, the hours, a count) |
 | **Permanent dark theme as unmotivated default** | Dark-by-default used as atmosphere without product/platform rationale, often with weak secondary-text contrast. | Treat dark mode as a system feature or committed aesthetic direction, and verify every contrast relationship |
-| **The default SaaS nav bar** | Wordmark hard-left · 3–5 inline text links centred or right-grouped · a CTA button hard-right · full viewport width · sticky · white background · 1px hairline border-bottom. The most-recognised navigation fingerprint, emitted by default because nearly every SaaS site in the training data shipped it. Its failure is that it is **genre-blind**: the identical shape lands on a wedding photographer's portfolio, a bakery, a B2B dashboard and a manifesto. When the nav cannot tell you what kind of product you are on, the page was templated rather than designed. A minimal two-link version of it is the weakest case of all. | Decide the navigation archetype deliberately and record it in `DESIGN.md` (see Platform notes → Page navigation (web)). Alternatives that are equally standard and not fingerprints: a detached floating pill, a masthead, a side rail, an edge-aligned minimal bar, a command-palette-first nav, a banner-plus-retract. Reach for the bare wordmark-plus-two-links shape only when the page genuinely has two destinations. A dense, deliberately-composed marketing bar (wordmark · 4–6 centred links · CTA) is a legitimate archetype — what is presumed a defect is the *unexamined reflex*, not the shape's existence. |
+| **The default SaaS nav bar** | Wordmark hard-left · 3–5 inline text links centred or right-grouped · a CTA button hard-right · full viewport width · sticky · white background · 1px hairline border-bottom. The most-recognised navigation fingerprint, emitted by default because nearly every SaaS site in the training data shipped it. Its failure is that it is **genre-blind**: the identical shape lands on a wedding photographer's portfolio, a bakery, a B2B dashboard and a manifesto. When the nav cannot tell you what kind of product you are on, the page was templated rather than designed. A minimal two-link version of it is the weakest case of all. | Decide the navigation archetype deliberately and record it in `DESIGN` (see Platform notes → Page navigation (web)). Alternatives that are equally standard and not fingerprints: a detached floating pill, a masthead, a side rail, an edge-aligned minimal bar, a command-palette-first nav, a banner-plus-retract. Reach for the bare wordmark-plus-two-links shape only when the page genuinely has two destinations. A dense, deliberately-composed marketing bar (wordmark · 4–6 centred links · CTA) is a legitimate archetype — what is presumed a defect is the *unexamined reflex*, not the shape's existence. |
 | **Centered-hero assembly** | Badge + centered H1 in a generic sans + two-button pair: the complete AI landing-page template, even when each part passes individually. | Break the assembly: asymmetric layout, product-first hero, or a real screenshot as the anchor |
 
 ### Motion
@@ -297,8 +296,7 @@ and warrant the first-principles question: *was this designed, or assembled?* Th
 "remove the gradient" — it's "break the assembly": introduce asymmetry, lead with the product,
 anchor on a real screenshot, cut the scaffold.
 
-The individual patterns keep their detailed rows under [Design decision
-gates](#design-decision-gates) (each still has its own gate); this tier is about what their
+The individual patterns keep their detailed rows under [Design decision gates](#design-decision-gates) (each still has its own gate); this tier is about what their
 **combination** signals.
 
 **Substitutes.** A ban without a positive move leaves a gap, and the model fills it with the
@@ -332,6 +330,6 @@ on a sales page are not tells.
 Not in this edition: the plugin directory limits how much text a plugin can carry. Every
 standard (the four registers, surfaces and elevation, colour, typography, contrast, tap targets,
 buttons, forms, spacing, behaviour and recovery, AI and agentic interfaces, copy, motion, platform
-notes and the rest) is indexed rule by rule, with its numbers, in `quick-rules.md`. Where a skill
-names one of those sections here, the lines for it in `quick-rules.md` are the rule. The full text
+notes and the rest) is indexed rule by rule, with its numbers, in [quick-rules](./quick-rules.md). Where a skill
+names one of those sections here, the lines for it in [quick-rules](./quick-rules.md) are the rule. The full text
 is part of the full kit (see the `full-kit` skill).

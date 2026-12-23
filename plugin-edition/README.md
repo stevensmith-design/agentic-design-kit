@@ -4,6 +4,7 @@
 `overlay/_manifest.json`. It is generated: never edit it by hand. Change the kit's skills or `overlay/`, then rebuild.
 
 ```
+python3 plugin-edition/test_directory_text.py  # local reference and formatting checks
 python3 plugin-edition/build.py           # rebuild plugin-edition/<name>/
 python3 plugin-edition/build.py --check   # fail if it is out of date
 claude plugin validate plugin-edition/<name>
@@ -51,8 +52,13 @@ better reviews). Everyday words the check matches, such as UI "settings" screens
 - Fails on a file type the directory refuses, an image other than the icon, more than 500 KiB of
   text, download or install wording the directory's safety scan may flag, or a personal path.
 
-The edition is close to the limit (about 8 KiB spare). A skill that grows may need something moved
-out; the build says when.
+The directory update check can flag harmless filenames as addresses. The build renders bundled
+Markdown references as plain relative links and checks that each file exists in the package.
+It quotes report templates and turns CSS examples into tables. DESIGN and BRAND denote the
+project’s Markdown documents. The kit’s own files keep their original names and examples.
+
+The build reports the remaining space. Its checks approximate the update notice. Only the
+directory can confirm acceptance.
 
 ## Submitting
 

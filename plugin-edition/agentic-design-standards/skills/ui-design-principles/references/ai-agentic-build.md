@@ -47,18 +47,16 @@ evidence accumulates, but it starts lower, moves one level at a time, and the mo
 user rather than a silent change in behaviour. A single control that flips a whole product between
 "off" and "autonomous" is the anti-pattern this replaces.
 
-If the product's core interaction is a model or an AI assistant, also read `references/rules.md` →
+If the product's core interaction is a model or an AI assistant, also read [rules](./rules.md) →
 **AI and agentic interfaces** before designing the flow, and run `ia-review` Mode 3 step 2.5 for the
 structural half — actors, responsibility, persistent objects, handoffs, re-entry and provenance.
 
 **Example output:**
-```
-Purpose: B2B dashboard for ops teams. Users scan status across 20+ items and act on exceptions fast.
-Platform: Web.
-Register: Operate — design serves the task, not the brand.
-Aesthetic: Dense and utilitarian — information-first, tight spacing, no decoration.
-Differentiation: Status communicated by a left-aligned color ramp (not icons), so exceptions surface in peripheral vision without scanning each row.
-Outcome: Ops leads clear the exception queue in one pass instead of re-scanning it twice a shift.
-Trade-off: We accept lower first-run comprehension to get scanning speed for daily users.
-Human control: Acknowledging and escalating an exception stays manual — it is auditable and reaches on-call.
-```
+> Purpose: B2B dashboard for ops teams. Users scan status across 20+ items and act on exceptions fast.
+> Platform: Web.
+> Register: Operate — design serves the task, not the brand.
+> Aesthetic: Dense and utilitarian — information-first, tight spacing, no decoration.
+> Differentiation: Status communicated by a left-aligned color ramp (not icons), so exceptions surface in peripheral vision without scanning each row.
+> Outcome: Ops leads clear the exception queue in one pass instead of re-scanning it twice a shift.
+> Trade-off: We accept lower first-run comprehension to get scanning speed for daily users.
+> Human control: Acknowledging and escalating an exception stays manual — it is auditable and reaches on-call.

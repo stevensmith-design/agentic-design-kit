@@ -7,6 +7,8 @@ metadata:
 
 # design-review
 
+DESIGN refers to the project’s design document in Markdown. BRAND refers to its brand guidelines in Markdown.
+
 Run this in a context that did not build the artifact whenever possible. A fresh reviewer sees the
 work more clearly and preserves the separation between making and judging.
 
@@ -17,7 +19,7 @@ The lenses:
 - `/ui-design-review` is the rules and implementation lens;
 - `/ia-review` is conditional on navigation, grouping, labels or hierarchy being material.
 
-For every lens and repair handoff, follow `../design-build/references/skill-invocation.md`:
+For every lens and repair handoff, follow [skill-invocation](../design-build/references/skill-invocation.md):
 invoke each skill natively and report completed evidence.
 Listing or reading a lens never counts as running it. If a required workflow cannot execute,
 report `REVIEWED` with the missing lens; readiness remains forbidden.
@@ -55,9 +57,7 @@ lens's conclusions before it writes its own.
    audit capabilities without edit authority; it assesses polish, hierarchy, typography, layout,
    interaction, resilience and whole-product fit.
 4. **`/ia-review`** — only when navigation, grouping, labels or hierarchy are material.
-5. **Reference resonance and similarity** — for reference-led or reference-directed work, run
-   `direction-study/references/similarity-review.md` after the independent lenses. Its reviewer sees
-   the rendered result and the original references directly.
+5. **Reference resonance and similarity** — for reference-led work, record the similarity review as not run. It requires the full kit.
 
 If a required lens cannot run, name it as not invoked. Reading a skill or running one of its scripts is
 not invoking the lens.
@@ -72,7 +72,7 @@ the subjective decision to the person. A disagreement is evidence, not a pipelin
 Now run objective checks. This placement is deliberate: detectors and provenance validate the design
 after initial visual exploration and independent critique; they do not frame the aesthetic read.
 
-> **Script step, not in this edition:** use the substitution in `plugin-mode.md` (in the `full-kit` skill's folder).
+> **Script step, not in this edition:** use the substitution in [plugin-mode](../full-kit/plugin-mode.md) (full-kit skill).
 
 Use the static result even when a browser pass is unavailable, and preserve every `WARN`, `SKIP` and
 `UNVERIFIED` label. When build records exist, run their integrity check. A variation/distance check is
@@ -92,7 +92,7 @@ design; it does not select a style retroactively.
 
 ## 5 · Check product consistency
 
-Read the applicable `BRAND.md`, `DESIGN.md`, tokens, components, patterns and shipped surfaces. Confirm
+Read the applicable `BRAND`, `DESIGN`, tokens, components, patterns and shipped surfaces. Confirm
 that the work reuses components, follows accepted brand/system decisions and remains coherent with the
 product. Surface conflicts with accessibility or strong practice; do not silently rewrite a contract.
 
