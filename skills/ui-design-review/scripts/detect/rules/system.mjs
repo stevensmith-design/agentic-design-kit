@@ -75,10 +75,18 @@ const inlineLiteral = {
       for (const d of parseDecls(el.attrs.style, el.line)) {
         if (colourTokens.length && COLOUR_PROP.test(d.prop)) {
           const lit = literalColours(d.value);
-          if (lit.length) report({ line: el.line, message: `Inline style ${d.prop}: ${lit[0].src} — the page has colour tokens.` });
+          if (lit.length) {
+            const t = colourTokens.find((x) => same(x.c, lit[0]));
+            report({ line: el.line, message: t
+              ? `Inline style ${d.prop}: ${lit[0].src} is the value of ${t.name}: use the token, var(${t.name}).`
+              : `Inline style ${d.prop}: ${lit[0].src} is outside the design system (not one of the page's colour tokens): pick the role's token, or ask the user to approve a new one.` });
+          }
         }
         if (fontTokens.length && d.prop === 'font-family' && firstFamily(d.value)) {
-          report({ line: el.line, message: `Inline style font-family: ${d.value} — the page has font tokens.` });
+          const t = fontTokens.find((x) => x.f === firstFamily(d.value));
+          report({ line: el.line, message: t
+            ? `Inline style font-family: "${t.f}" is the value of ${t.name}: use the token, var(${t.name}).`
+            : `Inline style font-family: ${d.value} is outside the design system (not one of the page's font tokens): pick the font token, or ask the user to approve a new family.` });
         }
       }
     }
@@ -90,13 +98,13 @@ const inlineLiteral = {
         if (COLOUR_PROP.test(d.prop)) {
           for (const c of literalColours(d.value)) {
             const t = colourTokens.find((x) => same(x.c, c));
-            if (t) { report({ line: d.line, file: r.file, message: `${c.src} is the value of ${t.name}; use var(${t.name}).` }); break; }
+            if (t) { report({ line: d.line, file: r.file, message: `${c.src} is the value of ${t.name}: use the token, var(${t.name}).` }); break; }
           }
         }
         if (d.prop === 'font-family' && !/var\(/.test(d.value)) {
           const f = firstFamily(d.value);
           const t = f && fontTokens.find((x) => x.f === f);
-          if (t) report({ line: d.line, file: r.file, message: `"${f}" is the value of ${t.name}; use var(${t.name}).` });
+          if (t) report({ line: d.line, file: r.file, message: `"${f}" is the value of ${t.name}: use the token, var(${t.name}).` });
         }
       }
     }
@@ -122,13 +130,13 @@ const colorOutside = outside('color-outside-system', 'A component colour that is
     if (!set.colors.length || !COLOUR_PROP.test(prop)) return null;
     const allowed = set.colors.map(parseColor).filter(Boolean);
     const bad = literalColours(v).find((c) => !allowed.some((a) => same(a, c)));
-    return bad ? `${prop}: ${bad.src} is not a colour token` : null;
+    return bad ? `${prop}: ${bad.src} is outside the design system (not a colour token)` : null;
   });
 const fontOutside = outside('font-outside-system', 'A font family that is not one of the project\'s font tokens.',
   'Use the font token; add a new family to tokens.json first if the system really needs it.', (set, prop, v) => {
     if (!set.fonts.length || prop !== 'font-family') return null;
     const f = (firstFamily(v) || '').toLowerCase();
-    return f && !GENERIC.test(f) && !set.fonts.includes(f) ? `font-family "${f}" is not a font token` : null;
+    return f && !GENERIC.test(f) && !set.fonts.includes(f) ? `font-family "${f}" is outside the design system (not a font token)` : null;
   });
 const radiusOutside = outside('radius-outside-system', 'A corner radius that is not on the project\'s radius scale.',
   'Use the nearest radius token; add the value to the scale in tokens.json first if it is genuinely needed.', (set, prop, v) => {
@@ -136,7 +144,7 @@ const radiusOutside = outside('radius-outside-system', 'A corner radius that is 
     for (const part of v.split(/[\s/]+/)) {
       const px = literalPx(part);
       if (px == null || px === 0 || px >= 999) continue;
-      if (!set.radii.some((r) => Math.abs(r - px) <= 0.5)) return `border-radius ${part} is off the radius scale (${set.radii.join(', ')}px)`;
+      if (!set.radii.some((r) => Math.abs(r - px) <= 0.5)) return `border-radius ${part} is outside the design system (off the radius scale: ${set.radii.join(', ')}px)`;
     }
     return null;
   });

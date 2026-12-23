@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-22T19:22:09Z",
+  "generated": "2026-12-23T02:12:36Z",
   "provenance": "SHA-256 snapshot of the canonical agentic-design-kit workflow sources",
   "skills": {
     "brand-to-system": {
@@ -632,8 +632,8 @@
       }
     },
     "ui-design-review": {
-      "fileCount": 444,
-      "rollup": "0024c2c8eee9574d5efd90a8a3349814df16a88fcf1043c3cff032352ea56dcd",
+      "fileCount": 445,
+      "rollup": "637279a7e85039673ce2836ce27181898ae8af9f0627431530b2cfea68758e6e",
       "files": {
         "SKILL.md": "8f1e1009bef2065cf0ceabac417ed0d555e0eff8f81edbd8fd433d4aa07afcb7",
         "evals/evals.json": "3c10774e5c67bd862bce8d74475ed967f07e2ca34c7860c4853a2b3b7c67e43a",
@@ -674,7 +674,7 @@
         "scripts/detect/rules/imagery.mjs": "29d4bf692600fd7d7df4d5f3a986a5e1381369bfea4f3a13ccea64c7201c1cc9",
         "scripts/detect/rules/layout.mjs": "d70f2fedfe42e4b4501796e5961f75736e81c3ff31a9e758d12a99cbda9a1a2b",
         "scripts/detect/rules/motion.mjs": "7fb2f489f50b32c3fff839a06d00b0fd56fcd21b60f6de39950496516c654c21",
-        "scripts/detect/rules/system.mjs": "59ba933a59c4f7fc9737eacbafd1ad57b692eb332f48a15df4c3176fc11850c9",
+        "scripts/detect/rules/system.mjs": "e0acdbbdd6cbc466f84d716c9989d79cbbca940d6e59db52eb1cf6b3675056e5",
         "scripts/detect/rules/typography.mjs": "2a3917d367610c9a0b55e288584870f8033e8f04a4f536d6dfbb622f91da3964",
         "scripts/detect/rules/visual.mjs": "a5b7686488ef81cfa9f30763e6b6b80ab9cabe2a7ca162171a83ec6f1707cb44",
         "scripts/detect/tests/browser.mjs": "667f50517e98f4db4b2af6a841c424a58c24435dfad60141fe79eafef76e30fd",
@@ -828,7 +828,7 @@
         "scripts/detect/tests/flag/border-accent-on-rounded--frame.html": "0eb07b7700ba172aa04c483292ecc0d9fc9b6a2acdc5688f56742c4164f9e608",
         "scripts/detect/tests/flag/border-accent-on-rounded.html": "aa8260d04dcce309b50983ee98041cff5918983c08922ef0a907e0778e73855c",
         "scripts/detect/tests/flag/buried-raster.css": "63145e15c93056c030635c5cbae7b2b8ada4e53f8e36448f8f8360aa01ef81f5",
-        "scripts/detect/tests/flag/color-outside-system/page.html": "dfd3c6b6199fb02e8d5c90a8326e3bb6596b9015e97123156ce2dde50363bf92",
+        "scripts/detect/tests/flag/color-outside-system/page.html": "b8298c27f1cef48df9973c17aa90660d778c13ce3487e1d46b0501b24c281667",
         "scripts/detect/tests/flag/color-outside-system/tokens.json": "250950c5b910a8392b3d46af467c6f9feeedd779bec94302eee27860ef8b34af",
         "scripts/detect/tests/flag/cramped-padding.html": "6af33f26a87b240bf16ebdbe69165d3ec985cbab6b35b3ae5e7bacdffedf65d9",
         "scripts/detect/tests/flag/crushed-tracking--short-heading.html": "8573f79f2c3fbea0009cd0f848813fdca70dc2f8f654ea12bf7969e671c69182",
@@ -840,7 +840,7 @@
         "scripts/detect/tests/flag/flat-type-hierarchy--one-size.html": "d7b4a94dd888d4702791d2b07b7e325270717b6ace4df9c41d0f2a2ff29c70ef",
         "scripts/detect/tests/flag/flat-type-hierarchy.html": "5e07c8acfab59e0c945e27d5e94bd374dec1dfdbd18c73bb8944650a254fb543",
         "scripts/detect/tests/flag/focus-ring-fades.css": "84531cd707124cf03a265d2f1c2b5280f2cb6fdd975071ca8ef840b9000fd83c",
-        "scripts/detect/tests/flag/font-outside-system/page.html": "b081d68da18b9a6b07ff1a53cceb9dfbd19780a9363bf1b393d56bbbd4697d1b",
+        "scripts/detect/tests/flag/font-outside-system/page.html": "a4c1f661a49a36a5a423d8e5ec93eeb64270750b4621244cc42a925a89a29cf8",
         "scripts/detect/tests/flag/font-outside-system/tokens.json": "250950c5b910a8392b3d46af467c6f9feeedd779bec94302eee27860ef8b34af",
         "scripts/detect/tests/flag/font-size-outside-ramp--design-md/DESIGN.md": "ef2c053024e2a1e6968c4baf52f34378b2a108069861ff9ac7c4b8d5314d0267",
         "scripts/detect/tests/flag/font-size-outside-ramp--design-md/index.html": "ffe969e33b1442edeaa5bcd3718a5e2e0fcaaeb2ef69b64ab0d4d2575ac46b1f",
@@ -863,7 +863,8 @@
         "scripts/detect/tests/flag/image-grid-bare-1fr.html": "2afb3b2f5050c7c5b8e8b2606ace0babbbbe3d84bd820d36a3696f996f1ca306",
         "scripts/detect/tests/flag/inline-colour-or-font--component.css": "374496b96cf9455e8df122febc4dc7ea6f572f49ad813f75582fdc03e17debb8",
         "scripts/detect/tests/flag/inline-colour-or-font--font.css": "4d2f1967a4702ba044e11b62959117beb92d427dd7c1c25739761626ce0055c6",
-        "scripts/detect/tests/flag/inline-colour-or-font.html": "1f6d17a2edcb8efb4d8c6e97b1af27d3f1df74245898fb00ad74b56d81827d09",
+        "scripts/detect/tests/flag/inline-colour-or-font--outside.html": "043ecc3494453ff24795cfaecda0b1e120212a80c0b7c3130bcc0e56fcc78abb",
+        "scripts/detect/tests/flag/inline-colour-or-font.html": "fef16578fe96cc070356878a55543bd288a248bfe8e593ab6d56ac8020fe60ff",
         "scripts/detect/tests/flag/input-state-shift--disabled.css": "68825963f77c209fcfa3f8d7a9cedcffb83c29df4e4a0654b70e813a973993ca",
         "scripts/detect/tests/flag/input-state-shift.css": "f1bc5b72b40708a10a3cd67472f0ce27d1bd8815b085f14578d2d89ceaeb8e9f",
         "scripts/detect/tests/flag/italic-display--accent-word.html": "91d560e28957abe64b8e46619ff0d755127f81725503a4feff1392094c1d462b",
@@ -889,7 +890,7 @@
         "scripts/detect/tests/flag/pure-black-white-base.css": "a2200ed00dc4fb71d125c19e20644cd4b32c34a64fcf24df51c478862e4e7429",
         "scripts/detect/tests/flag/radial-halo--fades-to-page.html": "bc15262cf2608a983654711ac5014a92a2e2f8b1d40fb071cc663506a8d3b974",
         "scripts/detect/tests/flag/radial-halo.css": "b56f5e6ed69d55b163fc092b98fc255a4bc6d761deb9406e5490e8df51d55d3a",
-        "scripts/detect/tests/flag/radius-outside-system/page.html": "9dc7a60c98f5dfaad4263037520014c4271a7debcd8b59bf8e2e7a6cd991e40a",
+        "scripts/detect/tests/flag/radius-outside-system/page.html": "6abd8caa7534e9930420714e3af64caa5f17ed9dde7a0996d84c6ea705ea7c34",
         "scripts/detect/tests/flag/radius-outside-system/tokens.json": "250950c5b910a8392b3d46af467c6f9feeedd779bec94302eee27860ef8b34af",
         "scripts/detect/tests/flag/repeated-container-text.html": "32aecc6a6f2a02b8c629f052336f584bce250c763b6de013898f4b87d3650575",
         "scripts/detect/tests/flag/repeating-stripes--hard-stop-tile.html": "dba58f8e988d6205a6ff308f9abe94f194d82967e40f72f8061ade63ef490652",
@@ -906,7 +907,7 @@
         "scripts/detect/tests/flag/undersized-text.html": "daa80ddf1b482eee5501ae21094e731559f0b49e5cf4c1827a2d507029542586",
         "scripts/detect/tests/flag/wide-tracking.html": "1eb689fa7e3cce77a8d722e2705f8f4931e9a62e48114dcd95d2baffe46c6466",
         "scripts/detect/tests/flag/zero-chroma-neutrals.css": "f1b4584ebf89e78c10f49832c916927a718b0f7cfc8e977516bfe83886cf7e99",
-        "scripts/detect/tests/run.mjs": "8c457b277d54bfa54418a06b4637b9b0f0fe5afdc452c0e5eada392b29eba349",
+        "scripts/detect/tests/run.mjs": "cf8cbb6d74a317bd5f0cae70fc82380fdb4a535af015f907b4c30ace4c43b2c9",
         "scripts/measure-contrast.mjs": "60224b841b1598fd8c3f009904866a38b956bd8f9772a2fc9a55ed7577a0651a",
         "scripts/measure-padding.mjs": "d6514b2078ed62b912f525255b0205e98875363d2e3d7ca77efae409e615f7c0",
         "scripts/scan.sh": "0e8da3a4d460d95e821c7c92dd3bd24d608ccd5c7a867502f623c91418b5c9ea",

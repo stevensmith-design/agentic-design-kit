@@ -3,6 +3,8 @@
 //   tests/clean/<rule>[--variant].(html|css) — MUST produce zero findings
 //   A fixture may also be a directory tests/(flag|clean)/<rule>[--variant]/ — scanned as one
 //   target, for rules that read a sibling file (the type ramp in tokens.json / DESIGN.md).
+//   A flag fixture may pin the wording: `expect-message: <text>` in a comment means some finding's
+//   message contains <text>; `reject-message: <text>` means none does (any html/css file in a directory).
 // Every rule module must have at least one flag and one clean fixture.
 // Exit 0 = all behaved, 1 = regression.
 
@@ -43,6 +45,14 @@ for (const kind of ['flag', 'clean']) {
       const ids = [...new Set(res.findings.map((x) => x.rule))];
       ok = ids.length === 1 && ids[0] === id;
       why = ids.length ? `fired: ${ids.join(', ')}` : 'nothing fired';
+      const p = path.join(dir, f), src = fs.statSync(p).isDirectory()
+        ? fs.readdirSync(p).filter((n) => /\.(html|css)$/.test(n)).map((n) => fs.readFileSync(path.join(p, n), 'utf8')).join('\n')
+        : fs.readFileSync(p, 'utf8');
+      const msgs = res.findings.map((x) => x.message);
+      for (const [, k, t] of src.matchAll(/(expect|reject)-message:\s*(.+?)\s*(?:-->|\*\/|$)/gm)) {
+        const hit = msgs.some((m) => m.includes(t));
+        if (k === 'expect' ? !hit : hit) { ok = false; why = `message ${k === 'expect' ? 'lacks' : 'has'} "${t}": ${msgs.join(' | ')}`; }
+      }
     } else {
       ok = res.findings.length === 0;
       why = res.findings.map((x) => `${x.rule}@${x.line}`).join(', ');
