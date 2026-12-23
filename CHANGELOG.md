@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- AI-tell coverage: new checks for hard offset shadows, tilted sticker labels, hover that shifts
+  layout, cramped padding, values outside `tokens.json`, and one-word stragglers and stub heading
+  lines (rendered); missed variants and Tailwind/JSX forms of existing checks now caught, each with
+  a bad and a clean fixture. `quick-rules.md` carries one AI-tell list that builds avoid and
+  reviews check.
+- Only the user can allow a tell: `detect-ignore` comments no longer silence a finding, a scan
+  exception approved by the model is void, and JUSTIFIED must cite the user's allowance.
+- A literal equal to a token says "use the token"; a value outside the system says so.
+
 - CI checkout no longer leaves its read-only token in `.git/config` (`persist-credentials: false`);
   no later step needs it.
 
